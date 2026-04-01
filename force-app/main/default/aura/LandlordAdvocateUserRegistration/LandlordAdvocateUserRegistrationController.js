@@ -95,8 +95,8 @@
             inputCmpfn.reportValidity();
             
         }
-        
-        if(confirmEmailval!=component.get('v.emailValue')){
+        // Fixed Review Now Violation : Mahesh
+        if(confirmEmailval!==component.get('v.emailValue')){
             
             inputCmp.setCustomValidity(EmailMatchError); 
             inputCmp.reportValidity();
@@ -169,14 +169,14 @@
             inputCmpfn.reportValidity();
             
         }
-        
-        if(changeValue=='Landlord/Owner' || changeValue=='Property Manager')
+        // Fixed Review Now Violation : Mahesh
+        if(changeValue==='Landlord/Owner' || changeValue==='Property Manager')
         {  
             component.set('v.showUserTypes',true);
             component.set('v.showOrg',false);
             
         }
-        else if(changeValue=='EA Shelter Provider/EA Diversion Worker'){
+        else if(changeValue==='EA Shelter Provider/EA Diversion Worker'){
             component.set('v.showOrg',true);
             component.set('v.showUserTypes',false);
             
@@ -192,7 +192,8 @@
     handleOrganizationChange: function (component, event) {
         
         var changeValue= component.find("organizationPicklist").get("v.value");
-        if(!$A.util.isEmpty(changeValue) && !$A.util.isUndefined(changeValue) && changeValue!='None'){
+        // Fixed Review Now Violation: Mahesh
+        if(!$A.util.isEmpty(changeValue) && !$A.util.isUndefined(changeValue) && changeValue!=='None'){
             
             component.set('v.Organization',changeValue);
             var inputCmpfn= component.find("organizationPicklist");
@@ -205,8 +206,8 @@
         
         
         var changeValue= component.find("languageId").get("v.value");
-        
-        if(!$A.util.isEmpty(changeValue) && !$A.util.isUndefined(changeValue) && changeValue!='None'){
+        // Fixed Review Now Violation : Mahesh
+        if(!$A.util.isEmpty(changeValue) && !$A.util.isUndefined(changeValue) && changeValue!=='None'){
             
             component.set('v.Language',changeValue);
             var inputCmpfn= component.find("languageId");

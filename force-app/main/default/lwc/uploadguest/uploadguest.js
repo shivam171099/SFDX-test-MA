@@ -14,7 +14,7 @@ export default class uploadguest extends OmniscriptBaseMixin(LightningElement) {
   files = [];
 
   connectedCallback() {
-    if (this.omniJsonData != null && this.omniJsonData != undefined) {
+    if (this.omniJsonData !== null && this.omniJsonData !== undefined) {  // Added Review Rule "!==" should be used instead of "!="
       let jsonData = JSON.parse(JSON.stringify(this.omniJsonData));
       this.guestCaseId = jsonData.caseNumber + "-" + this.fileprefix;
     }

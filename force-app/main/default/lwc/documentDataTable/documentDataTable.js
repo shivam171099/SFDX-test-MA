@@ -6,46 +6,55 @@ import getAttachmentRecords from '@salesforce/apex/AttachmentsController.getAtta
 import successMsg from '@salesforce/label/c.Toast_Message_for_document_edit';
 import errorMsg from '@salesforce/label/c.Error_toast_message_for_document_edit';
 
-// datatable columns with row actions. Set sortable = true
-const columns = [
-    //{ label: 'Title', fieldName: 'Title', sortable: "true" },
-    { label: 'Title', fieldName: 'docName', sortable: "true",
-    type: 'url',
-    typeAttributes: {label: { fieldName: 'Title' }, target: '_parent'} },
-    { label: 'CreatedBy', fieldName: 'CreatedByName__c', type: 'text', sortable: "true" },
-    { label: 'LastModifiedDate', fieldName: 'LastModifiedDate', type: 'date-local', sortable: "true" },
-    { label: 'Verified', fieldName: 'Verified__c', type: 'boolean', editable: true, sortable: "true" }];
 
-export default class DocumentDataTableWithUploadFile extends LightningElement {
+
+export default class DocumentDataTable extends LightningElement {
 
     @api recordId;
     @api CardTitle;
+    @api RecordTypeName;
     @api FieldAPIName;
     saveDraftValues = [];
 
     @track attachmentList;
-    @track columns = columns;
     @track sortBy;
     @track sortDirection;
     @track wiredAttachmentList = [];
+
 
     label = {
         successMsg,
         errorMsg
     };
+    items =[]
 
-    @wire(getAttachmentRecords, { recordId: '$recordId', FieldAPIName: '$FieldAPIName' })
+    @wire(getAttachmentRecords, { recordId: '$recordId', type: '$RecordTypeName',title:'$CardTitle'})
     attchements(result) {
+        console.log('attchements');
         this.wiredAttachmentList = result;
         if (result.data) {
 
-            this.attachmentList = result.data;
+            this.attachmentList = JSON.parse(JSON.stringify(result.data));
             let tempDocList = []; 
-            this.attachmentList.forEach((record) => {
-                let tempDonRec = Object.assign({}, record);  
-                tempDonRec.docName = '/' + tempDonRec.ContentDocumentId;
-                tempDocList.push(tempDonRec);
                 
+            let arr = Array.isArray(this.attachmentList)? this.attachmentList.dataColList: Object.values(this.attachmentList.dataColList);
+            arr.forEach((record)=>{
+                let col = Object.assign({}, record);
+                if(col.type !== 'url'){
+                         this.items = [...this.items,{ label: col.label, fieldName: col.fieldName, type: col.type, editable: col.editable, sortable: true }]
+                }else {
+                         this.items = [...this.items,{ label: col.label, fieldName: col.fieldName, type: col.type, editable: col.editable, sortable: true,typeAttributes: {label: { fieldName: 'docName' }, target: '_parent',  tooltip: { fieldName: 'docName' }} }]
+                }
+
+            })
+             this.columns = this.items;
+            let dataArr = Array.isArray(this.attachmentList)? this.attachmentList.dataList: Object.values(this.attachmentList.dataList);
+            dataArr.forEach((record) => {
+                 let tempDonRec = Object.assign({}, record.values);
+                tempDonRec.docName = tempDonRec.Title;
+                tempDonRec.Title = '/' + tempDonRec.ContentDocumentId;
+                tempDonRec.EOHLC_Doc_Name__c = (tempDonRec.EOHLC_Doc_Name__c && tempDonRec.EOHLC_Doc_Name__c.trim() !== '') ? tempDonRec.EOHLC_Doc_Name__c : tempDonRec.docName;
+                tempDocList.push(tempDonRec);
             });
             
             this.attachmentList = tempDocList;
@@ -64,6 +73,7 @@ export default class DocumentDataTableWithUploadFile extends LightningElement {
 
     sortData(fieldname, direction) {
         let parseData = JSON.parse(JSON.stringify(this.attachmentList));
+        fieldname = fieldname === 'Title' ? 'docName' : fieldname;
         // Return the value stored in the field
         let keyValue = (a) => {
             return a[fieldname];
@@ -116,6 +126,7 @@ export default class DocumentDataTableWithUploadFile extends LightningElement {
 
     //This function is used to refresh the table once data updated
     async refresh() {
+        this.items = []
         await refreshApex(this.wiredAttachmentList);
     }
 }

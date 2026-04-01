@@ -1,4 +1,6 @@
+// This is a callout class used to make callout.
 public With Sharing class CommonCallout {
+    // This is the main method which making request and receiving the reaponse.
     public static String callout(String reqPayload, String serviceName) {
         Http http = new Http();
         HttpRequest req = null;
@@ -27,8 +29,7 @@ public With Sharing class CommonCallout {
         HTTPResponse res = new HTTPResponse(); 
         if (!Test.isRunningTest() && req!= null) {
             res = http.send(req);
-            if (res.getStatusCode() == 200) {
-                return res.getBody();
+            if (res.getStatusCode() == 200) {return res.getBody();
             } 
         }
         return null;

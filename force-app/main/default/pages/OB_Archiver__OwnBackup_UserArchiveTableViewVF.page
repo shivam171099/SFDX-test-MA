@@ -1,3 +1,0 @@
-<apex:page showHeader="false" standardController="User" standardStylesheets="true" cache="true" docType="html-5.0" >
-        
-</apex:page>

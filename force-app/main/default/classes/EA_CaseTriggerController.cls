@@ -6,10 +6,10 @@
 * Secondary Home Community and stores in Case object.
 **/
 public with sharing class EA_CaseTriggerController{
-    public static List<Case> finalUpdateCaseWithShelterLongLat = new List<case>();
-    public static List<Case> finalUpdateCaseWithPrimaryCommuLongLat = new List<case>();
-    public static List<Case> finalUpdateCaseWithSecCommuLongLat = new List<case>();
-    
+    public static final List<Case> finalUpdateCaseWithShelterLongLat = new List<case>();/*Public Static field should be final - Added as part of review now fix:Neha*/
+    public static final List<Case> finalUpdateCaseWithPrimaryCommuLongLat = new List<case>();/*Public Static field should be final - Added as part of review now fix:Neha*/
+    public static final List<Case> finalUpdateCaseWithSecCommuLongLat = new List<case>();/*Public Static field should be final - Added as part of review now fix:Neha*/
+    // This method is to get Latitude And Longitude
     public static void getLatitudeAndLongitude(Map<Id, Case> caseOldMap, List<Case> newCases) {
         Set<Id> caseIds = new Set<Id>();
         Set<Id> caseIdsWithNoShelterAddress = new Set<Id>();
@@ -61,7 +61,7 @@ public with sharing class EA_CaseTriggerController{
         }
         
     }
-    
+    // This is a future method to update the Latitude And Longitude got from location API.
     @future(callout=true)
     public static void updateLatitudeAndLongitude(Set<Id> caseIds) { 
         Address shelterAddress;
@@ -104,7 +104,7 @@ public with sharing class EA_CaseTriggerController{
         
         
     }
-    
+    //This method is to invoke Google place API to get location coordinates.
     public static void invokeGooglePlaceAPI(String placementAddress,Id caseId,Boolean isPlacementAddress,Boolean isPrimaryCommunity,Boolean isSecondaryCommunity) { 
         List<Case> updateCase = new List<Case>();
         double lat;
@@ -158,27 +158,55 @@ public with sharing class EA_CaseTriggerController{
     //Invoked from EA Convert Placement Arrival DateTime To EST Flow
     @InvocableMethod(label='DateTime Conversion')
     public static void convertDateTimeToEST(List<CaseDetails> cases) {
-        String caseId = cases.get(0).CaseId;
-        DateTime placementArrivalDate = cases.get(0).PlacementArrivalDate;
-        if(caseId != null && placementArrivalDate != null){
-            try{
+     //avoid unhandled exceptions 
+        if (cases == null || cases.isEmpty()) {
+            CreateLogMessage.logMessageRecord('convertDateTimeToEST', 'EA_DateTimeConversionToEST', 'No input cases supplied to invocable', 'WARN');
+            return;
+        }
+
+        try {
+            CaseDetails cd = cases.get(0);
+            if (cd == null) {
+                CreateLogMessage.logMessageRecord('convertDateTimeToEST', 'EA_DateTimeConversionToEST', 'Null CaseDetails entry in input list', 'WARN');
+                return;
+            }
+
+            String caseId = cd.CaseId;
+            DateTime placementArrivalDate = cd.PlacementArrivalDate;
+
+            if (String.isBlank(caseId) || placementArrivalDate == null) {
+                CreateLogMessage.logMessageRecord('convertDateTimeToEST', 'EA_DateTimeConversionToEST', 'Missing CaseId or PlacementArrivalDate. CaseId: ' + caseId + '; PlacementArrivalDate: ' + String.valueOf(placementArrivalDate), 'WARN');
+                return;
+            }
+
+            try {
                 TimeZone estTimeZone = TimeZone.getTimeZone('America/New_York');
                 // Convert the UTC datetime to EST
                 Datetime estDatetime = placementArrivalDate.addSeconds(estTimeZone.getOffset(placementArrivalDate) / 1000);
-                
-                Case cs = new Case();
-                cs.Id = caseId;
-                cs.EA_Placement_Arrival_DateTime_ET__c = estDatetime;
-                if(Schema.sObjectType.Case.isUpdateable())
-                    update cs;
+
+                Case cs = new Case(Id = caseId, EA_Placement_Arrival_DateTime_ET__c = estDatetime);
+
+                if (Schema.sObjectType.Case.isUpdateable()) {
+                    try {
+                        update cs;
+                    } catch (DmlException dmx) {
+                        // Log DML exception details so intermittent production failures can be diagnosed
+                        CreateLogMessage.logMessageRecord('convertDateTimeToEST', 'EA_DateTimeConversionToEST', 'DML Exception updating Case Id: ' + caseId + ' Error: ' + dmx.getMessage(), 'ERROR');
+                    }
+                } else {
+                    CreateLogMessage.logMessageRecord('convertDateTimeToEST', 'EA_DateTimeConversionToEST', 'Case is not updateable by schema for Case Id: ' + caseId, 'WARN');
+                }
+
+            } catch (Exception expInner) {
+                CreateLogMessage.logMessageRecord('convertDateTimeToEST', 'EA_DateTimeConversionToEST', expInner.getMessage() + '>>Line No.' + expInner.getLineNumber(), 'Error');
             }
-            catch(Exception exp){
-                CreateLogMessage.logMessageRecord('convertDateTimeToEST', 'EA_DateTimeConversionToEST', exp.getMessage() +'>>Line No.'+exp.getLineNumber(), 'Error');
-            }
+
+        } catch (Exception ex) {
+            // Top-level catch to ensure the Flow does not fail because of unexpected errors
+            CreateLogMessage.logMessageRecord('convertDateTimeToEST', 'EA_DateTimeConversionToEST', 'Top-level exception: ' + ex.getMessage() + '>>Line No.' + ex.getLineNumber(), 'Error');
         }
-        
-        
     }
+    //This is wrapper class vairable to take input from Flow.
     public class CaseDetails{  
         @InvocableVariable
         public Id CaseId;

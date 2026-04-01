@@ -1,4 +1,0 @@
-<apex:page showHeader="false" standardController="Opportunity" docType="html-5.0" >
-        <c:SearchResultWidget recordId="{!Opportunity.Id}" object="Opportunity">   
-        </c:SearchResultWidget>
-</apex:page>

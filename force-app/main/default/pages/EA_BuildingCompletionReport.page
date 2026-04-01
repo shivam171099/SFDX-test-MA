@@ -1,0 +1,468 @@
+<apex:page controller="EA_BuildingCompletionPDFCtrl" action="{!initializePage}" renderAs="pdf" applyBodyTag="false" showHeader="false" sidebar="false" standardStylesheets="false">
+    <html>
+        <head>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    margin: 20px;
+                    font-size: 12px;
+                }
+                
+                .page-break {
+                    page-break-before: always;
+                }
+                
+                .section-header {
+                    color: #8B0000;
+                    font-size: 14px;
+                    font-weight: bold;
+                    margin: 20px 0 10px 0;
+                }
+                
+                .unit-header {
+                    color: #8B0000;
+                    font-size: 13px;
+                    font-weight: bold;
+                    margin: 40px 0 15px 0;
+                    padding-top: 20px;
+                }
+                
+                .table-header {
+                    background-color: white;
+                    color: black;
+                    padding: 10px 8px;
+                    text-align: left;
+                    font-weight: bold;
+                    border-bottom: 2px solid black;
+                }
+                
+                .table-cell {
+                    padding: 8px;
+                    vertical-align: top;
+                    background-color: white;
+                }
+                
+                .footer {
+                    margin-top: 40px;
+                    padding-top: 20px;
+                    border-top: 1px solid #dee2e6;
+                    font-size: 10px;
+                    color: #6c757d;
+                    text-align: center;
+                }
+                
+                .photo-container {
+                    float: left;
+                    width: 32%;
+                    padding: 2px;
+                    box-sizing: border-box;
+                    margin-bottom: 15px;
+                }
+                
+                .photo-caption {
+                    font-size: 10px;
+                    margin-top: 5px;
+                    text-align: center;
+                    line-height: 1.3;
+                }
+            </style>
+        </head>
+        <body>
+            <!-- Header Section -->
+            <div style="margin-bottom: 30px;">
+                <!-- Main Title -->
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <h1 style="font-size: 18px; font-weight: bold; margin: 0; color: #333;">
+                        EOHLC Emergency Assistance Shelter Post-Inspection Results
+                    </h1>
+                </div>
+                
+                <!-- Building Name -->
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <h2 style="font-size: 14px; font-weight: normal; margin: 0; color: #333;">
+                        Building: <apex:outputText value="{!buildingName}" />
+                    </h2>
+                </div>
+                
+                <!-- Three Column Layout -->
+                <div style="width: 100%; font-size: 12px; color: #333; margin-bottom: 20px;">
+                    <table style="width: 100%; border: none; margin: 0; border-collapse: collapse;">
+                        <tr>
+                            <td style="text-align: left; border: none; padding: 0; width: 33.33%;">
+                                Scheduled: {!scheduledDateFormatted}
+                            </td>
+                            <td style="text-align: center; border: none; padding: 0; width: 33.33%;">
+                                Closed: {!closedDateFormatted}
+                            </td>
+                            <td style="text-align: right; border: none; padding: 0; width: 33.33%;">
+                                IDs: {!visitIdsDisplay}
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- ==================== COMMON AREAS SECTION ==================== -->
+            <apex:outputPanel rendered="{!hasCommonAreaVisit}">
+                <div class="section-header">
+                    Common Areas - {!buildingName}
+                </div>
+                
+                <!-- Common Area Inspection Results -->
+                <apex:outputPanel rendered="{!commonAreaFailedAssessments.size > 0}">
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <h3 style="font-size: 14px; font-weight: bold; margin: 0; color: #333;">
+                            Inspection Results
+                        </h3>
+                    </div>
+                    
+                    <div style="border-top: 2px solid black; width: 100%; margin-bottom: 0;"></div>
+                    
+                    <table style="width: 100%; border-collapse: separate; border-spacing: 0 8px; margin: 0;">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Location</th>
+                                <th style="width: 20%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Item</th>
+                                <th style="width: 18%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Deficiency/Finding</th>
+                                <th style="width: 10%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Result</th>
+                                <th style="width: 17%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Notes</th>
+                                <th style="width: 15%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Pic</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <apex:variable var="caIndex" value="{!0}" />
+                            <apex:repeat value="{!commonAreaFailedAssessments}" var="assessment">
+                                <apex:variable var="caIndex" value="{!caIndex + 1}" />
+                                <tr>
+                                    <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                        <apex:outputText value="{!assessmentTaskNamesMap[assessment.Id]}" escape="false" />
+                                    </td>
+                                    <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                        <apex:outputText value="{!assessmentQuestionNamesMap[assessment.Id]}" escape="false" />
+                                    </td>
+                                    <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                        <apex:outputText value="{!assessmentAnswersMap[assessment.Id]}" escape="false" />
+                                    </td>
+                                    <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                        <apex:outputText value="{!assessment.Result}" />
+                                    </td>
+                                    <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                        <apex:outputText value="{!assessment.Comment__c}" escape="false" />
+                                    </td>
+                                    <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                        <apex:outputPanel rendered="{!hasImagesMap[assessment.Id]}">
+                                            <a href="#b_{!caIndex}_images" style="color: #0066cc; text-decoration: underline;">
+                                                B{!caIndex}
+                                            </a>
+                                        </apex:outputPanel>
+                                    </td>
+                                </tr>
+                            </apex:repeat>
+                        </tbody>
+                    </table>
+                    
+                    <div style="border-bottom: 2px solid black; width: 100%; margin-top: 0;"></div>
+                </apex:outputPanel>
+                
+                <!-- Common Area Disposition Details -->
+                <apex:outputPanel rendered="{!commonAreaDispositionAssessments.size > 0}">
+                    <div style="text-align: center; margin: 30px 0 15px 0;">
+                        <h3 style="font-size: 14px; font-weight: bold; margin: 0; color: #333;">
+                            Disposition Details
+                        </h3>
+                    </div>
+                    
+                    <div style="border-top: 2px solid black; width: 100%; margin-bottom: 0;"></div>
+                    
+                    <table style="width: 100%; border-collapse: separate; border-spacing: 0 8px; margin: 0;">
+                        <thead>
+                            <tr>
+                                <th style="width: 40%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Item</th>
+                                <th style="width: 45%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Options</th>
+                                <th style="width: 15%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Pic</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <apex:variable var="caDispIndex" value="{!0}" />
+                            <apex:repeat value="{!commonAreaDispositionAssessments}" var="disposition">
+                                <apex:variable var="caDispIndex" value="{!caDispIndex + 1}" />
+                                <tr>
+                                    <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                        <apex:outputText value="{!assessmentQuestionNamesMap[disposition.Id]}" escape="false" />
+                                    </td>
+                                    <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                        <apex:outputText value="{!assessmentAnswersMap[disposition.Id]}" escape="false" />
+                                    </td>
+                                    <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                        <apex:outputPanel rendered="{!hasImagesMap[disposition.Id]}">
+                                            <a href="#ca_d{!caDispIndex}_images" style="color: #0066cc; text-decoration: underline;">
+                                                CAD{!caDispIndex}
+                                            </a>
+                                        </apex:outputPanel>
+                                    </td>
+                                </tr>
+                            </apex:repeat>
+                        </tbody>
+                    </table>
+                    
+                    <div style="border-bottom: 2px solid black; width: 100%; margin-top: 0; margin-bottom: 30px;"></div>
+                </apex:outputPanel>
+            </apex:outputPanel>
+            
+            <!-- ==================== UNIT VISITS SECTION ==================== -->
+            <apex:outputPanel rendered="{!hasUnitVisits}">
+                <apex:variable var="unitIndex" value="{!0}" />
+                <apex:repeat value="{!unitVisits}" var="unitWrapper">
+                    <apex:variable var="unitIndex" value="{!unitIndex + 1}" />
+                    
+                    <div class="unit-header">
+                        Unit - {!unitWrapper.unitName}
+                    </div>
+                    
+                    <!-- Unit Inspection Results -->
+                    <apex:outputPanel rendered="{!unitWrapper.hasFailedAssessments}">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <h3 style="font-size: 14px; font-weight: bold; margin: 0; color: #333;">
+                                Inspection Results
+                            </h3>
+                        </div>
+                        
+                        <div style="border-top: 2px solid black; width: 100%; margin-bottom: 0;"></div>
+                        
+                        <table style="width: 100%; border-collapse: separate; border-spacing: 0 8px; margin: 0;">
+                            <thead>
+                                <tr>
+                                    <th style="width: 20%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Location</th>
+                                    <th style="width: 20%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Item</th>
+                                    <th style="width: 18%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Deficiency/Finding</th>
+                                    <th style="width: 10%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Result</th>
+                                    <th style="width: 17%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Notes</th>
+                                    <th style="width: 15%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Pic</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <apex:variable var="unitAssessIndex" value="{!0}" />
+                                <apex:repeat value="{!unitWrapper.failedAssessments}" var="assessment">
+                                    <apex:variable var="unitAssessIndex" value="{!unitAssessIndex + 1}" />
+                                    <tr>
+                                        <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                            <apex:outputText value="{!assessmentTaskNamesMap[assessment.Id]}" escape="false" />
+                                        </td>
+                                        <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                            <apex:outputText value="{!assessmentQuestionNamesMap[assessment.Id]}" escape="false" />
+                                        </td>
+                                        <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                            <apex:outputText value="{!assessmentAnswersMap[assessment.Id]}" escape="false" />
+                                        </td>
+                                        <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                            <apex:outputText value="{!assessment.Result}" />
+                                        </td>
+                                        <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                            <apex:outputText value="{!assessment.Comment__c}" escape="false" />
+                                        </td>
+                                        <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                            <apex:outputPanel rendered="{!hasImagesMap[assessment.Id]}">
+                                                <a href="#u{!unitIndex}_{!unitAssessIndex}_images" style="color: #0066cc; text-decoration: underline;">
+                                                    U{!unitIndex}.{!unitAssessIndex}
+                                                </a>
+                                            </apex:outputPanel>
+                                        </td>
+                                    </tr>
+                                </apex:repeat>
+                            </tbody>
+                        </table>
+                        
+                        <div style="border-bottom: 2px solid black; width: 100%; margin-top: 0; margin-bottom: 30px;"></div>
+                    </apex:outputPanel>
+                    
+                    <!-- Unit Disposition Details -->
+                    <apex:outputPanel rendered="{!unitWrapper.hasDispositionAssessments}">
+                        <div style="text-align: center; margin: 30px 0 15px 0;">
+                            <h3 style="font-size: 14px; font-weight: bold; margin: 0; color: #333;">
+                                Disposition Details
+                            </h3>
+                        </div>
+                        
+                        <div style="border-top: 2px solid black; width: 100%; margin-bottom: 0;"></div>
+                        
+                        <table style="width: 100%; border-collapse: separate; border-spacing: 0 8px; margin: 0;">
+                            <thead>
+                                <tr>
+                                    <th style="width: 40%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Item</th>
+                                    <th style="width: 45%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Options</th>
+                                    <th style="width: 15%; background-color: white; color: black; padding: 10px 8px; text-align: left; font-weight: bold; border-bottom: 2px solid black;">Pic</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <apex:variable var="unitDispIndex" value="{!0}" />
+                                <apex:repeat value="{!unitWrapper.dispositionAssessments}" var="disposition">
+                                    <apex:variable var="unitDispIndex" value="{!unitDispIndex + 1}" />
+                                    <tr>
+                                        <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                            <apex:outputText value="{!assessmentQuestionNamesMap[disposition.Id]}" escape="false" />
+                                        </td>
+                                        <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                            <apex:outputText value="{!assessmentAnswersMap[disposition.Id]}" escape="false" />
+                                        </td>
+                                        <td style="padding: 8px; vertical-align: top; background-color: white;">
+                                            <apex:outputPanel rendered="{!hasImagesMap[disposition.Id]}">
+                                                <a href="#u{!unitIndex}_d{!unitDispIndex}_images" style="color: #0066cc; text-decoration: underline;">
+                                                    U{!unitIndex}D{!unitDispIndex}
+                                                </a>
+                                            </apex:outputPanel>
+                                        </td>
+                                    </tr>
+                                </apex:repeat>
+                            </tbody>
+                        </table>
+                        
+                        <div style="border-bottom: 2px solid black; width: 100%; margin-top: 0; margin-bottom: 30px;"></div>
+                    </apex:outputPanel>
+                </apex:repeat>
+            </apex:outputPanel>
+            
+            <!-- ==================== PHOTOS SECTION ==================== -->
+            <apex:outputPanel rendered="{!OR(hasCommonAreaVisit, hasUnitVisits)}">
+                <div style="text-align: center; margin-top: 40px; margin-bottom: 15px;">
+                    <h2 style="font-size: 16px; font-weight: bold; margin: 0; color: #333;">
+                        Photos
+                    </h2>
+                    <div style="border-top: 2px solid black; width: 100%; margin: 10px 0;"></div>
+                </div>
+                
+                <!-- All Images with Individual Captions - Aligned with table borders -->
+                <div style="width: 100%; overflow: hidden; padding: 0 2px; box-sizing: border-box;">
+                    
+                    <!-- Common Area Failed Assessment Photos -->
+                    <apex:variable var="caPhotoIndex" value="{!0}" />
+                    <apex:repeat value="{!commonAreaFailedAssessments}" var="assessment">
+                        <apex:outputPanel rendered="{!hasImagesMap[assessment.Id]}">
+                            <apex:variable var="caPhotoIndex" value="{!caPhotoIndex + 1}" />
+                            <div id="b_{!caPhotoIndex}_images">
+                                <a name="b_{!caPhotoIndex}_images"></a>
+                                <apex:repeat value="{!assessmentImagesMap[assessment.Id]}" var="cv">
+                                    <div style="float: left; width: 32%; padding: 2px; box-sizing: border-box; margin-bottom: 15px;">
+                                        <div style="text-align: center;">
+                                            <apex:image url="/sfc/servlet.shepherd/version/renditionDownload?rendition=THUMB720BY480&versionId={!cv.Id}" width="200" height="150" style="border: 1px solid #ccc; max-width: 100%;"/>
+                                        </div>
+                                        <div style="font-size: 10px; margin-top: 5px; text-align: center; line-height: 1.3;">
+                                            <div style="font-weight: bold; margin-bottom: 3px;">
+                                                B{!caPhotoIndex}
+                                            </div>
+                                            <div style="text-align: left; font-size: 9px;">
+                                                <apex:outputText value="{!assessmentTaskNamesMap[assessment.Id]} - {!assessmentQuestionNamesMap[assessment.Id]}" escape="false" />
+                                                <apex:outputPanel rendered="{!NOT(ISBLANK(assessment.Comment__c))}">
+                                                    &nbsp;-&nbsp;<apex:outputText value="{!assessment.Comment__c}" escape="false" />
+                                                </apex:outputPanel>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </apex:repeat>
+                            </div>
+                        </apex:outputPanel>
+                    </apex:repeat>
+                    
+                    <!-- Common Area Disposition Photos -->
+                    <apex:variable var="caDispPhotoIndex" value="{!0}" />
+                    <apex:repeat value="{!commonAreaDispositionAssessments}" var="disposition">
+                        <apex:outputPanel rendered="{!hasImagesMap[disposition.Id]}">
+                            <apex:variable var="caDispPhotoIndex" value="{!caDispPhotoIndex + 1}" />
+                            <div id="ca_d{!caDispPhotoIndex}_images">
+                                <a name="ca_d{!caDispPhotoIndex}_images"></a>
+                                <apex:repeat value="{!assessmentImagesMap[disposition.Id]}" var="cv">
+                                    <div style="float: left; width: 32%; padding: 2px; box-sizing: border-box; margin-bottom: 15px;">
+                                        <div style="text-align: center;">
+                                            <apex:image url="/sfc/servlet.shepherd/version/renditionDownload?rendition=THUMB720BY480&versionId={!cv.Id}" width="200" height="150" style="border: 1px solid #ccc; max-width: 100%;"/>
+                                        </div>
+                                        <div style="font-size: 10px; margin-top: 5px; text-align: center; line-height: 1.3;">
+                                            <div style="font-weight: bold; margin-bottom: 3px;">
+                                                CAD{!caDispPhotoIndex}
+                                            </div>
+                                            <div style="text-align: left; font-size: 9px;">
+                                                <apex:outputText value="{!assessmentQuestionNamesMap[disposition.Id]}" escape="false" />
+                                                <apex:outputPanel rendered="{!NOT(ISBLANK(disposition.Comment__c))}">
+                                                    &nbsp;-&nbsp;<apex:outputText value="{!disposition.Comment__c}" escape="false" />
+                                                </apex:outputPanel>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </apex:repeat>
+                            </div>
+                        </apex:outputPanel>
+                    </apex:repeat>
+                    
+                    <!-- Unit Photos -->
+                    <apex:variable var="unitPhotoIndex" value="{!0}" />
+                    <apex:repeat value="{!unitVisits}" var="unitWrapper">
+                        <apex:variable var="unitPhotoIndex" value="{!unitPhotoIndex + 1}" />
+                        
+                        <!-- Unit Failed Assessment Photos -->
+                        <apex:variable var="unitAssessPhotoIndex" value="{!0}" />
+                        <apex:repeat value="{!unitWrapper.failedAssessments}" var="assessment">
+                            <apex:outputPanel rendered="{!hasImagesMap[assessment.Id]}">
+                                <apex:variable var="unitAssessPhotoIndex" value="{!unitAssessPhotoIndex + 1}" />
+                                <div id="u{!unitPhotoIndex}_{!unitAssessPhotoIndex}_images">
+                                    <a name="u{!unitPhotoIndex}_{!unitAssessPhotoIndex}_images"></a>
+                                    <apex:repeat value="{!assessmentImagesMap[assessment.Id]}" var="cv">
+                                        <div style="float: left; width: 32%; padding: 2px; box-sizing: border-box; margin-bottom: 15px;">
+                                            <div style="text-align: center;">
+                                                <apex:image url="/sfc/servlet.shepherd/version/renditionDownload?rendition=THUMB720BY480&versionId={!cv.Id}" width="200" height="150" style="border: 1px solid #ccc; max-width: 100%;"/>
+                                            </div>
+                                            <div style="font-size: 10px; margin-top: 5px; text-align: center; line-height: 1.3;">
+                                                <div style="font-weight: bold; margin-bottom: 3px;">
+                                                    U{!unitPhotoIndex}.{!unitAssessPhotoIndex}
+                                                </div>
+                                                <div style="text-align: left; font-size: 9px;">
+                                                    <apex:outputText value="{!assessmentTaskNamesMap[assessment.Id]} - {!assessmentQuestionNamesMap[assessment.Id]}" escape="false" />
+                                                    <apex:outputPanel rendered="{!NOT(ISBLANK(assessment.Comment__c))}">
+                                                        &nbsp;-&nbsp;<apex:outputText value="{!assessment.Comment__c}" escape="false" />
+                                                    </apex:outputPanel>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </apex:repeat>
+                                </div>
+                            </apex:outputPanel>
+                        </apex:repeat>
+                        
+                        <!-- Unit Disposition Photos -->
+                        <apex:variable var="unitDispPhotoIndex" value="{!0}" />
+                        <apex:repeat value="{!unitWrapper.dispositionAssessments}" var="disposition">
+                            <apex:outputPanel rendered="{!hasImagesMap[disposition.Id]}">
+                                <apex:variable var="unitDispPhotoIndex" value="{!unitDispPhotoIndex + 1}" />
+                                <div id="u{!unitPhotoIndex}_d{!unitDispPhotoIndex}_images">
+                                    <a name="u{!unitPhotoIndex}_d{!unitDispPhotoIndex}_images"></a>
+                                    <apex:repeat value="{!assessmentImagesMap[disposition.Id]}" var="cv">
+                                        <div style="float: left; width: 32%; padding: 2px; box-sizing: border-box; margin-bottom: 15px;">
+                                            <div style="text-align: center;">
+                                                <apex:image url="/sfc/servlet.shepherd/version/renditionDownload?rendition=THUMB720BY480&versionId={!cv.Id}" width="200" height="150" style="border: 1px solid #ccc; max-width: 100%;"/>
+                                            </div>
+                                            <div style="font-size: 10px; margin-top: 5px; text-align: center; line-height: 1.3;">
+                                                <div style="font-weight: bold; margin-bottom: 3px;">
+                                                    U{!unitPhotoIndex}D{!unitDispPhotoIndex}
+                                                </div>
+                                                <div style="text-align: left; font-size: 9px;">
+                                                    <apex:outputText value="{!assessmentQuestionNamesMap[disposition.Id]}" escape="false" />
+                                                    <apex:outputPanel rendered="{!NOT(ISBLANK(disposition.Comment__c))}">
+                                                        &nbsp;-&nbsp;<apex:outputText value="{!disposition.Comment__c}" escape="false" />
+                                                    </apex:outputPanel>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </apex:repeat>
+                                </div>
+                            </apex:outputPanel>
+                        </apex:repeat>
+                    </apex:repeat>
+                    
+                    <!-- Clear floats -->
+                    <div style="clear: both;"></div>
+                </div>
+            </apex:outputPanel>
+            
+            <div class="footer">
+                Report Generated On: {!reportGeneratedDateFormatted}
+            </div>
+        </body>
+    </html>
+</apex:page>

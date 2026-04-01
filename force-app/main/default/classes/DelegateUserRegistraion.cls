@@ -11,11 +11,20 @@
 * Sivaprasad G                     07/22/2022                           Initial Copy
 
 ***********************************************************************/
-global  with Sharing class DelegateUserRegistraion implements omnistudio.VlocityOpenInterface 
+global  with Sharing class DelegateUserRegistraion implements omnistudio.VlocityOpenInterface,Callable 
 {
+    /** @description Implements Callable interface for external method invocation */
+    Public Object call(String action, Map<String, Object> args) {
+        
+        Map<String, Object> input = (Map<String, Object>)args.get('input');
+        Map<String, Object> output = (Map<String, Object>)args.get('output');
+        Map<String, Object> options = (Map<String, Object>)args.get('options');
+        
+        return invokeMethod(action, input, output, options);
+    }    
     
-    
-  public Boolean invokeMethod(String methodName, Map<String,Object> input, Map<String,Object> output, Map<String,Object> options) {
+    /** @description Routes method calls based on method name */
+    public Boolean invokeMethod(String methodName, Map<String,Object> input, Map<String,Object> output, Map<String,Object> options) {
         if(methodName.equals(label.CreateUserLabel)){
             CreateUser(input,output,options);
         }
@@ -23,7 +32,8 @@ global  with Sharing class DelegateUserRegistraion implements omnistudio.Vlocity
         return true;         
     }
     
-  public boolean CreateUser (Map<String,Object> input, Map<String,Object> output, Map<String,Object> options) {
+    /** @description Creates portal users asynchronously using queueable job */
+    public boolean CreateUser (Map<String,Object> input, Map<String,Object> output, Map<String,Object> options) {
         String  classname ='DelegateUserRegistraion';
         String errorType ='Error';
         Savepoint sp = null;

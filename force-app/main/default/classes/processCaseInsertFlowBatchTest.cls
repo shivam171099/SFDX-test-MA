@@ -1,5 +1,9 @@
 @isTest
-private class processCaseInsertFlowBatchTest {
+/*Class to test processCaseInsertFlowBatch*/
+
+//Updated Class names to comply with a naming convention.
+private class ProcessCaseInsertFlowBatchTest {
+    /*Setup method to validate processCaseInsertFlowBatch*/
 	@testSetup
     static void setup() {
         UserRole adminRole = [Select Id From UserRole Where Name = 'Case Manager' Limit 1];
@@ -11,11 +15,19 @@ private class processCaseInsertFlowBatchTest {
                                  TimeZoneSidKey='America/Los_Angeles',
                                  UserName=uniqueUserName);
         insert testUser;
+        System.runAs(testUser){
+            Case nonSysAdminCase = new Case(
+                Status = 'QA/QC Review',
+                Trigger_Case_Status_Insert_Flow__c = false
+            );
+        	insert nonSysAdminCase;
+        }
         
 
         
         
     }
+    /*Method to execute processCaseInsertFlowBatch*/
      @isTest 
     private static void testProcessCaseInsertBatch(){
         user usr = [select id,UserRoleId,Email from user where Email='standardusr@testorg.com' Limit 1 ];
@@ -23,9 +35,9 @@ private class processCaseInsertFlowBatchTest {
                case cs = new case();
             cs.Trigger_Case_Status_Insert_Flow__c=true;
             insert cs;
-            processCaseInsertFlowBatch batch = new processCaseInsertFlowBatch();
+            ProcessCaseInsertFlowBatch batch = new ProcessCaseInsertFlowBatch();// updated the Class name as part of ReviewNow Fix:Class names should comply with a naming convention.
 			Database.executeBatch(batch);
-            system.assert(usr != NULL);
+            system.assert(usr != NULL,  'Expected usr to not be null');
         }
     }
 }

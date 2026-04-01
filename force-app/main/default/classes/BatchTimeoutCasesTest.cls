@@ -1,7 +1,20 @@
 @istest
+/*Test class for BatchTimeoutCasesTest*/
 public with sharing class BatchTimeoutCasesTest {
+    /*setup data to validate BatchTimeoutCases*/
     @testSetup static void setupData() {
         
+        UserRole userrole = [Select Id, DeveloperName From UserRole Where DeveloperName = 'Admin' Limit 1];
+        String uniqueUserName = 'standarduserdel23' + DateTime.now().getTime() + '@testorg.com';
+        Profile prof = [SELECT Id FROM Profile WHERE Name='System Administrator'];
+        User testUser = new User(Alias = 'standt', Email='standarduser@testorg.com',
+                                 EmailEncodingKey='UTF-8', LastName='Testing', LanguageLocaleKey='en_US',
+                                 LocaleSidKey='en_US', ProfileId = prof.Id,
+                                 TimeZoneSidKey='America/Los_Angeles',UserRoleId =  userrole.Id,
+                                 UserName=uniqueUserName);
+        insert testUser;
+        
+        System.runAs(testUser) {
         String firstName = 'Test';
         String lastName = 'Test';
         Id recordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('Standard_Account').getRecordTypeId();
@@ -89,15 +102,21 @@ public with sharing class BatchTimeoutCasesTest {
         csHome.Signature_Date__c = System.today();
 		csHome.Sent_Back_to_Draft_Date__c = System.today().addDays(-16);   
         insert csHome;
+        }
 
     }
+    /*Method to test BatchTimeoutCases*/ 
 	@isTest
-    public static void BatchTimeoutTestMethod() {
+    public static void batchTimeoutTestMethod() { //Updated Method names to comply with a naming convention.
+         //Used System.runAs to run test class as part of Review Now fix
+        User testUser = [select id,name,email,UserRoleId from user where Email = 'standarduser@testorg.com' LIMIT 1];
+        System.runAs(testUser) {
         Test.startTest();
         BatchTimeoutCases timeoutCases = new BatchTimeoutCases();
         Id batchId = Database.executeBatch(timeoutCases,200);
-        System.assertNotEquals(batchId, null);
+            System.assertNotEquals(batchId, null, 'batchId should not be null after batch execution.');
     	Test.stopTest();
+    }
     }
    
 }

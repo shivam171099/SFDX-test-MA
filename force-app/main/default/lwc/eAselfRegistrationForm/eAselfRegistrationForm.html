@@ -65,25 +65,7 @@
                             SELECT
                         </button>
                     </div>
-                    <div style="border: 1px solid rgba(1, 1, 1, 0.25);box-shadow: 0px 4px 8px rgba(1, 1, 1, 0.25); display: flex; flex-direction: column; justify-content: space-between; padding: 1rem;"
-                        class="card-cta--3-cols">
-                        <h2 style="color:#388557">HomeBASE</h2>
-                        <br>
-                        <p><b>I am a shelter provider helping with HomeBASE or Diversion. </b></p>
-                        <br>
-                        <div style="border-bottom: 3px solid  #F6C51B;"></div>
-                        <br>
-                        <p>You are an EA Family <b>Shelter Provider</b> or EA <b>Diversion Provider.</b> </p>
-                        <br>
-                        <br>
-                        <br>
-                        <br>
-                        <br>
-                        <button type="button" part="button" aria-label="shelter provider helping with HomeBASE or Diversion Select" data-name="sohb" onclick={toggleButton}
-                            style="border-radius: 10px; color: white; background-color: #14558F !important; font-size: 1.2rem !important; letter-spacing: 0;line-height: 1.25rem !important;font-weight: 600 !important;padding: 1rem !important; width: 350px;max-width: 100%; margin-top: auto;">
-                            SELECT
-                        </button>
-                    </div>
+                      <div class="card-cta--3-cols"></div>   
                 </div>
             </div>
         </div>
@@ -162,90 +144,11 @@
                 have
                 an email address, there are other options. </p>
             <br>
-            <p>For EA Family Shelter, you may apply with the help of an advocate. Click <a href="javascript:void(0);" aria-label="Click here for a list of advocates" onclick={handleOpenModal} style="color: blue">here</a> for a list of advocates. You may also apply in one of our offices or
+            <!--Modified as part of DHC-5155 removed model launch logic-->
+            <p>For EA Family Shelter, you may apply with the help of an advocate. Click <a href="javascript:void(0);" aria-label="Click here for a list of advocates" onclick={handleAdvocateRedirect} style="color: blue">here</a> for a list of advocates. You may also apply in one of our offices or
                 with
                 our call center at +1(866) 584-0653.</p>
             <br>
-            <!--Modal Popup For Avocate List-->
-                <template if:true={isModalOpen}>
-                    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
-                        <div class="slds-modal__container">
-                            <header class="slds-modal__header">
-                                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handleCloseModal}>
-                                    <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
-                                    <span class="slds-assistive-text">Close</span>
-                                </button>
-                                <h2 class="slds-text-heading_medium">Advocates List</h2>
-                            </header>
-                            <div class="slds-modal__content slds-p-around_medium">
-                                <h3>West/Central Advocates List</h3>
-                                <ul class ="advocate-list slds-list_dotted">
-                                    <li>MOC - Making Opportunity Count</li>
-                                    <li>Alianzia</li>
-                                    <li>Leominster Police Dept</li>
-                                    <li>Umass Hospitals (Worcester)</li>
-                                    <li>DCF (multiple offices)</li>
-                                    <li>Friendly House</li>
-                                    <li>Wayside Metrowest Community Services - Framingham Family Resource Center</li>
-                                </ul><br>
-                                <h3>SE Advocates List</h3>
-                                <ul class="advocate-list slds-list_dotted">
-                                    <li>Brockton Public Schools</li>
-                                    <li>Fall River Public Schools</li>
-                                    <li>New Bedford Public Schools</li>
-                                    <li>Brockton Health Center</li>
-                                    <li>JRI</li>
-                                    <li>GBLS</li>
-                                    <li>Old Colony YMCA</li>
-                                    <li>Father Bills</li>
-                                </ul><br>
-                                <h3>NE Advocates List</h3>
-                                <ul class="advocate-list slds-list_dotted">
-                                    <li>CTI Community Teamwork</li>
-                                    <li>Lawrence General Hospital</li>
-                                    <li>Greater Lawrence Family Health Center</li>
-                                    <li>Lowell General Hospital</li>
-                                    <li>Salem Hospital</li>
-                                    <li>Heading Home</li>
-                                    <li>Greater Lawrence Community Action Council</li>
-                                    <li>La Collabortiva</li>
-                                    <li>Lowell Public Schools</li>
-                                    <li>Lawrence Public Schools</li>
-                                    <li>Lawrence City Hall</li>
-                                    <li>Cambridge City Hall</li>
-                                    <li>Elliot Services</li>
-                                    <li>Housing Families</li>
-                                    <li>Emmaus</li>
-                                    <li>City of Somerville</li>
-                                    <li>Office of the Governor</li>
-                                    <li>Northeast Legal Services</li>
-                                    <li>GBLS</li>
-                                    <li>Senators and city officials</li>
-                                </ul><br>
-                                <h3>Boston Advocates List</h3>
-                                <ul class="advocate-list slds-list_dotted">
-                                    <li>Boston Children’s</li>
-                                    <li>BMC</li>
-                                    <li>Brigham and Women’s</li>
-                                    <li>Franciscan Children</li>
-                                    <li>Beth Israel</li>
-                                    <li>MGH</li>
-                                    <li>Dimock</li>
-                                    <li>Family Resource Center</li>
-                                    <li>Rosie's Place</li>
-                                    <li>Office of Housing Stability</li>
-                                    <li>NOAH</li>
-                                    <li>Family Aid</li>
-                                    <li>Constituent services for referrals - City Councilor Miranda's office and Chyna Taylor's office</li>
-                                </ul><br>
-                            </div>
-                            <footer class="slds-modal__footer">
-                                <button class="slds-button slds-button_neutral" onclick={handleCloseModal}>Close</button>
-                            </footer>
-                        </div>
-                    </section>
-                    <div class="slds-backdrop slds-backdrop_open"></div>
-                </template>
             
             <p><b>The digital application for EA Family Shelter is available in English, Español, Português, Kreyòl
                     ayisyen,
@@ -279,7 +182,7 @@
             <lightning-layout if:true={isDOBSSNShow} multiple-rows="true">
                 <lightning-layout-item size="12" large-device-size="6" padding="around-small">
                     <lightning-input data-id="dob-input" required type="date" label="Date of Birth" name="dob"
-                        value={dob} onchange={handleInputChange} placeholder="MM/DD/YYYY" max={todayDate}
+                        value={dob} onchange={handleInputChange} placeholder="MM/DD/YYYY" min="1909-01-01" max={todayDate}
                         date-style="short">
                     </lightning-input>
                     <div if:true={doberrorMessage} aria-live="polite" aria-label={doberrorMessage} class="slds-form-element__help slds-show" data-error-message="">
@@ -369,10 +272,33 @@
                     </div>
                 </lightning-layout-item>
             </lightning-layout>
+            <!-- Modified by Mahesh as Part of DHC-5311 - SMS Consent Section -->
+            <lightning-layout if:true={isPhoneShow} multiple-rows="true">
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <div class="slds-form-element" data-name="smsConsent-radio-group">
+                        <label class="slds-form-element__label">
+                            <lightning-formatted-rich-text value={smsConsentText}></lightning-formatted-rich-text>
+                        </label>
+                        <div class="slds-form-element__control" style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                            <template for:each={smsConsentOptions} for:item="option">
+                                <label key={option.value} style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                    <input type="radio" 
+                                           name="smsConsent" 
+                                           value={option.value}
+                                           checked={option.checked} 
+                                           onchange={handleInputChange} 
+                                           required />
+                                    <span>{option.label}</span>
+                                </label>
+                            </template>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
             <lightning-layout multiple-rows="true">
                 <lightning-layout-item size="12" large-device-size="6" padding="around-small">
                     <lightning-select data-id="plng-input" required label="Preferred Language" name="plng" value={plng}
-                        options={plOptions} class="language-picklist" onchange={handleInputChange}></lightning-select>
+                        options={displayplOptions} class="language-picklist" onchange={handleInputChange}></lightning-select>
                 </lightning-layout-item>
                 <lightning-layout-item size="12" large-device-size="6" padding="around-small" if:true={isRTAShow}>
                     <lightning-select data-id="relapp-input" required label="Relation to Applicant" name="relapp"

@@ -1,4 +1,0 @@
-<apex:page sidebar="false" standardController="OB_Archiver__ArchiveLog__c" docType="html-5.0" >
-    <c:UndoPolicyRecords recordId="{!OB_Archiver__ArchiveLog__c.Id}">   
-    </c:UndoPolicyRecords>
-</apex:page>

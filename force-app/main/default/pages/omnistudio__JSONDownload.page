@@ -1,3 +1,0 @@
-<apex:page controller="omnistudio.JSONDownloadController" contentType="application/json">
-{!jsonAsText}
-</apex:page>

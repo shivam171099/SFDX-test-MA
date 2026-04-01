@@ -1,13 +1,45 @@
+/*
+------------------------------------------------
+* @NAME             :   UpdateContentDocumentLinkForUnitTest 
+* @DESCRIPTION      :   Test class for UpdateContentDocumentLinkForUnit
+* @AUTHOR           :   
+* @DATE             :   
+* - - - - - - - - - - ---------------------------
+*/
 @isTest
-public class updateContentDocumentLinkForUnitTest {
+/*Class to test updateContentDocumentLinkForUnitTest*/
+public class UpdateContentDocumentLinkForUnitTest {
+      /**
+    * @description Test setup method to create test data including admin user for test execution
+    */
+   @testSetup
+    static void setup() {
+        UserRole adminRole = [Select Id From UserRole Where Name = 'Admin' Limit 1];
+        String uniqueUserName = 'standarduserdel23' + DateTime.now().getTime() + '@testorg.com';
+        Profile prof = [SELECT Id FROM Profile WHERE Name='System Administrator'];
+        User testUser = new User(Alias = 'standt', Email='standardusr@testorg.com',UserRoleId = adminRole.Id,
+                                 EmailEncodingKey='UTF-8', LastName='Testing', LanguageLocaleKey='en_US',
+                                 LocaleSidKey='en_US', ProfileId = prof.Id,
+                                 TimeZoneSidKey='America/Los_Angeles',
+                                 UserName=uniqueUserName);
+        insert testUser;
+        
+
+        
+        
+    }
+   
+    /*Method to execute updateContentDocumentLinkBatchForUnit*/
     static testMethod void testMethod1()
     {
-        Unit_Details__c Unit = new Unit_Details__c();
-        Unit.state__c='MA';
-        Unit.City__c='test';
-        Unit.ZipCode__c='12345';
-        Unit.Street__c='test';
-        insert Unit;
+        user usr = [select id,UserRoleId,Email from user where Email='standardusr@testorg.com' Limit 1 ];
+        System.runAs(usr) {
+            Unit_Details__c Unit = new Unit_Details__c();
+            Unit.state__c='MA';
+            Unit.City__c='test';
+            Unit.ZipCode__c='12345';
+            Unit.Street__c='test';
+            insert Unit;
         
         Integer testCases = 1;
         // create ContetnVersion records first to attach ContentDocumentLink records 
@@ -44,8 +76,10 @@ public class updateContentDocumentLinkForUnitTest {
         insert contentDocumentLinks;
         
         Test.startTest();
-        updateContentDocumentLinkBatchForUnit obj = new updateContentDocumentLinkBatchForUnit();
-        DataBase.executeBatch(obj);        
+        UpdateContentDocumentLinkBatchForUnit obj = new UpdateContentDocumentLinkBatchForUnit();// updated the Class name as part of ReviewNow Fix:Class names should comply with a naming convention.
+        Id jobId = DataBase.executeBatch(obj); 
+        System.assertEquals(true, jobId != NULL,'Job Id is not blank'); 
         Test.stopTest();
+    }
     }
 }

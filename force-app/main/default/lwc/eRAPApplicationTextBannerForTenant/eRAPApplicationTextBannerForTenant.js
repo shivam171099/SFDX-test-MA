@@ -36,10 +36,12 @@ export default class ERAPApplicationTextBannerForTenant extends LightningElement
            
            
             this.userRole = data.fields.User_Type__c.value;
-            if( this.userRole=='Tenant' || this.userRole=='Tenant Advocate' || this.userRole=='EA Shelter Provider/EA Diversion Worker' ){
+            // Sunitha : modified as part of Review now rule name : "===" should be used instead of "==" 
+            if( this.userRole==='Tenant' || this.userRole==='Tenant Advocate' || this.userRole==='EA Shelter Provider/EA Diversion Worker' ){
                 this.tenant=true;
             }
-            if(this.userRole=="Property Manager" || this.userRole=="Landlord/Owner"){
+            // Sunitha : modified as part of Review now rule name : "===" should be used instead of "==" 
+            if(this.userRole==="Property Manager" || this.userRole==="Landlord/Owner"){
                
              this.landlord=true;
             }

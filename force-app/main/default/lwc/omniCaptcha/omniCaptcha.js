@@ -54,11 +54,11 @@ import { LightningElement, api } from 'lwc';
           // let responseKey = e.detail.response;
 
           this.omniRemoteCall(params, true).then(async response => {
-            
+            console.log('response',response);
             if(response!=null){
                 window.console.log(response.result, 'response');
                 this.isHuman = response.result.IPResult.success;
-                
+                 console.log('isHuman',this.isHuman );
                 if(this.isHuman) {
                   this.omniUpdateDataJson({"isHuman":this.isHuman, "responseKey": e.detail.response});
                   const apiVersion = this.omniGetApiVersion();

@@ -16,7 +16,7 @@
 global with sharing class DocumentCheckListContoller {
     
     global String caseId{get;set;}
-    
+    // Constructor method
     global DocumentCheckListContoller(){
     } 
     global List<Case_Checklist_Item__c> DocumentCheckList{
@@ -30,29 +30,54 @@ global with sharing class DocumentCheckListContoller {
         
     }
     //Called from Visualforce Component:EA_DocCheckListForMissingID
-    global List<String> DocCheckListForMissingID{
-        get{  
-            List<String>  checkList = new List<String>();
-            if(String.isNotBlank(caseId)){
-                for(Case_Checklist_Item__c item : [select id,name,Status__c,Checklist_Item_Name__c,Case__c,EA_Sequence_Number__c from Case_Checklist_Item__c where Status__c= 'Rejected/Missing' AND case__c=:caseId AND (Checklist_Item_Name__c LIKE '%Proof of Familial Relationship%' OR Checklist_Item_Name__c LIKE '%Proof of Identity%') With SECURITY_ENFORCED]){
-                             
-                     checkList.add(item.EA_Sequence_Number__c+'. '+item.Checklist_Item_Name__c);
-                
+    global List<String> DocCheckListForMissingID {
+        get {
+            List<String> checkList = new List<String>();
+            if (String.isNotBlank(caseId)) {
+                for (Case_Checklist_Item__c item : [
+                    SELECT Id, Name, Status__c, Checklist_Item_Name__c, Case__c, EA_Sequence_Number__c 
+                    FROM Case_Checklist_Item__c 
+                    WHERE Status__c = 'Rejected/Missing' 
+                      AND Case__c = :caseId 
+                      AND (
+                          Checklist_Item_Name__c LIKE '%Proof of Familial Relationship%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Identity%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Relationship%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Guardianship and/or custody%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Pregnancy%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Earned income%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Unearned income%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Reason Not Employed%' OR
+                          Checklist_Item_Name__c LIKE '%Most current Bank statement%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Vehicle%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Other Assets and Financial Holdings%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Immigration Status%' OR
+                          Checklist_Item_Name__c LIKE '%Social Security Number%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of MA Residency%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Eviction%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Condemnation%' OR
+                          Checklist_Item_Name__c LIKE '%Proof of Unauthorized Guests%' OR
+                          Checklist_Item_Name__c LIKE '%Address History%' OR
+                          Checklist_Item_Name__c LIKE '%Domestic Violence%' OR
+                          Checklist_Item_Name__c LIKE '%Other%'
+                      )
+                    WITH SECURITY_ENFORCED
+                ]) {
+                    checkList.add(item.EA_Sequence_Number__c + '. ' + item.Checklist_Item_Name__c);
                 }
             }
-            
-            
             return checkList;
-        }set;
-        
+        }
+        set;
     }
     //Called from Visualforce Component:EA_TranslateDocChecklistForMissingID
        public List<String> getTranslateMissingIdDocChecklist() {
         List<Case_Checklist_Item__c> checkList = new List<Case_Checklist_Item__c>();
         if (String.isNotBlank(caseId)) {
+               /*Limit of 49999 added -  Added as part of review now fix:Sunitha*/
             checkList = [SELECT Id, Name, Status__c, Checklist_Item_Name__c, Case__c, Case__r.Languages__c,EA_Sequence_Number__c FROM Case_Checklist_Item__c WHERE Status__c = 'Rejected/Missing' 
                          AND Case__c = :caseId AND (Checklist_Item_Name__c LIKE '%Proof of Familial Relationship%' OR Checklist_Item_Name__c LIKE '%Proof of Identity%') 
-                         WITH SECURITY_ENFORCED];
+                         WITH SECURITY_ENFORCED LIMIT 49999];
         }
 
         List<String> translatedCheckList = new List<String>();
@@ -298,13 +323,13 @@ global with sharing class DocumentCheckListContoller {
                 //Checklist 14
                 else if(item.Checklist_Item_Name__c.contains('Address History (Complete address history for the past 3 years indicating where the family lived, rented, stayed, or slept. Must include address, dates, primary tenant’s name, phone number, & relationship to applicant & reason no longer staying there.)')){
                     if(item.Case__r.Languages__c == 'ht'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Prèv ekspilsyon nan: Tout dokiman ekspilsyon tankou Avi pou Kite, asiyasyon nan tribinal, tout jijman, tout akò, tout mosyon, egzekisyon ak avi 48 èdtan, oswa lòt dokiman nou aksepte.');
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Yon istorik adrès konplè pandan twa dènye ane yo ki endike kote fanmi an te viv, lwe, rete oswa dòmi. Enfòmasyon yo dwe gen ladan adrès, dat, telefòn lokatè prensipal la, non lokatè prensipal la, relasyon ak lokatè prensipal la ak rezon ki fè ou pa ka rete la ankò.');
                     }else if(item.Case__r.Languages__c == 'es'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Comprobante de desalojo de: Todos los documentos de desalojo, incluido el aviso de desalojo, citación judicial, todas las sentencias, todos los acuerdos, todas las mociones, ejecución y aviso de 48 horas u otro documento aceptado.');
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Historial de domicilios: Un historial completo de direcciones de los últimos tres años que indique dónde ha vivido, alquilado, se ha alojado o pasado la noche la familia. La información debe incluir la dirección, fechas, teléfono del inquilino principal, nombre del inquilino principal, relación con el inquilino principal y el motivo por el que ya no puede permanecer allí.');
                     }else if(item.Case__r.Languages__c == 'pt_PT'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Comprovação de despejo em: Todos os documentos de despejo, incluindo a Notificação de Despejo, intimação judicial, todas as decisões judiciais, todos os acordos, todas as moções, execução e notificação de 48 horas ou outro documento aceito');       
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Histórico de endereços: Um histórico completo de endereços dos últimos três anos, que demonstre onde a família morou, alugou, ficou ou dormiu. As informações devem incluir o endereço, as datas, o telefone do inquilino principal, o nome do inquilino principal, o vínculo com o inquilino principal e o motivo pelo qual você não pode mais permanecer no local.');       
                     }else if(item.Case__r.Languages__c == 'pt_BR'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Prova di Dispeju na: Tudu dokumentus di dispeju, ki ta inklui avizu di disokupason, sitason en tribunal, tudu sentensas, tudu akordu, tudu mosons, izekuson i avizu antis di 48 oras, ô otu dokumentu aseitu');
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Stóriku di Inderesus: Un istóriku kompletu di inderesus di últimus três anus, indika undi família vivi, luga, fika ô durmi. Informasons devi inklui inderesu, datas, tilifoni di inkilinu prinsipal, nomi di inkilinu prinsipal, rilason ku inkilinu prinsipal i motivu pa kual dja ka podi pirmanesi na lokal.');
                     }
                     
                     
@@ -328,13 +353,13 @@ global with sharing class DocumentCheckListContoller {
                 //Checklist 16
                 else if(item.Checklist_Item_Name__c.contains('Proof of Eviction (All eviction documents including the Notice to Quit, summons to court, all judgments, all agreements, all motions, execution and 48 hour notice. Condemnation – Documents from Code Enforcement indicating the apartment has been condemned)')){
                     if(item.Case__r.Languages__c == 'ht'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Prèv Envite San Otorizasyon yo: Lèt ki soti nan men lokatè prensipal la ki gen non, adrès, nimewo telefòn ak poukisa ou pa kapab rete avèk yo. Oswa lòt dokiman nou aksepte.');
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Prèv ekspilsyon nan: Tout dokiman ekspilsyon tankou Avi pou Kite, asiyasyon nan tribinal, tout jijman, tout akò, tout mosyon, egzekisyon ak avi 48 èdtan, oswa lòt dokiman nou aksepte.');
                     }else if(item.Case__r.Languages__c == 'es'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Prueba de huéspedes no autorizados: Carta del inquilino principal que contenga el nombre, la dirección, el número de teléfono y el motivo por el cual no puede quedarse con ellos. U otro documento aceptado.');
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Comprobante de desalojo de: Todos los documentos de desalojo, incluido el aviso de desalojo, citación judicial, todas las sentencias, todos los acuerdos, todas las mociones, ejecución y aviso de 48 horas u otro documento aceptado.');
                     }else if(item.Case__r.Languages__c == 'pt_PT'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Comprovação de hóspedes não autorizados: Carta do inquilino principal com o nome, o endereço, o número de telefone e o motivo pelo qual você não pode ficar com ele. Ou outro documento aceito.');       
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Comprovação de despejo em: Todos os documentos de despejo, incluindo a Notificação de Despejo, intimação judicial, todas as decisões judiciais, todos os acordos, todas as moções, execução e notificação de 48 horas ou outro documento aceito');       
                     }else if(item.Case__r.Languages__c == 'pt_BR'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Prova di Óspidis ka Autorizadu: Karta di inkilinu prinsipal ku nomi, morada, numeru di tilifoni i razon pa kual ka podi fika ku el.Ô otu dokumentu aseitu.');
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Prova di Dispeju na: Tudu dokumentus di dispeju, ki ta inklui avizu di disokupason, sitason en tribunal, tudu sentensas, tudu akordu, tudu mosons, izekuson i avizu antis di 48 oras, ô otu dokumentu aseitu');
                     }
                     
                     
@@ -343,13 +368,13 @@ global with sharing class DocumentCheckListContoller {
                 //Checklist 17
                else if(item.Checklist_Item_Name__c.contains('Proof of Unauthorized Guests (Letter from the primary tenant containing the name, address, phone number and why you are unable to stay with them and a Notice to Quit issued to the primary tenant for unauthorized guests.)')){
                     if(item.Case__r.Languages__c == 'ht'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Yon istorik adrès konplè pandan twa dènye ane yo ki endike kote fanmi an te viv, lwe, rete oswa dòmi. Enfòmasyon yo dwe gen ladan adrès, dat, telefòn lokatè prensipal la, non lokatè prensipal la, relasyon ak lokatè prensipal la ak rezon ki fè ou pa ka rete la ankò.');
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Prèv Envite San Otorizasyon yo: Lèt ki soti nan men lokatè prensipal la ki gen non, adrès, nimewo telefòn ak poukisa ou pa kapab rete avèk yo. Oswa lòt dokiman nou aksepte.');
                     }else if(item.Case__r.Languages__c == 'es'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Historial de domicilios: Un historial completo de direcciones de los últimos tres años que indique dónde ha vivido, alquilado, se ha alojado o pasado la noche la familia. La información debe incluir la dirección, fechas, teléfono del inquilino principal, nombre del inquilino principal, relación con el inquilino principal y el motivo por el que ya no puede permanecer allí.');
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Prueba de huéspedes no autorizados: Carta del inquilino principal que contenga el nombre, la dirección, el número de teléfono y el motivo por el cual no puede quedarse con ellos. U otro documento aceptado.');
                     }else if(item.Case__r.Languages__c == 'pt_PT'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Histórico de endereços: Um histórico completo de endereços dos últimos três anos, que demonstre onde a família morou, alugou, ficou ou dormiu. As informações devem incluir o endereço, as datas, o telefone do inquilino principal, o nome do inquilino principal, o vínculo com o inquilino principal e o motivo pelo qual você não pode mais permanecer no local.');       
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Comprovação de hóspedes não autorizados: Carta do inquilino principal com o nome, o endereço, o número de telefone e o motivo pelo qual você não pode ficar com ele. Ou outro documento aceito.');       
                     }else if(item.Case__r.Languages__c == 'pt_BR'){
-                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Stóriku di Inderesus: Un istóriku kompletu di inderesus di últimus três anus, indika undi família vivi, luga, fika ô durmi. Informasons devi inklui inderesu, datas, tilifoni di inkilinu prinsipal, nomi di inkilinu prinsipal, rilason ku inkilinu prinsipal i motivu pa kual dja ka podi pirmanesi na lokal.');
+                        translatedCheckList.add(item.EA_Sequence_Number__c + '. '+'Prova di Óspidis ka Autorizadu: Karta di inkilinu prinsipal ku nomi, morada, numeru di tilifoni i razon pa kual ka podi fika ku el.Ô otu dokumentu aseitu.');
                     }
                     
                 }
