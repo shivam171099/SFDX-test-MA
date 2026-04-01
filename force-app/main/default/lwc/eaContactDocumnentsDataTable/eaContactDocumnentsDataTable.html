@@ -1,0 +1,16 @@
+<template>
+    <div class="slds-box">
+        <lightning-card title={CardTitle} icon-name="standard:file" variant="narrow">
+        </lightning-card>
+        <div>
+            <div class="width">
+                <template if:true={attachmentList}>
+                    <lightning-datatable key-field="Id" data={attachmentList} columns={columns} sorted-by={sortBy}
+                        sorted-direction={sortDirection} onsort={doSorting} hide-checkbox-column="true"
+                        draft-values={saveDraftValues} onsave={handleSave}>
+                    </lightning-datatable>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,9 +1,29 @@
-global class updateContentDocumentLinkBatchForContact implements Database.Batchable<sObject>{
+/*
+------------------------------------------------------------------------------------------------------------------------------
+* @NAME         :  updateContentDocumentLinkBatchForContact
+* @DESCRIPTION  :  Class to update ContentDocumentLink for Contact
+* @AUTHOR       :  
+* @DATE         :  
+------------------------------------------------------------------------------------------------------------------------------
+* MODIFICATION LOG:
+* DEVELOPER                   DATE                        DESCRIPTION
+* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+*/
+
+global class UpdateContentDocumentLinkBatchForContact implements Database.Batchable<sObject>{
+    
+    /**
+		Get query to get ContentDocumentLink records where ShareType needs to be updated. 
+	**/
     global Database.QueryLocator start(Database.BatchableContext BC) {
         
         String query = 'SELECT Id, ContentDocumentId, ShareType, LinkedEntityId FROM ContentDocumentLink where LinkedEntityId IN (SELECT Id FROM Contact where LastModifiedDate > 2023-04-15T00:11:12.627+05:30)';
         return Database.getQueryLocator(query);
     }
+    
+    /**
+		Update ShareType to 'I' on ContentDocumentLink records where ShareType not equals to 'I'.
+	**/
     
     global void execute(Database.BatchableContext BC, List<ContentDocumentLink> cdlList) {
         for(ContentDocumentLink cdl : cdlList) { 
@@ -17,10 +37,13 @@ global class updateContentDocumentLinkBatchForContact implements Database.Batcha
             update cdlList;
         } 
         catch(Exception e) {
-            System.debug(e);
+            System.debug(LoggingLevel.ERROR, 'ERROR' + e); // added LoggingLevel as part of ReviewNow fix
         }  
     }
     
+    /**
+	  Add any post-processing logic in below method 
+	**/
     global void finish(Database.BatchableContext BC) {
     }
 }

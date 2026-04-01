@@ -1,7 +1,10 @@
 @isTest
+/*Class to test OwnerMismatchReportController*/
 private class OwnerMismatchReportControllerTest {
-
-    static testMethod void testController() {
+    
+     //test Setup method : Added as part of review now fix
+     @testSetup
+    static void setupTestData() {
 
         // create a test account
         Account testAccount = new Account(Name='Test Account');
@@ -28,29 +31,35 @@ private class OwnerMismatchReportControllerTest {
         insert testCaseStatus;
 
         // create a test content version and link it to the test case
-        List<ContentVersion> testContentVersions = DataFactoryTest.createContentVersionNLinks(testCase, 1);
-        ContentVersion testContentVersion = testContentVersions[0];
-
-        // get an existing user
+        DataFactoryTest.createContentVersionNLinks(testCase, 1);
+       
+    }
+    
+    
+    @isTest
+    // test owner method
+    public static void testOwnerMismatchReportController(){
+         // get an existing user
         User testUser = [SELECT Id FROM User WHERE IsActive = true AND Profile.Name = 'System Administrator' LIMIT 1];
 
         // set the current user as the test user
         System.runAs(testUser) {
 
+            Test.startTest();
             // create the controller instance
-            OwnerMismatchReportController controller = new OwnerMismatchReportController();
-
+            ownerMismatchReportController ownerMismatchCont = new ownerMismatchReportController(); //Updated Variable Name with Camel Case naming convention
+			Test.stopTest();
             // test that the lstCase variable is not null and does not contain the test case
-            System.assertNotEquals(controller.lstCase, null);
-            System.assertEquals(controller.lstCase.size(), 0);
+            System.assertNotEquals(ownerMismatchCont.lstCase, null, 'Expected lstCase to not be null, but it was null.');
+            System.assertEquals(ownerMismatchCont.lstCase.size(), 0, 'Expected lstCase to be empty, but it was not.');
 
             // test the getExport method
-            PageReference pageRef = controller.getExport();
-            System.assertEquals(pageRef, null);
-            System.assertEquals(controller.isExport, true);
+            PageReference pageRef = ownerMismatchCont.getExport();
+            System.assertEquals(pageRef, null,'Expected pageRef to be null, but it was not.');
+            System.assertEquals(ownerMismatchCont.isExport, true, 'Expected isExport to be true, but it was false.');
 
         }
 
     }
-
+   
 }

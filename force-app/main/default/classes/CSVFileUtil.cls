@@ -35,7 +35,7 @@ public class CSVFileUtil {
         try {
             lines = contents.split('\n');
         } catch (System.ListException e) {
-            System.debug('Limits exceeded?' + e.getMessage());
+            System.debug(LoggingLevel.ERROR,'Limits exceeded?' + e.getMessage()); // For better readability and cleaner log, use LoggingLevel enum as parameter with System.debug statement: Review Now fix
         }
         Integer num = 0;
         for(String line : lines) {

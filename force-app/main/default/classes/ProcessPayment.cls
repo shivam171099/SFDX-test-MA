@@ -1,3 +1,4 @@
+// Class to generate payment records after satisfying all validations
 public with sharing class ProcessPayment {
     
     public static Map<Integer, String> mapMonthNames = new Map<Integer, String>{1  => 'January',
@@ -12,7 +13,7 @@ public with sharing class ProcessPayment {
         10 => 'October',
         11 => 'November',
         12 => 'December'};
-            
+            // helper method to call from Flow.
             @invocablemethod(label='generatePayments')
             public static void generatePayments(List<Id> parms){
                 if(parms!=null && parms.size() >0){
@@ -20,7 +21,7 @@ public with sharing class ProcessPayment {
                 }
             }
     
-    
+    // assign Landlord Attributes
     public static payment__c assignLandlordAttributes(payment__c pay, case landlordCase)
     {
         pay.paid_to_rental__c = landlordCase.Landlord_Contact__c;
@@ -52,7 +53,7 @@ public with sharing class ProcessPayment {
     }
     
     
-    
+    // assign Payment Attributes
     public static payment__c assignPaymentAttributes(payment__c pay, case tenantCase)
     {
         if(tenantCase.Date_Review_1_Complete__c  != null){
@@ -69,7 +70,7 @@ public with sharing class ProcessPayment {
         
         return pay;
     }
-    
+    // Method called from a button Generate button from Case record page of RAFT layout.
     @Auraenabled
     public static String createPaymentRecord(String caseId){
         String returnValue= 'No payment records are created.';
@@ -79,8 +80,8 @@ public with sharing class ProcessPayment {
             Payment__c payment;
             Set<String> setVerificationStatus = new Set<String>{'Verified', 'Verified by Worker'};
             Set<String> invalidIDmeVerificationStatus = new Set<String>{'Requested by Worker','Requested by Pallium','ID.me Response Received and Not Verified','Timed Out'};    
-                Case paymentCaseVar;
-            List<Case> lstTenantCases = [SELECT Id,RecordTypeId,Renters_Contact__c,Renters_Contact__r.ID_me_Verification__c,ByPass_Validation_For_Admin__c, Utilities_Only_Case__c,  Date_Review_1_Complete__c, ParentId, Parent.Risk_Level__c, RecordType.Name,ID_me_Verification__c,Shared_Banking_Indicator__c, Is_Converted_LOI__c,Untrusted_List_Indicator__c,Risk_Level__c,Composite_Risk_Score__c                                
+            Case paymentCaseVar;
+            List<Case> lstTenantCases = [SELECT Id,RecordTypeId,Renters_Contact__c,Renters_Contact__r.ID_me_Verification__c,ByPass_Validation_For_Admin__c, Utilities_Only_Case__c,  Date_Review_1_Complete__c, ParentId,Parent.Program_Type__c, Parent.Risk_Level__c, RecordType.Name,ID_me_Verification__c,Shared_Banking_Indicator__c, Is_Converted_LOI__c,Untrusted_List_Indicator__c,Risk_Level__c,Composite_Risk_Score__c                                
                                          FROM Case
                                          WHERE Id=: caseId AND Status in('QA/QC Review','Funding Decision') AND RecordType.Name IN('RAFT Application','HomeBASE Application')
                                          WITH SECURITY_ENFORCED
@@ -110,13 +111,18 @@ public with sharing class ProcessPayment {
             Case landlordCase;
             
             List<Case> lstLandlordCases = [SELECT Id, //Select_Payment_Method__r.Billing_Account__c,
-                                           Select_Payment_Method__r.Name_on_the_Account__c, ContactId, Contact.AccountId, Select_Payment_Method__r.Verification_Status__c,Select_Payment_Method__r.Preferred_Method_of_Payment__c, Landlord_Contact__c,Contact.Contact_Type__c,Contact.Property_Manager_Verification_Status__c,Landlord_Contact__r.Property_Manager_Verification_Status__c  FROM Case WHERE (ParentId=:caseId) AND RecordType.Name = 'Landlord Application' AND IsClosed  = false  WITH SECURITY_ENFORCED LIMIT 1];
+                                           Select_Payment_Method__r.Name_on_the_Account__c, ContactId, Contact.ID_me_Verification__c, Contact.AccountId, Select_Payment_Method__r.Verification_Status__c,Select_Payment_Method__r.Preferred_Method_of_Payment__c, Landlord_Contact__c,Contact.Contact_Type__c,Contact.Property_Manager_Verification_Status__c,Landlord_Contact__r.Property_Manager_Verification_Status__c  FROM Case WHERE (ParentId=:caseId) AND RecordType.Name = 'Landlord Application' AND IsClosed  = false  WITH SECURITY_ENFORCED LIMIT 1];
             //query payment verification status from payment method
-            if(lstLandlordCases.size() > 0 )
+             /*{} added - Added as part of review now fix:Sunitha*/
+            if(lstLandlordCases.size() > 0 ){
                 landlordCase = lstLandlordCases[0];
-            else if(!paymentCaseVar.Utilities_Only_Case__c)
+                if(invalidIDmeVerificationStatus.contains(landlordCase.Contact.ID_me_Verification__c) &&  paymentCaseVar.RecordType.Name != 'HomeBASE Application'){
+                    return 'Invalid ID.me verification status to generate payments';
+                }
+            }
+            else if(!paymentCaseVar.Utilities_Only_Case__c){
                 return 'A landlord case needs to be associated before generating the payments';
-            
+            }
             
             Set<String> setExpenseDetailsWithoutPayment = expenseDetailWithoutPayment(caseId);
             
@@ -346,8 +352,10 @@ public with sharing class ProcessPayment {
                     for(Expense_Detail__c expenseDetail : lstExpenseDetailsStipend){
                         if(!setExpenseDetailsWithoutPayment.contains(expenseDetail.Id)){
                             List<String> monthsStipend = new List<String>();
-                            if(expenseDetail.Verified_Stipend_Months__c != null)   
+                            /*{} added - Added as part of review now fix:Sunitha*/
+                            if(expenseDetail.Verified_Stipend_Months__c != null){
                                 monthsStipend =  monthStipendBreaker(expenseDetail.Verified_Stipend_Months__c);
+                            }
                             for(String monthvar : monthsStipend){
                                 payment = new Payment__c();
                                 payment.Month__c = monthvar;
@@ -441,15 +449,15 @@ public with sharing class ProcessPayment {
                                 payment.Expense_Detail__c = expenseDetail.Id;
                                 if(expenseDetail.Utilities__c == 'Moving'){
                                     payment.Payment_Reason__c = 'MOV';
-                                    system.debug('if'+payment.Payment_Reason__c );
+                                    
                                 }
                                 else if (expenseDetail.Utilities__c == 'Furnishing'){
                                     payment.Payment_Reason__c = 'FUR';
-                                     system.debug('else if'+payment.Payment_Reason__c );
+                                    
                                 }
                                 else {
                                     payment.Payment_Reason__c = 'OTHER';
-                                    system.debug('else'+payment.Payment_Reason__c );
+                                    
                                 }
                                 payment.Account_Number__c = expenseDetail.Account_Number__c;
                                 payment.Paid_To_Utility__c = expenseDetail.ERAP_Provider__c;
@@ -470,7 +478,7 @@ public with sharing class ProcessPayment {
                     }
                 }
                 
-                System.debug('lstExpenseDetailsLandlordMiscellaneous >> ' + lstExpenseDetailsLandlordMiscellaneous);
+              
                 if(!lstExpenseDetailsLandlordMiscellaneous.isEmpty()){
                     for(Expense_Detail__c expenseDetail : lstExpenseDetailsLandlordMiscellaneous){
                         if(!setExpenseDetailsWithoutPayment.contains(expenseDetail.Id)){
@@ -506,7 +514,7 @@ public with sharing class ProcessPayment {
                 Decimal cap = 0;
                 Boolean paymentVerificationStatus = checkPaymentVerificationStatus(landlordCase);
                 List<Payment__c> allPaymentsList = new List<Payment__c>();//= Null;
-                system.debug('paymentVerificationStatus->'+paymentVerificationStatus);
+               
                 // added bypass logic for system admin
                 if(paymentCaseVar.RecordType.Name.equals('RAFT Application') ){//&& !paymentCaseVar.ByPass_Validation_For_Admin__c){
                     cap = getExceedPaymentGenerationCap('RAFT Application');
@@ -547,7 +555,11 @@ public with sharing class ProcessPayment {
                         returnValue = 'Payments not generated.All documents need to be marked as Accepted or Not required before generating the payments.';
                     } else if((paymentVerificationStatus!=null) && (!paymentVerificationStatus)){
                         returnValue = 'The payment method must be verified before payments can be generated.';
-                    }else{     
+                    }
+                    else if((verifyIncomeDeductionMHDTAandAMI(caseId) != null) && (verifyIncomeDeductionMHDTAandAMI(caseId))){
+                        returnValue = 'All incomes/deductions must either be verified or rejected to generate payments.';
+                    }
+                    else{     
                         insert lstPayments;
                         returnValue = 'Payments generated. Please refresh the page.';
                     }
@@ -566,8 +578,28 @@ public with sharing class ProcessPayment {
             return returnValue;
         }
     }
-    
-    
+    // Changes for DHC-4676
+    private static Boolean verifyIncomeDeductionMHDTAandAMI(String caseId){
+        // Check if any incomes/deductions are not verified
+        AggregateResult countNotVerifiedIncomes = [SELECT COUNT(Id) FROM Income__c WHERE Case__c =: caseId AND Verification_Status__c = 'Not Verified' WITH SECURITY_ENFORCED];
+        Set<String> setMHDTAverificationStatus = new Set<String>{'Verified by Worker', 'Verified by Automated Service - Green'};
+        // If there are unverified incomes/deductions, proceed with MH/DTA and AMI checks
+        if((Integer)countNotVerifiedIncomes.get('expr0') > 0) {
+            Case caseInfo = [SELECT ID, Record_Type_Name__c, Verification_Status__c, AMI__c FROM Case WHERE ID =: caseId WITH SECURITY_ENFORCED LIMIT 1];
+            
+            // Check the new logic conditions
+            Boolean VerifiedByWorkerWithAMIgreaterThenFifty = setMHDTAverificationStatus.Contains(caseInfo.Verification_Status__c) && caseInfo.AMI__c > 50;
+            
+            Boolean VerificationRejectedByService = caseInfo.Verification_Status__c == 'Rejected by Automated Service';
+            
+            // Return true if either condition is met
+            If((VerifiedByWorkerWithAMIgreaterThenFifty || VerificationRejectedByService) && caseInfo.Record_Type_Name__c != 'HomeBASE_Application'){
+                return true;
+            }
+        }
+        return false;
+    }
+	// expense Detail Without Payment
     private static Set<String> expenseDetailWithoutPayment(String caseId){
         List<String> lstExpenseDetailsAllTypes = new List<String>();
         Set<String> setExpenseDetailsWithoutPayment = new Set<String>();
@@ -582,12 +614,12 @@ public with sharing class ProcessPayment {
         return setExpenseDetailsWithoutPayment;
     }
     
-    
+     // month Stipend Breaker
     private static List<String> monthStipendBreaker(String lstStipendMonth){
         List<String> monthStipendSepareted = lstStipendMonth.split(';');
         return monthStipendSepareted;
     }
-    
+    // check Payment Generation
     private static Boolean checkPaymentGeneration(Decimal cap, List<Payment__c> lstPayments){
         Decimal sumAllPayments = 0;
         
@@ -620,26 +652,26 @@ public with sharing class ProcessPayment {
     }
     //DHC-1895 changes ends
     
-    
+    // get Exceed Payment Generation Cap
     private static Decimal getExceedPaymentGenerationCap(String caseRecordTypeName){
         return [SELECT Cap__c FROM Exceed_Payment_Generation_Cap__mdt WHERE Case_Record_Type__c =: caseRecordTypeName  
-                AND Its_for_payment_generation__c = False WITH SECURITY_ENFORCED LIMIT 1].Cap__c;
+                AND Its_for_payment_generation__c = True WITH SECURITY_ENFORCED LIMIT 1].Cap__c;
     }
-    
+    // Check Verified Amount
     private static Boolean isVerifiedAmountValid(Decimal verifiedAmount){
         if(verifiedAmount == null){
             return false;
         }
         return true;
     }
-    
+    // fix Message Expense Verified Amount
     private static String fixMessageExpenseVerifiedAmount(String expenseDetailCode){
         return 'The expense ' + expenseDetailCode + ' cannot have a verified amount empty. Please, fix it before try again.';
     }
-    
+    // check Missing Documents
     @TestVisible    
     private static Boolean checkMissingDocuments(String caseId){
-        AggregateResult countNotAcceptedDoc = [SELECT COUNT(Id) FROM Case_Checklist_Item__c WHERE Case__c =: caseId AND Status__c NOT IN ('Accepted','Not Required') ];
+        AggregateResult countNotAcceptedDoc = [SELECT COUNT(Id) FROM Case_Checklist_Item__c WHERE Case__c =: caseId AND Status__c NOT IN ('Accepted','Not Required') WITH SECURITY_ENFORCED];
         
         if(countNotAcceptedDoc.get('expr0') != null && (Integer)countNotAcceptedDoc.get('expr0') > 0){
             return true;
@@ -655,7 +687,7 @@ public with sharing class ProcessPayment {
     // made um set for FMR
     // made um set for LMR
     // made um set for STP
-    
+    //expense Detail Arrerage
     private static Set<String> expenseDetailArrerage(String caseId){
         List<String> lstExpenseDetailsAllTypes = new List<String>();
         Set<String> setExpenseDetailArrerage = new Set<String>();
@@ -669,7 +701,7 @@ public with sharing class ProcessPayment {
         
         return setExpenseDetailArrerage;
     }
-    
+    // expense Detail Security Deposit
     private static Set<String> expenseDetailSecurityDeposit(String caseId){
         List<String> lstExpenseDetailsAllTypes = new List<String>();
         Set<String> setExpenseDetailSecurityDeposit = new Set<String>();
@@ -684,7 +716,7 @@ public with sharing class ProcessPayment {
         return setExpenseDetailSecurityDeposit;
     }
     
-    
+    // expense Detail First Month
     private static Set<String> expenseDetailFirstMonth(String caseId){
         List<String> lstExpenseDetailsAllTypes = new List<String>();
         Set<String> setExpenseDetailFirstMonth = new Set<String>();
@@ -698,7 +730,7 @@ public with sharing class ProcessPayment {
         
         return setExpenseDetailFirstMonth;
     }
-    
+    // expense Detail Last Month
     private static Set<String> expenseDetailLastMonth(String caseId){
         List<String> lstExpenseDetailsAllTypes = new List<String>();
         Set<String> setExpenseDetailLastMonth = new Set<String>();
@@ -712,7 +744,7 @@ public with sharing class ProcessPayment {
         
         return setExpenseDetailLastMonth;
     }
-    
+    // expense Detail Stipend
     private static Set<String> expenseDetailStipend(String caseId){
         List<String> lstExpenseDetailsAllTypes = new List<String>();
         Set<String> setExpenseDetailStipend = new Set<String>();
@@ -726,7 +758,7 @@ public with sharing class ProcessPayment {
         
         return setExpenseDetailStipend;
     }
-    
+    // validate Landlord Verification Status
     private static Boolean validateLandlordVerificationStatus(String caseId){
         
         List<Case> lstCase = [SELECT Id, Landlord_Contact__c FROM Case WHERE ParentId =: caseId AND Landlord_Contact__r.Verification_Status__c IN ('Verified by Automated Service - Green', 'Verified by Worker', 'Verified by Automated Service - Yellow') AND IsClosed = false AND RecordType.DeveloperName = 'Landlord_Application' WITH SECURITY_ENFORCED LIMIT 1];
@@ -761,22 +793,22 @@ public with sharing class ProcessPayment {
         }
         return olderPaymentRecords;
     }
-
+	// calculate Benefit
     @AuraEnabled(cacheable=true)
     public static Boolean calculateBenefit(Id caseId){
        Boolean limitAvailable = true;
+       try{
        Decimal cap = getExceedPaymentGenerationCap('RAFT Application');
        Case tenantCase = [Select Id, Renters_Contact__c from Case where Id = :caseId WITH SECURITY_ENFORCED LIMIT 1];
        List<Payment__c> paymentrecords = getExistingPayments(tenantCase);
-       System.debug('paymentrecords >> ' + JSON.serialize(paymentrecords));
+       
        if(!paymentrecords.isEmpty()){
         Decimal sumAllPayments = 0;
         
         for(Payment__c varPayment : paymentrecords){
             sumAllPayments += varPayment.Payment_Amount__c;
         }
-        System.debug('sumAllPayments >> ' + sumAllPayments);
-        System.debug('cap >> ' + cap);
+        
         if(sumAllPayments < cap){
             limitAvailable = true;
         } else{
@@ -784,31 +816,35 @@ public with sharing class ProcessPayment {
         }
        }
        return  limitAvailable;
+       }catch (Exception e) {/*No Proper Error Handling - Added as part of review now fix:Neha*/
+            CreateLogMessage.logMessageRecord('ProcessPayment', 'calculateBenefit', e.getMessage() + '>>Line No.' + e.getLineNumber(), 'ERROR');
+            return limitAvailable;
+        }
     }
-
+	// Check Shared Banking Indicator
     private static Boolean isSharedBankingIndicatorYes(Case varCase){
         if(varCase.Shared_Banking_Indicator__c == 'Yes'){
             return true;
         }
         return false;
     }
-
+	// Check Pallium List Item Completed And Approved
     private static Boolean checkPalliumListItemCompletedAndApproved (Case varCase){
         List<Pallium_List_Item__c> lstPalliumListItem = [SELECT Id, Approval_Status__c
         FROM Pallium_List_Item__c
         WHERE Associated_Case__c =: varCase.Id
         AND Active__c = true
         AND RecordType.DeveloperName = 'Untrusted'
-        WITH SECURITY_ENFORCED];
+        WITH SECURITY_ENFORCED LIMIT 50000];
         if(!lstPalliumListItem.isEmpty()){
             return true;
         }
         return false;
     }
-
+	// Check Risk Level
     private static Boolean isRiskLevelBlank(Case varCase){
         // add split case check
-        if(!String.isBlank(varCase.ParentId)){
+        if(!String.isBlank(varCase.ParentId)  && (varCase.Parent.Program_Type__c == 'HomeBASE' || varCase.Parent.Program_Type__c == 'RAFT')){
             if(String.isBlank(varCase.Parent.Risk_Level__c)){
                 return true;
             }

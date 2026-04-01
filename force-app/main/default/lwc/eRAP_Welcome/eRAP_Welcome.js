@@ -20,7 +20,8 @@ export default class ERAP_Welcome extends NavigationMixin(LightningElement)  {
     
     handleChange(event) {
         const selectedOption = event.detail.value;
-        if(selectedOption=='Yes'){
+        // Fixed Review Now Violation : Mahesh
+        if(selectedOption=== 'Yes'){
         this.showApplicationNumber=true;
         }
         else{
@@ -42,8 +43,8 @@ export default class ERAP_Welcome extends NavigationMixin(LightningElement)  {
                 return validSoFar && inputField.checkValidity();
             }, true);
         if (isInputsCorrect) {
-           
-        if (this.isMEAppNumber=='Yes'){
+           // Fixed Review Now Violation : Mahesh
+        if (this.isMEAppNumber=== 'Yes'){
                
             this[NavigationMixin.Navigate]({
                 "type": "standard__webPage",

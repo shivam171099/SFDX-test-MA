@@ -1,0 +1,9 @@
+<apex:component access="global" controller="EA_ShelterProviderNoticeCtrl">
+    <apex:attribute name="caseRecordId" type="String" description="This is the Id of the case" access="global" assignTo="{!caseId}" />
+    
+    <apex:outputPanel rendered="{!HasContent}">
+        {!content}<br/><br/>
+    </apex:outputPanel>
+    
+    {!content2}<br/><br/>
+</apex:component>

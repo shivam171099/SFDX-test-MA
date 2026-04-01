@@ -339,8 +339,8 @@ export default class ChangeOwnerTask extends LightningElement {
 
     // button change owner
     handleChangeOwner(event){
-
-        if(this.taskToUser.Id == '' && this.taskToUser.Name == ''){
+         // Fixed Review Now Violation : Mahesh
+        if(this.taskToUser.Id === '' && this.taskToUser.Name === ''){
             const event = new ShowToastEvent({
                 title: 'Task',
                 message: 'Please select the new Task owner.',
@@ -433,8 +433,8 @@ export default class ChangeOwnerTask extends LightningElement {
 
         getFromUserTasks({fromUserId: this.moveTaskFromUser.Id})
         .then(result => {
-            
-            if(result.length == 0){
+            // Fixed Review Now Violation : Mahesh
+            if(result.length === 0){
                 
                 const event = new ShowToastEvent({
                     title: 'Task',
@@ -491,7 +491,7 @@ export default class ChangeOwnerTask extends LightningElement {
             let selectedRows = this.template.querySelectorAll('lightning-input[data-key="firstColumnCheckbox"]');
             this.isAllSelected = false;
             selectedRows.forEach(row => {
-                if (row.type == 'checkbox') {
+                if (row.type === 'checkbox') { 
                     row.checked = event.target.checked;
                     if(event.target.checked){
                         this.isAllSelected = true;
@@ -508,7 +508,8 @@ export default class ChangeOwnerTask extends LightningElement {
             let firstColumnSelectedRecord = [];
             let firstColumnCheckboxRows = this.template.querySelectorAll('lightning-input[data-key="firstColumnCheckbox"]');
             firstColumnCheckboxRows.forEach(row => {
-                if (row.type == 'checkbox' && row.checked) {
+                // Fixed Review Now Violation : Mahesh
+                if (row.type === 'checkbox' && row.checked) {
                     firstColumnSelectedRecord.push(row.dataset.id);
                 }
             });
@@ -516,7 +517,8 @@ export default class ChangeOwnerTask extends LightningElement {
             let selectedRecord = '';
             let singleColumnCheckbox = this.template.querySelectorAll('lightning-input[data-key="singleSelectColumnCheckbox"]');
             singleColumnCheckbox.forEach(row => {
-                if (row.type == 'checkbox' && row.checked) {
+                // Fixed Review Now Violation : Mahesh
+                if (row.type === 'checkbox' && row.checked) {
                     selectedRecord = row.value;
                 }
             });

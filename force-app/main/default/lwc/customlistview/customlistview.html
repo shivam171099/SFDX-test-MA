@@ -1,0 +1,31 @@
+<template>
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-1">
+                    <lightning-combobox
+                        label={objectLabel}
+                        value={listViewApiName}
+                        options={listViewOptions}
+                        onchange={handleListViewChange}
+                        class="custom-combobox"
+                        placeholder="Select List View">
+                    </lightning-combobox>
+                </div>
+            </div>
+            <template if:true={columns.length}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={records}
+                    columns={columns}
+                    sorted-by={sortedBy}
+                    sorted-direction={sortedDirection}
+                    onsort={updateColumnSorting}
+                    hide-checkbox-column
+                    class="custom-datatable">
+                </lightning-datatable>
+                <template if:false={records.length}>
+                    <p class="no-records-message">No items to display.</p>
+                </template>
+            </template>
+        </div>
+</template>

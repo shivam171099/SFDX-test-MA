@@ -1,5 +1,6 @@
+// Class to controll task information, assign owner, update information
 public with sharing class TaskController {
-    
+    // method to get task details.
     @AuraEnabled
     public static List<TaskWrapper> getFromUserTasks(String fromUserId){
         try {
@@ -20,7 +21,7 @@ public with sharing class TaskController {
         }
     }
 
-
+	// method to update Change Task Owner
     @AuraEnabled
     public static String updateChangeTaskOwner(String moveTaskFromUser,String taskToUser){
         try {
@@ -28,8 +29,8 @@ public with sharing class TaskController {
             User moveTaskFromUserParsed = (User)JSON.deserialize(moveTaskFromUser, User.class);
             User taskToUserParsed = (User)JSON.deserialize(taskToUser, User.class);
             List<Task> lstTaskToUpdate = new List<Task>();
-
-            for(Task varTask : [SELECT Id,OwnerId FROM Task WHERE OwnerId =:moveTaskFromUserParsed.Id WITH SECURITY_ENFORCED]){
+             /*Limit of 49999 added -  Added as part of review now fix:Sunitha*/
+            for(Task varTask : [SELECT Id,OwnerId FROM Task WHERE OwnerId =:moveTaskFromUserParsed.Id WITH SECURITY_ENFORCED LIMIT 49999]){
                 varTask.OwnerId = taskToUserParsed.Id;
                 lstTaskToUpdate.add(varTask);
             }
@@ -49,7 +50,7 @@ public with sharing class TaskController {
 
 
 
-
+	// Method to update Change Selected Task Owner
     @AuraEnabled
     public static String updateChangeSelectedTaskOwner(List<String> taskIds, String taskToUser){
         try {
@@ -57,7 +58,8 @@ public with sharing class TaskController {
             User taskToUserParsed = (User)JSON.deserialize(taskToUser, User.class);
             List<Task> lstTaskToUpdate = new List<Task>();
             String nameMoveTaskFromUser = '';
-            for(Task varTask : [SELECT Id,OwnerId, Owner.Name FROM Task WHERE Id IN :(taskIds)]){
+             /*LIMIT of 49999 added - Added as part of review now fix:Sunitha*/
+            for(Task varTask : [SELECT Id,OwnerId, Owner.Name FROM Task WHERE Id IN :(taskIds) LIMIT 49999]){
                 varTask.OwnerId = taskToUserParsed.Id;
                 lstTaskToUpdate.add(varTask);
             }
@@ -79,7 +81,7 @@ public with sharing class TaskController {
             throw new AuraHandledException(e.getMessage());
         }
     }
-
+	// method to fetch Records
     @AuraEnabled
     public static List<ResultWrapper> fetchRecords(SearchWrapper inputWrapper) {
         try {
@@ -119,13 +121,13 @@ public with sharing class TaskController {
     }
 
 
-
+	// method to check Allow To Change Owner List View
     @AuraEnabled
     public static Boolean isAllowToChangeOwnerListView(){
-
+        try{
         Id sysAdminId = [SELECT Id FROM Profile WHERE Name = 'System Administrator' LIMIT 1].Id;
-        
-        List<PermissionSetAssignment> lstPermissionsetCuerrentUser = [SELECT PermissionSetId FROM PermissionSetAssignment WHERE AssigneeId =:UserInfo.getUserId() AND PermissionSet.Name IN ('Business_Administrator', 'Supervisor')];
+         /*LIMIT of 49999 added - Added as part of review now fix:Sunitha*/
+        List<PermissionSetAssignment> lstPermissionsetCuerrentUser = [SELECT PermissionSetId FROM PermissionSetAssignment WHERE AssigneeId =:UserInfo.getUserId() AND PermissionSet.Name IN ('Business_Administrator', 'Supervisor') LIMIT 49999];
     
         if(UserInfo.getProfileId() == sysAdminId){
             return true;
@@ -134,14 +136,18 @@ public with sharing class TaskController {
             return true;
         }
         return false;
+        }catch (Exception e) {/*No Proper Error Handling - Added as part of review now fix:Neha*/
+            CreateLogMessage.logMessageRecord('TaskController', 'isAllowToChangeOwnerListView', e.getMessage() + '>>Line No.' + e.getLineNumber(), 'ERROR');
+            return false;
+        }
     }
-
+	// Wrapper Class
     public class ResultWrapper{
         @AuraEnabled public String mainField{get;set;}
         @AuraEnabled public String subField{get;set;}
         @AuraEnabled public String id{get;set;}
     }
-
+	// Wrapper Class
     public class SearchWrapper {
         @AuraEnabled public String objectApiName{get;set;}
         @AuraEnabled public String fieldApiName{get;set;}
@@ -152,7 +158,7 @@ public with sharing class TaskController {
         @AuraEnabled public String parentFieldApiName{get;set;}
     }
 
-
+	// Wrapper Class
     public class TaskWrapper{
         @AuraEnabled public String name{get;set;}
         @AuraEnabled public String subject{get;set;}

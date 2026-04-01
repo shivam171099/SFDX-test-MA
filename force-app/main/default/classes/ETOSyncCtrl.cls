@@ -92,10 +92,10 @@ public without sharing class ETOSyncCtrl {
                  String constructurl = getETOSettings().Base_URL__c + '/API/Security.svc/SSOSiteLogin/' + getETOSettings().Site_ID__c.intValue() + '/' + getETOSettings().Enterprise_GUID__c + '/' +  SSOAuthenticateResult.get('SSOAuthToken') + '/-5';
                  result = getETOAuthTokenUsingSSOToken(constructurl);
                } else {
-                   throw new flowException(response.getStatusCode() + ' Error: ' + response.getStatus());
+                   throw new FlowException(response.getStatusCode() + ' Error: ' + response.getStatus());
                }
            } catch (exception e) {
-               throw new flowException('Exception: ' + e.getMessage());
+               throw new FlowException('Exception: ' + e.getMessage());
            }
         return result;
     }
@@ -123,10 +123,10 @@ public without sharing class ETOSyncCtrl {
                  String responseBody = response.getBody();
                  result = responseBody.replaceAll('"', '');
                } else {
-                   throw new flowException(response.getStatusCode() + ' Error: ' + response.getStatus());
+                   throw new FlowException(response.getStatusCode() + ' Error: ' + response.getStatus());
                }
            } catch (exception e) {
-               throw new flowException('Exception: ' + e.getMessage());
+               throw new FlowException('Exception: ' + e.getMessage());
            }
         return result;
     }
@@ -138,9 +138,11 @@ public without sharing class ETOSyncCtrl {
       String enterpriseGUID = getETOSettings().Enterprise_GUID__c;
       String response = getETOParticipant(constructurl, enterpriseGUID, securityToken);
       return response;
-      }catch (Exception e) {/*Added ErrorLogging LWCETOParticipant - Added as part of review now fix:Neha */
+      } catch (Exception e) {/*Added ErrorLogging LWCETOParticipant - Added as part of review now fix:Neha */
             CreateLogMessage.logMessageRecord('ETOSyncCtrl', 'getLWCETOParticipant', e.getMessage() + '>>Line No.' + e.getLineNumber(), 'ERROR');
-            return null;
+            return JSON.serialize(new Map<String, Object>{
+                'detail' => e.getMessage()
+            });
         }
     }
     /*Retrieves ETOParticipant - Added as part of review now fix:Sunitha */
@@ -160,10 +162,10 @@ public without sharing class ETOSyncCtrl {
             if(request != null && response.getStatusCode() == 200) {
                    result = response.getBody();
                } else {
-                throw new flowException(response.getStatusCode() + ' Error: ' + response.getStatus());
+                throw new FlowException(response.getStatusCode() + ' Error: ' + response.getStatus());
                }
            } catch (exception e) {
-               throw new flowException('Exception: ' + e.getMessage());
+               throw new FlowException('Exception: ' + e.getMessage());
            }
         return result;
     }
@@ -183,12 +185,20 @@ public without sharing class ETOSyncCtrl {
             HttpResponse response = http.send(request);
             if(request != null && response.getStatusCode() == 200) {
                    result = response.getBody();
-               } else {
-                throw new flowException(response.getStatusCode() + ' Error: ' + response.getStatus());
-               }
-           } catch (exception e) {
-               throw new flowException('Exception: ' + e.getMessage());
-           }
+            } else if (response != null && response.getStatusCode() == 500) {
+                // If ETO returns 500 for "Participant ... doesn't exist" treat as non-fatal and return body.
+                String body = response.getBody();
+                if (body != null && (body.contains('Participant with ID'))) {
+                    result = body;
+                } else {
+                    throw new FlowException(response.getStatusCode() + ' Error: ' + response.getStatus());
+                }
+            } else {
+                throw new FlowException(response.getStatusCode() + ' Error: ' + response.getStatus());
+            }
+        } catch (exception e) {
+            throw new FlowException('Exception: ' + e.getMessage());
+        }
         return result;
     }
    /* Posts ETOAddHousehold - Added as part of review now fix:Sunitha */
@@ -208,10 +218,10 @@ public without sharing class ETOSyncCtrl {
             if(request != null && response.getStatusCode() == 200) {
                    result = response.getBody();
                 } else {
-                    throw new flowException(response.getStatusCode() + ' Error: ' + response.getStatus());
+                    throw new FlowException(response.getStatusCode() + ' Error: ' + response.getStatus());
                 }
             } catch (exception e) {
-                throw new flowException('Exception: ' + e.getMessage());
+                throw new FlowException('Exception: ' + e.getMessage());
             }
         return result;
     }
@@ -232,10 +242,10 @@ public without sharing class ETOSyncCtrl {
             if(request != null && response.getStatusCode() == 200) {
                    result = response.getBody();
                 } else {
-                    throw new flowException(response.getStatusCode() + ' Error: ' + response.getStatus());
+                    throw new FlowException(response.getStatusCode() + ' Error: ' + response.getStatus());
                 }
             } catch (exception e) {
-                throw new flowException('Exception: ' + e.getMessage());
+                throw new FlowException('Exception: ' + e.getMessage());
             }
         return result;
     }
@@ -291,15 +301,15 @@ public without sharing class ETOSyncCtrl {
                      result = 'NoMatch|';
                    }
                 } else {
-                    throw new flowException(response.getStatusCode() + ' Error: ' + response.getStatus());
+                    throw new FlowException(response.getStatusCode() + ' Error: ' + response.getStatus());
                 }
             } catch (exception e) {
-                throw new flowException('Exception: ' + e.getMessage());
+                throw new FlowException('Exception: ' + e.getMessage());
             }
         return result;
     }
    /* Exception class for handling flow-related errors - Added as part of review now fix:Sunitha */
-    public class flowException extends Exception {}
+    public class FlowException extends Exception {}
 
     /*Return true if value is null or record contains key with matching value. - Added as part of review now fix:Sunitha*/
     private static Boolean matches(Map<String, Object> record, String Key, String value) {
