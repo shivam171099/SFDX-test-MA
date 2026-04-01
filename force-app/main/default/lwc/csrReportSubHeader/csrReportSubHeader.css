@@ -1,0 +1,16 @@
+.custom-tab {
+    text-decoration-color: rgb(10, 50, 198);
+    color: rgb(10, 50, 198);
+    border-color: rgb(10, 50, 198);
+    font-size: 14px;
+}
+
+.custom-tab a {
+    font-weight: bold;
+}
+
+.custom-tab a:hover {
+    text-decoration-color: rgb(10, 50, 198);
+    color: rgb(10, 50, 198);
+    border-color: rgb(10, 50, 198);
+}

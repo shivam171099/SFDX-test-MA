@@ -1,3 +1,0 @@
-<apex:page standardStylesheets="true" showHeader="true" sidebar="true" controller="omnistudio.PlatformVFPageControllerBase" docType="html-5.0">
-    <c:EmbeddingBusinessProcessComponent />
-</apex:page>

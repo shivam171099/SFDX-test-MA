@@ -1,2 +1,0 @@
-<apex:page controller="OB_Archiver.OwnBackup_StatisticsHomePageCtrl" sidebar="false" action="{!redirectToLightning}">
-</apex:page>

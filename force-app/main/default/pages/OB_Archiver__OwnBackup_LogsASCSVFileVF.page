@@ -1,3 +1,0 @@
-<apex:page controller="OB_Archiver.OwnBackup_LogsDownload"  action="{!getFileContent}" >
-    <div style="display:{!IF(showError, 'block','none')}"><apex:pageMessage severity="Error" summary="{!message}" strength="1"></apex:pageMessage></div>
-    </apex:page>

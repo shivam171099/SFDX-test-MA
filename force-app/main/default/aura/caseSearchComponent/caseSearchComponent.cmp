@@ -1,5 +1,8 @@
 <aura:component controller="SearchCase" implements="flexipage:availableForAllPageTypes,force:appHostable,forceCommunity:availableForAllPageTypes" access="global">
     <aura:attribute name="isCaseStatus" type="Boolean" default="true"/>
+    <aura:attribute name="hardshipCheck" type="Boolean"/>
+    <aura:attribute name="ADAnexus" type="Boolean"/>
+    <aura:attribute name="extraordinaryCircumstancesWaiver" type="Boolean"/>
     <aura:attribute name="isDisable" type="Boolean" default="false"/>
     <aura:attribute name="onUploadButtonClick" type="Boolean" default="false"/>
     <aura:attribute name="onLoadPage" type="Boolean" default="true"/>
@@ -53,6 +56,7 @@
                     <div>
                         <lightning:input name="lName" label="Enter Last Name or Legal Business Name:" fieldLevelHelp= "Please enter the Last Name or Landlord Company Name that you used when submitting your application." aura:id="lastName"  value="" required="true"/>
                     </div>
+                    
                     <div>
                         <span style="color:red"> 
                             <aura:renderIf isTrue="{!v.showError1}">

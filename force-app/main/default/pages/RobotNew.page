@@ -1,9 +1,0 @@
-<apex:page contentType="text/plain">
-    User-agent: *
-    Disallow: /
-    Disallow: /s/login   
-    Disallow: /s/user-registration
-    Allow: /s/
-    <!--Sitemap: https://example.com/s/sitemap.xml
-    Sitemap: https://example.com/mycommunity/s/sitemap.xml -->
-</apex:page>
