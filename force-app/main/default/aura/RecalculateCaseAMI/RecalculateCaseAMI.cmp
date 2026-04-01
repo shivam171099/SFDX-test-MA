@@ -1,0 +1,9 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" controller="ERAPApplicationController">
+	<aura:handler name = "init" value= "{!this}" action = "{!c.doInit}"/>
+        <aura:attribute name="showMessage" type="boolean" default="false" />
+        <aura:attribute name="MessageText" type="string" />
+
+ <aura:if isTrue="{!v.showMessage}">
+     {!v.MessageText}
+    </aura:if>
+</aura:component>

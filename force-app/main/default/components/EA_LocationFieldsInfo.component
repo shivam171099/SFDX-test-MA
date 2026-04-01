@@ -1,0 +1,16 @@
+<apex:component access="global" controller="EA_FamilyMembersController">
+    <apex:attribute name="caseRecordId" type="String" description="This is the Id of the case" access="global" assignTo="{!caseId}" />
+    
+    <!-- Display location fields -->    
+    <apex:repeat value="{!locationinfo}" var="location">
+        <p>Name of primary tenant with whom family is staying: {!location.EA_HostOrLandlordName__c}</p>
+        <p>How long has household been living with this primary tenant/current living situation?: 
+            <apex:outputText value="{0, date, MM/dd/yyyy}">
+                <apex:param value="{!location.EA_Start_Date__c}" />
+            </apex:outputText>
+        </p>
+        <apex:outputText rendered="{!NOT(ISBLANK(location.EA_HostPhoneNumber__c))}">
+            <p>Primary Tenant Phone Number: {!location.EA_HostPhoneNumber__c}</p>
+        </apex:outputText>
+    </apex:repeat>
+</apex:component>

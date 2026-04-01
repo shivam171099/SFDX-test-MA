@@ -1,0 +1,32 @@
+<template>
+    <div class="classdisplay">{status}</div>
+
+    <div class="slds-path">
+        <div class="slds-grid slds-path__track">
+            <div class="slds-grid slds-path__scroller-container">
+                <div class="slds-path__scroller">
+                    <div class="slds-path__scroller_inner">
+                        <!-- DHC-3185 -->
+                        <ul class="slds-path__nav slds-path__scroller" role="tablist" aria-orientation="horizontal">
+                            <template for:each={allStatus} for:item="item" for:index="index">
+                                <li class={item.style} key={item.label} role="presentation">
+                                    <a aria-selected="false" class="slds-path__link" href="#" id={index} role="tab"
+                                        tabindex="-1">
+                                        <span class="slds-path__stage">
+                                            <svg class="slds-icon slds-icon_x-small" aria-hidden="true">
+                                                <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check">
+                                                </use>
+                                            </svg>
+                                            <span class="slds-assistive-text">{item.stageProgress}</span>
+                                        </span>
+                                        <span class="slds-text-body_small">{item.label}</span>
+                                    </a>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

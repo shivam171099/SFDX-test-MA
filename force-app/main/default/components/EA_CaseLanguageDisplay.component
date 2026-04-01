@@ -1,0 +1,11 @@
+<apex:component access="global" controller="EA_FamilyMembersController">
+    <apex:attribute name="caseRecordId" type="String" description="This is the Id of the case" access="global" assignTo="{!caseId}" />
+    
+    <apex:repeat value="{!CaseLanguage}" var="language">        
+        <apex:outputText rendered="{!language.Languages__c == 'en_US'}"> English </apex:outputText>
+        <apex:outputText rendered="{!language.Languages__c == 'es'}"> Spanish</apex:outputText>
+        <apex:outputText rendered="{!language.Languages__c == 'pt_PT'}"> Portuguese</apex:outputText>
+        <apex:outputText rendered="{!language.Languages__c == 'ht'}"> Haitian Creole</apex:outputText>
+        <apex:outputText rendered="{!language.Languages__c == 'pt_BR'}"> Cape Verdean</apex:outputText>
+    </apex:repeat>
+</apex:component>

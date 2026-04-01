@@ -1,0 +1,68 @@
+<template>
+  <!-- Spinner -->
+  <template if:true={isPageLoading}>
+    <spinner variant="brand"
+               alternative-text="Loading..."
+               theme={_theme}
+               size="medium">
+    </spinner>
+  </template>
+  
+    <div class="nds-file-custom-selector nds-form-container">
+
+    <div class="nds-file-selector__dropzone">
+      <slot>
+      <div class={_containerClasses}>
+        <div> <label class="slds-form-element__label" for="form-element-03">
+         Upload Files</label>
+          <lightning-helptext class = "slds-form-element__icon slds-button_icon helptext-icon" content= "Only bmp, jpeg, jpg, png, pdf, rtf, gif, heic can be uploaded" ></lightning-helptext>
+        </div>
+        <div class="slds-grid omni-file-input">
+         
+          
+            <lightning-file-upload 
+                                  onuploadfinished={handleUploadFinished}
+                                  multiple
+                                  label="Attach receipt"
+                                  name="fileUploader"
+                                  json-data={jsonData}
+                                  file-field-name="Guest_Record_fileupload__c"
+                                  file-field-value={guestCaseId}
+                                  data-omni-input
+                                  class="slds-has-dividers_around-space omni-file slds-m-bottom_xx-small slds-size_12-of-12 slds-medium-size_12-of-12">
+            </lightning-file-upload>
+           
+         
+          
+        </div>
+        <span if:true={_showValidation}
+              class="slds-form-element__help omni-file-required">
+                Required
+            </span>
+      </div>
+    </slot>
+      <slot name="files">
+        <div class="slds-grid">
+          <ul class="slds-has-dividers_around-space omni-file slds-m-bottom_xx-small slds-size_12-of-12 slds-medium-size_12-of-12">
+            <template for:each={files}
+                      for:item="item"
+                      for:index="index">
+              <li key={item.data}
+                  class="slds-item">
+                <div class="slds-grid">
+                  <span class="slds-m-bottom_xx-small slds-size_11-of-12 slds-medium-size_11-of-12 slds-truncate break-word  break-word-name">
+                 {item.filename}/{item.UploadedOn}         
+                  </span>
+                 
+                </div>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </slot>
+    </div>
+    </div>
+   
+  
+ 
+</template>

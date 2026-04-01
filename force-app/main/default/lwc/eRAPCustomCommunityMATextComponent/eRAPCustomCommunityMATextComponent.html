@@ -1,0 +1,42 @@
+<template>
+    <div class="ma-header">
+        <div class="via-nds">
+            <div class="ma-header__content">
+                <div class="">
+                    <button 
+                        class="ma__brand-banner-container" 
+                        id="ma__brand-text-toggle" 
+                        aria-expanded={showHeaderContent}
+                        onclick={toggleHeaderContent}>
+                        <span class="ma__brand-banner-text">
+                            {OfficialWebsiteMainText} &nbsp;&nbsp;
+                            <span class="ma__brand-banner-button">
+                                <span>{OfficialWebsiteMainTextToggle}</span>
+                                <span class="icon-arrow"></span>
+                            </span>
+                        </span>
+                    </button>
+                    <ul if:true={showHeaderContent}
+                        class="ma__brand-banner-expansion ma__brand-banner-expansion--expanded"
+                        id="ma__brand-banner-content">
+                        <li class="ma__brand-banner-expansion-item">
+                            <div class="ma__brand-banner-expansion-item-content">
+                                <p>{OfficialWebsiteMainSubHeading1}</p>
+                                <p>{OfficialWebsiteMainSubParagraph1}
+                                </p>
+                            </div>
+                        </li>
+                        <li class="ma__brand-banner-expansion-item">
+                            <div class="ma__brand-banner-expansion-item-content">
+                                <p>{OfficialWebsiteMainSubHeading2}</p>
+                                <p>{OfficialWebsiteMainSubParagraph2}</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <!-- <br/>
+                    <b><h2 style="color: red;">The site is currently undergoing maintenance, you may experience inconsistencies until approximately 10 PM EST</h2></b> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

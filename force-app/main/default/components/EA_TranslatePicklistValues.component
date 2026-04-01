@@ -1,0 +1,36 @@
+<apex:component controller="EA_Translator" access="global">
+     <apex:attribute name="ReasonForDenial" type="String" description="This is reason for denial" assignTo="{!denialReason}" access="global"/>
+    <apex:attribute name="SelectedLanguage" type="String" description="This is the language selected by the user" assignTo="{!language}" access="global"/>
+    <table class="table">     
+        <tbody>
+            <ul>
+                <apex:repeat value="{!denialReasonTranslations}" var="denial">
+                    <tr>
+                        <td><li>{!denial}</li></td>
+                    </tr>
+                </apex:repeat>
+            </ul>
+        </tbody>   
+    </table>
+   
+    <apex:outputText rendered="{!reasonForHomeslessPresent}">
+         <br/>
+         <apex:outputText rendered="{!SelectedLanguage == 'en_US'}">You became homeless for one or more of the following reasons:</apex:outputText>
+         <apex:outputText rendered="{!SelectedLanguage == 'ht'}">Ou te vin sanzabri pou youn oswa plis nan rezon sa yo:</apex:outputText>
+         <apex:outputText rendered="{!SelectedLanguage == 'pt_PT'}">Você ficou sem moradia por um ou mais dos seguintes motivos:</apex:outputText>
+         <apex:outputText rendered="{!SelectedLanguage == 'es'}">Usted se quedó sin hogar por una o más de las siguientes razones:</apex:outputText>
+         <apex:outputText rendered="{!SelectedLanguage == 'pt_BR'}">Bu ta fika sen tetu pa un ô más di siguintis razons:</apex:outputText>
+        <br/>
+        <table class="table">     
+        <tbody>
+            <ul>
+                <apex:repeat value="{!finalTranslatedHomelessReasons}" var="homelessReasons">
+                    <tr>
+                        <td><li>{!homelessReasons}</li></td>
+                    </tr>
+                </apex:repeat>
+            </ul>
+        </tbody>   
+    </table>
+    </apex:outputText>
+</apex:component>

@@ -1,0 +1,14 @@
+<apex:component access="global" controller="DocumentCheckListContoller">
+   <apex:attribute name="caseRecordId" type="String" description="This is the Id of the case"  access="global" assignTo="{!caseId}" />
+     <table class="table">     
+        <tbody>
+            <ul>
+                <apex:repeat value="{!TranslateMissingIdDocChecklist}" var="docs">
+                    <tr>
+                        <td><li>{!docs}</li></td>
+                    </tr>
+                </apex:repeat>
+            </ul>
+        </tbody>   
+    </table>
+</apex:component>

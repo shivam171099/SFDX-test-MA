@@ -1,0 +1,43 @@
+<apex:page standardController="Expense_Detail__c" recordSetVar="expense"
+           lightningStylesheets="true"
+           showHeader="false"
+           standardStylesheets="false"
+           sidebar="false"
+           applyHtmlTag="false" applyBodyTag="false"
+           docType="html-5.0"
+           action="{!genrateExpense}"
+           extensions="partialPaymentsController">
+    <apex:form >
+        <style type="text/css">
+            .Green
+            {
+            color:Green;
+            }
+            .red
+            {
+            color:red;
+            }
+            .center
+            {
+            text-align: center;
+            }
+            
+        </style>
+        <apex:pageBlock title="Create Partial Payment" mode="maindetail">
+            <div class="center">
+                <apex:outputLabel rendered="{!msg}" ><H3>      
+                    <div class="Green">
+                        Payments Successfully Moved.<br/>
+                    </div>
+                    <apex:outputlink value="{!output}">Navigate to Partial Payment Case</apex:outputlink><br/>                    
+                    </H3></apex:outputLabel>
+                <apex:outputLabel rendered="{!err}" ><H3>
+                    <div class="red">
+                        {!errorMessage}<br/>
+                    </div>
+                    <apex:outputlink value="{!inputLink}">Go Back</apex:outputlink><br/>
+                    </H3></apex:outputLabel>
+            </div>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,139 @@
+<aura:component controller = "LightningLoginFormController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:attribute name="showError" type="Boolean" required="true" description="" default="false" access="private"/>
+    <aura:attribute name="errorMessage" type="String" required="false" description="" access="private"/>
+    <aura:attribute name="startUrl" type="String" required="false" description="The url you go to after a successful login" />
+    <aura:attribute name="firstnameLabel" type="String" required="true" default="{!$Label.c.firstname}"/>
+    <aura:attribute name="lastnameLabel" type="String" required="true" default="{!$Label.c.LastName}"/>
+    <aura:attribute name="emailLabel" type="String" required="true" default="{!$Label.c.Email}"/>
+    <aura:attribute name="confirmemailLabel" type="String" required="true" default="Confirm Email"/>
+    <aura:attribute name="loginButtonLabel" type="String" required="false" default="Submit"/>
+    <aura:attribute name="langlabel" type="String" required="false" default="Preferred Language"/>
+    <aura:attribute name = "showLogin" type = "Boolean" required = "true" default = "true" access = "private"/>
+    <aura:attribute name = "showSuccessMessage" type = "Boolean" required = "true" default = "false" access = "private"/>
+    <aura:attribute name="usernameLabel" type="String" required="true" default="First Name"/>
+    <aura:attribute name="passwordLabel" type="String" required="true" default="First Name"/>
+    <aura:attribute name = "successMessage" type = "String" required = "true" default = "" access = "private"/>
+    <aura:attribute name = "firstNameValue" type = "String" required = "true" default = "" access = "private"/>
+    <aura:attribute name = "lastNameValue" type = "String" required = "true" default = "" access = "private"/>
+    <aura:attribute name = "emailValue" type = "String" required = "true" default = "" access = "private"/>
+    <aura:attribute name = "confirmEmailValue" type = "String" required = "true" default = "" access = "private"/>
+    <aura:attribute name = "langNameValue" type = "String" required = "true" default = "" access = "private"/>
+    <aura:attribute name = "langCode" type = "String" required = "false" default = "" access = "private"/>
+    <aura:attribute name = "pageHeading" type = "String" required = "false" default = "User Registration" access = "private"/>
+    <aura:attribute name = "pageContent" type = "String" required = "false" default = "Once designated as the user on this account your name and/or email cannot be changed. Please ensure the email provided is one you have access to at all times. Any password resets will be sent to this email address." access = "private"/>
+
+     <aura:attribute name="userTypes" type="List" default="[                                                       
+                                                          {'label': 'Landlord Advocate &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ If you have consent from landlord(s) to establish their profile, submit applications, communicate, and take action on applications on their behalf, please select this option.', 'value': 'Landlord Advocate'}                                                  
+                                                          ]"/>
+    <aura:attribute name="operateTypes" type="List" default="[
+                                                             {'label': 'Individual -
+                                                             
+                                                                        If your W9 indicates you are an individual and you are seeking payment to your individual name (first name, last name), please select this registration option.', 'value': 'Individual'},
+                                                             {'label': 'Business -
+                                                             
+                                                                        If your W9 indicates you are a company and you are seeking payment to your company name, please select this registration option.', 'value': 'Business'}]"/>
+    
+    <aura:attribute name="userLicenseTypes" type="List" default="[
+                                                                 {'label': 'Yes', 'value': 'Yes'},
+                                                                 {'label': 'No', 'value': 'No'}]"/>
+    <aura:attribute name="SelectedUserType" type="String"/>
+    <aura:attribute name="SelectedOperateType" type="String"/>
+    <aura:attribute name="SelectedLicenseType" type="String"/>
+    <aura:attribute name="selectedLanguage" type="String"/>
+    <aura:attribute name="selectedOrganization" type="String"/>
+    <aura:attribute name="Language" type="String"/>
+    <aura:attribute name="Organization" type="String"/>
+    
+    <aura:attribute name = "showUserTypes" type = "Boolean" default ="false" access = "private"/>
+    <aura:attribute name = "showOrg" type = "Boolean" default ="false" access = "private"/>
+    <aura:attribute name = "showfNameError" type = "Boolean" default ="false" access = "private"/>
+    
+    <aura:attribute name="OrgDomainList" type="Map"/>
+    <aura:attribute name="companyNames" type="Map"/>  
+    <aura:attribute name="languagesList" type="Map"/>
+    
+    <aura:attribute name="industryMap" type="Map"/>
+    <aura:handler name="init" value="{!this}" action="{!c.initialize}"/>
+    <aura:handler name="render" value="{!this}" action="{!c.onRender}" />
+    <aura:attribute name="recaptchaResponse" type="String" />   
+    <aura:registerEvent name="validateEmail" type="c:ValidateEmailAddressEvent" />
+    <aura:handler name="validateEmail" event="c:ValidateEmailAddressEvent" action="{!c.valueChangedConfirmEmail}" /> 
+    
+    <div class = "registerContainer">
+        <div class = "slds-text-heading_large slds-align_absolute-center slds-m-around_x-small">
+            <aura:renderIf isTrue ="{!v.showLogin}">  
+                <h1>{!$Label.c.RegistrationHeading}</h1>
+            </aura:renderIf>
+            
+        </div>
+        <div class="text-center">
+            <aura:renderIf isTrue ="{!v.showLogin}">
+                <a class="login-link" href="/s/login">{!$Label.c.UserLoginURLMessage}</a>
+            </aura:renderIf>
+        </div> 
+        <div class="self-register-message">
+            <aura:renderIf isTrue ="{!v.showSuccessMessage}">
+                <ui:outputText value="{!$Label.c.RegistrationSuccessesHeading}"/>
+            </aura:renderIf>
+        </div>
+        <div class="text-center">
+            <aura:renderIf isTrue ="{!v.showSuccessMessage}">
+                <div class = "sfdc slds-align_absolute-center slds-text-align_center register-success-message">
+                    <ui:outputText value="{!v.successMessage}"/>
+                </div>
+            </aura:renderIf>    
+        </div>
+        <div class = "slds-text-color_error Text-Color-Property slds-text-body_small slds-align_absolute-center slds-box slds-box_xx-small slds-m-around_x-small slds-text-align_center">
+            <ui:outputText value="{!$Label.c.RegistrationText}"/>
+        </div>
+    </div>
+    
+    <br/>
+    
+    <div class = "slds-align_absolute-center slds-m-around_x-small slds-text-align_center">
+        <span>
+            <aura:renderIf isTrue="{!v.showError}">
+                <div id="error">
+                    <ui:outputRichText value="{!v.errorMessage}"/>
+                </div>
+            </aura:renderIf>
+        </span>
+    </div>
+     <aura:renderIf isTrue ="{!v.showLogin}">
+        <div class = "registerContainer">
+            <div class="slds-grid slds-gutters slds-wrap">
+                
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning:input  aura:id="firstname" name="firstname" type ="text" oncommit = "{!c.valueChangedFirstName}"  required="true" label="{!v.firstnameLabel}" placeholder="{!v.firstnameLabel}"  pattern="[a-zA-Z,.,',\s,\-]*"  messageWhenPatternMismatch="{!$Label.c.Nameformat}" minlength="2" maxlength="40"/>   
+                </div>
+                
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning:input  aura:id="lastname"  type="text" name ="lastname" placeholder="{!v.lastnameLabel}"  label="{!v.lastnameLabel}" required="true" oncommit = "{!c.valueChangedLastName}" pattern="[a-zA-Z,.,',\s,\-]*" messageWhenPatternMismatch="{!$Label.c.Nameformat}" minlength="2" maxlength="40"/>
+                </div>
+                
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning:input type = "email" name = "email" aura:id="email" value="{!v.emailValue}" placeholder="{!v.emailLabel}" label="{!v.emailLabel}"  required="true"   message-when-bad-input="{!$Label.c.ERR02}" oncommit = "{!c.valueChangedEmail}"/>
+                </div>
+                
+                <div class="slds-col slds-size_1-of-2">         
+                    <lightning:input type = "email" name = "confirmemail" aura:id="confirmemail"  value="{!v.confirmEmailValue}" placeholder="{!v.confirmemailLabel}"    label="{!v.confirmemailLabel}"  required="true" oncommit = "{!c.valueChangedConfirmEmail}" message-when-bad-input="{!$Label.c.ERR02}"/>
+                </div>                        
+            </div>
+            
+                <div class="custom-radio-group-wrapper custom-radio-group-wrapper-col-1"> 
+            <lightning:radioGroup aura:id="userType" name="userType" label="{!$Label.c.User_Type_Category}" options="{!v.userTypes}" value="{!v.SelectedUserType}" type="radio"  required="true" onchange="{!c.handleChange }" />
+            </div>
+                 
+
+        </div>
+        
+        <br/> 
+        <div id="recaptchaCheckbox" class="slds-align_absolute-center"></div>
+        
+        <div class="sfdc slds-align_absolute-center">
+            <lightning:button aura:id="submitButton" type="submit" label="{!v.loginButtonLabel}" onclick="{! c.handleLogin }" class="sfdc_button" />
+        </div>
+    </aura:renderIf>
+    
+</aura:component>

@@ -1,0 +1,40 @@
+<apex:page sidebar="false" controller="OB_Archiver.HomePageController">
+    
+    <apex:stylesheet value="{!URLFOR($Resource.OB_Archiver__OwnBackup_Archive, 'styles/slds_popover.min.css')}" />
+    <apex:includeLightning />
+    <div id="lightning"/>
+    <script>
+        let mutationObserver = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+            if(mutation.type=="attributes" && mutation.target.nodeName=="LIGHTNING-PRIMITIVE-BUBBLE"){
+                if(!mutation.target.style['display']) {
+                    mutation.target.style['zIndex'] = 100000000;
+                }
+            }
+            });
+        });
+        function handleHelpText() {
+            mutationObserver.observe(document.documentElement, {
+                    attributes: true,
+                    characterData: true,
+                    childList: true,
+                    subtree: true,
+                    attributeOldValue: true,
+                    characterDataOldValue: true
+                
+            });
+        }
+        let prefixForComponent = "{!prefixForComponent}"
+        let homePageApp = prefixForComponent + ":lwcWrapperAppForVisualforce";
+        let homePageLwc =  prefixForComponent + ":homePageWrapper";
+        $Lightning.use(homePageApp, function() {
+            $Lightning.createComponent(homePageLwc,
+                {},
+                "lightning",
+                function(cmp) {
+                    handleHelpText();     
+                }
+            );
+        });
+    </script>
+</apex:page>

@@ -1,0 +1,220 @@
+<template>
+
+
+    <template if:true={isAllowedToChangeOwner}>
+        
+        <div class="field-container">    
+            <div class="slds-form-element box">
+                <div class="slds-form-element__control">
+                    <div class="slds-combobox_container" if:false={isValueSelected}>
+                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                                <lightning-input onchange={handleChange} type="search" autocomplete="off" label={moveLabelTo}
+                                    required={required} field-level-help={helpText} placeholder={placeholder}
+                                    onblur={handleInputBlur}></lightning-input>
+                            </div>
+                        </div>
+                    </div>
+                    <template if:true={isValueSelected}>
+                        <label class="slds-form-element__label" for="combobox-id-5" id="combobox-label-id-35">{moveLabelTo}</label>
+                        <template if:true={required}>
+                            <span style="color:red">*</span>
+                        </template>
+                        <div tabindex="0" class="slds-combobox_container slds-has-selection">
+                            <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click">
+                                <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left-right"
+                                    role="none">
+                                    <span
+                                        class="slds-icon_container slds-icon-standard-task slds-combobox__input-entity-icon"
+                                        title="Task">
+                                        <lightning-icon icon-name={selectedIconName} alternative-text={selectedIconName}
+                                            size="x-small"></lightning-icon>
+                                    </span>
+                                    <button type="button"
+                                        class="slds-input_faux slds-combobox__input slds-combobox__input-value"
+                                        aria-labelledby="combobox-label-id-34 combobox-id-5-selected-value"
+                                        id="combobox-id-5-selected-value" aria-controls="listbox-id-5" aria-expanded="false"
+                                        aria-haspopup="listbox">
+                                        <span class="slds-truncate" id="combobox-value-id-19">{selectedRecordName}</span>
+                                    </button>
+                                    <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right"
+                                        title="Remove selected option" onclick={handleCommit}>
+                                        <lightning-icon icon-name="utility:close" alternative-text="Remove selected option"
+                                            size="x-small"></lightning-icon>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={showRecentRecords}>
+                        <div id="listbox-id-4" tabindex="0" onblur={handleBlur} onmousedown={handleDivClick}
+                            class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox">
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={recordsList} for:item="rec">
+                                    <li role="presentation" key={rec.id} class="slds-listbox__item">
+                                        <div onclick={handleSelect} data-id={rec.id} data-mainfield={rec.mainField}
+                                            data-subfield={rec.subField}
+                                            class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                            role="option">
+                                            <span class="slds-media__figure slds-listbox__option-icon">
+                                                <lightning-icon icon-name={selectedIconName} alternative-text={selectedIconName}
+                                                    size="small"></lightning-icon>
+                                            </span>
+                                            <span class="slds-media__body">
+                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity">
+                                                    <span>
+                                                        <mark>{rec.mainField}</mark>
+                                                    </span>
+                                                </span>
+                                                <span class="slds-listbox__option-meta slds-listbox__option-meta_entity">
+                                                    {objectLabel} • {rec.subField}
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+            </div>
+    
+            <lightning-button class="box down-padding" label="Search Task" variant="brand" onclick={handleSearchTask}></lightning-button>
+              
+        
+        <!-- <template if:true={checkSearchTask}> -->
+            <div class="slds-form-element box" >
+                <div class="slds-form-element__control">
+                    <div class="slds-combobox_container" if:false={isValueSelectedTaskTo}>
+                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                            <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                                <lightning-input read-only={checkReadOnly} onchange={handleChangeTaskTo} type="search" autocomplete="off" label={labelTaskTo}
+                                    required={required} field-level-help={helpText} placeholder={placeholder}
+                                    onblur={handleInputBlurTaskTo}></lightning-input>
+                            </div>
+                        </div>
+                    </div>
+                    <template if:true={isValueSelectedTaskTo}>
+                        <label class="slds-form-element__label" for="combobox-id-5" id="combobox-label-id-34">{labelTaskTo}</label>
+                        <template if:true={required}>
+                            <span style="color:red">*</span>
+                        </template>
+                        <div tabindex="0" class="slds-combobox_container slds-has-selection">
+                            <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click">
+                                <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left-right"
+                                    role="none">
+                                    <span
+                                        class="slds-icon_container slds-icon-standard-task slds-combobox__input-entity-icon"
+                                        title="Task">
+                                        <lightning-icon icon-name={selectedIconNameTaskTo} alternative-text={selectedIconNameTaskTo}
+                                            size="x-small"></lightning-icon>
+                                    </span>
+                                    <button type="button"
+                                        class="slds-input_faux slds-combobox__input slds-combobox__input-value"
+                                        aria-labelledby="combobox-label-id-34 combobox-id-5-selected-value"
+                                        id="combobox-id-4-selected-value" aria-controls="listbox-id-5" aria-expanded="false"
+                                        aria-haspopup="listbox">
+                                        <span class="slds-truncate" id="combobox-value-id-18">{selectedRecordNameTaskTo}</span>
+                                    </button>
+                                    <button class="slds-button slds-button_icon slds-input__icon slds-input__icon_right"
+                                        title="Remove selected option" onclick={handleCommitTaskTo}>
+                                        <lightning-icon icon-name="utility:close" alternative-text="Remove selected option"
+                                            size="x-small"></lightning-icon>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={showRecentRecordsTaskTo}>
+                        <div id="listbox-id-3" tabindex="0" onblur={handleBlurTaskTo} onmousedown={handleDivClickTaskTo}
+                            class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox">
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={recordsListTaskTo} for:item="rec">
+                                    <li role="presentation" key={rec.id} class="slds-listbox__item">
+                                        <div onclick={handleSelectTaskTo} data-id={rec.id} data-mainfield={rec.mainField}
+                                            data-subfield={rec.subField}
+                                            class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                            role="option">
+                                            <span class="slds-media__figure slds-listbox__option-icon">
+                                                <lightning-icon icon-name={selectedIconNameTaskTo} alternative-text={selectedIconNameTaskTo}
+                                                    size="small"></lightning-icon>
+                                            </span>
+                                            <span class="slds-media__body">
+                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity">
+                                                    <span>
+                                                        <mark>{rec.mainField}</mark>
+                                                    </span>
+                                                </span>
+                                                <span class="slds-listbox__option-meta slds-listbox__option-meta_entity">
+                                                    {objectLabel} • {rec.subField}
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        <!-- </template> -->
+    
+        <lightning-button disabled={checkReadOnly} class= "box down-padding" label="Reassign Task Owner" variant="brand" onclick={handleChangeOwner}></lightning-button>       
+        <div class="spaced-div"></div>
+        </div>
+          
+            <!-- change button -->
+        <template if:true={checkSearchTask}>
+    
+            <!-- <div class="spaced-div"></div> -->
+    
+            <div class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <table>
+                  <thead>
+                    <tr>
+                          <th class="" scope="col">
+                            <div class="slds-truncate">
+                                <lightning-input onchange={handleAllSelected} type="checkbox"
+                                    data-key="allCheckbox">
+                                </lightning-input>
+                            </div>
+                        </th>
+                      <th>Case Number</th>
+                      <th>Subject</th>
+                      <th>Due Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <template for:each={lstTask} for:item="row">
+                      <tr key={row.id}>
+                          <td scope="col">
+                            <div>
+                                <lightning-input type="checkbox" value={row.id} data-id={row.id}
+                                    data-key="firstColumnCheckbox" onchange={handleCheckboxSelect}
+                                    name={row.id}>
+                                </lightning-input>
+                            </div>
+                        </td>
+                        <td>{row.name}</td>
+                        <td>{row.subject}</td>
+                        <td>{row.dueDate}</td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+            </div>
+    
+        </template>
+    
+        <template if:true={checkMsgReturned}>
+            {msgReturned}
+        </template>
+
+    </template>
+
+
+    <template if:false={isAllowedToChangeOwner}>
+        <div class="slds-text-heading_medium">	Only System Admin, Business Admins and Supervisors are allowed to change owner.</div>
+
+    </template>
+</template>

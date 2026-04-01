@@ -1,0 +1,34 @@
+<apex:component access="global" controller="EA_FamilyMembersController">
+   <apex:attribute name="caseRecordId" type="String" description="This is the Id of the case"  access="global" assignTo="{!caseId}" />
+     
+       <!-- Family Contacts -->
+       <table class="table" style="border-collapse: collapse; width: 100%;">
+        <thead>
+            <tr>
+                <th style="border: 1px solid black; padding: 8px;text-align: left;">Name</th>
+                <th style="border: 1px solid black; padding: 8px;text-align: left;">Relationship to HOH</th>
+                <th style="border: 1px solid black; padding: 8px;text-align: left;">Date of Birth</th>
+                <th style="border: 1px solid black; padding: 8px;text-align: left;">Age</th>
+                <th style="border: 1px solid black; padding: 8px;text-align: left;">Gender</th>
+                <th style="border: 1px solid black; padding: 8px;text-align: left;">School Grade(if applicable)</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            <apex:repeat value="{!FamilyDemographics}" var="familycontact">
+                <tr>
+                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.Name}</td>
+                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.EA_RelationshipToHeadOfHousehold__c}</td>
+                    <td style="border: 1px solid black; padding: 8px;">
+                        <apex:outputText value="{0, date, MM/dd/yyyy}">
+                            <apex:param value="{!familycontact.Birthdate}" />
+                        </apex:outputText>
+                    </td>
+                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.Age__c}</td> 
+                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.Contact_Gender__c}</td>
+                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.EA_Grade__c}</td>
+                </tr>
+            </apex:repeat>
+        </tbody>
+    </table>
+</apex:component>

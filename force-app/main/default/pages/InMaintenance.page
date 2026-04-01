@@ -1,0 +1,12 @@
+<apex:page showHeader="false" title="{!$Label.site.in_maintenance}" cache="false">
+<apex:stylesheet value="{!URLFOR($Resource.SiteSamples, 'SiteStyles.css')}"/>
+
+<div class="page-maintenance" style="font-size: 1rem;color: #141414;max-width: 600px;text-align: center;border: 1px solid #F2F2F2;padding: 30px;margin: 10% auto;">
+ <div class="page-maintenance__content">
+  <div class="page-maintenance__content">
+    <br/><span class="title" style="font-size: 1.5rem!important;font-weight: 700;color: #14558F !important;display: block;margin: 30px 0 5px 0;"><i></i> This site is down for maintenance</span>Sorry for the inconvenience. We'll be back shortly.
+  </div>
+ </div>
+</div>
+
+</apex:page>

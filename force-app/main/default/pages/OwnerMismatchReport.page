@@ -1,0 +1,18 @@
+<apex:page controller="OwnerMismatchReportController" cache="true" contentType=" application/vnd.ms-excel#OmniMismatchReport.xls ">
+    
+            <apex:pageBlock title="Omni Mismatch Report">
+                <apex:pageBlockTable value="{!lstCase}" var="case">
+                    <apex:column value="{!case.CaseNumber}"/>
+                    <apex:column value="{!case.Status}"/>
+                    <apex:column value="{!case.OwnerId}"/>
+                    <apex:column value="{!case.Owner.Name}" />
+                    <apex:column value="{!case.RAA__c}" />
+                    <apex:column headerValue="Record Type" value="{!case.RecordType.Name}" />
+                    <apex:column value="{!case.LastModifiedDate}" />
+                    <apex:column headerValue="Last Modified By" value="{!case.LastModifiedBy.Name}" />
+                    
+                    
+                </apex:pageBlockTable>
+            </apex:pageBlock>
+   
+</apex:page>

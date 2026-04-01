@@ -1,0 +1,177 @@
+.THIS #sfdc_username_container{
+    margin-bottom:10px;
+    padding: 12px;
+    background-color:white;
+    border: 1px solid #CCC;
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    border-radius: 2px;
+    position: relative;
+    max-width : 300px;    
+}
+
+.THIS #sfdc_user{
+    float:left;
+    width:23px;
+    height:25px;
+    padding-top:1px;
+    padding-left:2px;
+    margin:0px;
+    
+}
+
+.THIS #sfdc_lock{
+    float:left;
+    width:23px;
+    height:25px;
+    padding-top:1px;
+    padding-left:2px;
+    margin:0px;
+}
+
+.THIS  #error {
+    text-align: center;
+    color:#FF0000;
+    display:block;
+    max-width: 300px;
+}
+
+.THIS  .login-icon {
+    color:#ccc;font-size:22px;
+}
+
+.THIS #sfdc_password_container{
+    padding: 12px;
+    background-color:white;
+    border: 1px solid #CCC;
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    border-radius: 2px;
+    position: relative; 
+    max-width: 300px;
+}
+
+.THIS  button.sfdc_button {
+    max-width: 90%;
+    width:25%;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #fff;
+    background-color: #0070d2;
+    border-color: #357ebd;
+    display: inline-block;
+    text-align: center;
+    vertical-align: middle;
+    background-image: none;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    padding: 10px 12px;
+    font-size: 16px;
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.42857143;
+    border-radius: 2px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.THIS  button:hover {
+    background-color:#3276b1;
+    border-color:#285e8e;
+    cursor:pointer;
+}
+
+.THIS button .label {
+    color: #fff;	
+}
+
+.THIS.input {
+    
+    
+    width:80%;
+    -webkit-appearance: none;
+    font-size: 14px;
+    background-color:white;
+    border: 1px solid #CCC;
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+    border-radius: 2px;
+}
+
+
+.THIS  a {
+    color:white;
+    text-decoration: none;
+}
+.THIS  a:hover {
+    color:white;
+    text-decoration: none;
+}
+
+.THIS label.uiLabel-hidden {
+    display:none;
+}
+.THIS .title{
+    font-size: 14px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-weight: bold;
+}
+.THIS.registerContainer{
+    margin:auto;
+    width : 70%;   
+}
+.THIS.padding-registration {
+    padding-left: 60px;
+    padding-right: 60px;
+}
+.THIS .self-register-message{
+    color: #000000!important;
+    font-size: 1.25rem!important;
+    font-weight: 700!important;
+    line-height: 1.25!important;
+    text-align: center!important;
+    font-family: "NotoSans"!important;
+    margin-bottom: 10px;
+}
+
+
+.THIS .errorMessage{
+    color: #CD0D0D;
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.THIS .slds-form-element{
+    margin-bottom: 0;
+}
+
+.THIS .custom-radio-group-wrapper .slds-form-element__control{
+    display:flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.THIS .slds-form-element__control .slds-radio {
+    display: inline-block !important;
+    margin: 10px 10px;
+    width: calc(100% / 3 - 20px);
+    border: 1px solid #cccccc;
+    padding: 15px;
+    
+}
+@media screen and (max-width: 767px){
+    .THIS .slds-form-element__control .slds-radio {
+        width: 100%;
+    }
+}
+.THIS .Text-Color-Property.slds-text-color_error{
+    color:#CD0D0D !important;
+}
+.THIS .slds-checkbox .slds-checkbox__label .slds-form-element__label  {
+    font-weight: 400 !important;
+    font-size: 1.125rem !important;
+    letter-spacing: 0 !important;
+}

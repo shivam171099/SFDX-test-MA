@@ -1,0 +1,30 @@
+<template>
+    <div class="welcome-user">
+        <h1><span>{LandingPageGreetingText}</span> {name}.</h1>
+    </div>
+    <!-- <div class="hero hero-ll" style="background: url(/housingma/resource/1663575532000/BannerHome)"> -->
+    <div class="hero hero-ll hero-home-section">
+        <div data-region-name="themeHero">
+            <div class="ui-widget">
+                <div
+                    class="jepsonHomeHero dummyCommThemeGroupId commThemeCmp comm-is-relative forceCommunityThemeHeroBase forceCommunityThemeHeroStarter">
+                    <div class="contentContainer slds-grid align-center">
+                        <div style="width:100%" class="widthContainer slds-grid align-left">
+                            <div style="width: 100%;" class="content">
+                                <div class="logo-and-text">
+                                <img src={landingPageLogo} alt="logo">
+                                <!-- <h1 class="contentCaption">{getBannerText}</h1> -->
+                                    <div class="text-content">
+                                        <p class="contentCaption">{LandingPageBannerNewHeading}</p>
+                                        <!-- <p>Your Emergency Housing Portal for <br>RAFT, EA Family Shelter, and HomeBASE</p> -->
+                                         <p>{LandingPageBannerNewText1}<br>{LandingPageBannerNewText2}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

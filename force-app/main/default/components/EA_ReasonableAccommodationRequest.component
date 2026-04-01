@@ -1,0 +1,558 @@
+<apex:component access="global" controller="EA_FamilyMembersController" >
+    
+    <apex:attribute name="ContactIdValue" type="String" description="This is the Id of the Contact" assignTo="{!contactId}" access="global"/>
+    <apex:attribute name="languageSelected" type="String" description="This is language selected by the user" assignTo="{!selectedLanguage}" access="global"/>
+    <apex:attribute name="AssessmentDecisionTypeValue" type="String" description="This is the Decisoin Type Picklist of the Assesssment" assignTo="{!AssessmentDecisionType}" access="global"/>
+        
+    <!--English Translation-->
+    <apex:outputPanel rendered="{!languageSelected == 'en_US'}">
+        <B>Your Reasonable Accommodation Request for:</B> 
+        <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+            <Li>{!assessmentInfo.EA_RequestedAccommodation__c }</Li>
+        </apex:repeat>                   
+        <br/>
+        <B>Your Reasonable accommodation request is: </B> {!AssessmentDecisionTypeValue} <br/>
+        
+        <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved',PendingAccomodation = True), TRUE, FALSE)}"> 
+            <br/>Explanation: We have approved your accommodation request. We are giving you the accommodation now. Or you may already be getting the accommodation.
+        </apex:outputText><br/>
+        
+        <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+            <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved',assessmentInfo.EA_AccommodationPending__c == 'Yes'), TRUE, FALSE)}">
+                Explanation:  We have approved your request. But it will take time to give you the accommodation because:{!assessmentInfo.EA_AccommodationPendingExplanation__c} <br/>
+            </apex:outputText>
+        </apex:repeat> 
+        <apex:outputText rendered="{!AssessmentDecisionTypeValue ='Alternative Accommodation Approval'}">
+            <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+                <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Alternative Accommodation Approval'}">
+                    Explanation: We have approved a different accommodation for you. We explain below how it is different than what you requested.    {!assessmentInfo.EA_AlternativeAccommodationAcceptedDescr__c}<br/>
+                </apex:outputText>
+                <br/>
+                <br/>
+            </apex:repeat> 
+        </apex:outputText>
+        
+        <apex:outputText rendered="{!AssessmentDecisionTypeValue ='Approved in Part and Denied in Part'}">
+            We are approving only part of your request.<br/> 
+            <b>The part we have approved is: </b>   
+            <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+                <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Approval'}">
+                    <Li>{!assessmentInfo.EA_RequestedAccommodation__c}</Li>
+                </apex:outputText>
+            </apex:repeat> 
+            <br/>
+            <b>The part we have not approved is:</b>
+            <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+                <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Denial'}">
+                    <Li>
+                        {!assessmentInfo.EA_RequestedAccommodation__c}<br/>
+                        Reason(s) why we did not approve part of your request:
+                        <Li>
+                            {!assessmentInfo.EA_IfRAdeniedReasonForDenial__c}
+                    </Li>
+                </Li><br/>
+            </apex:outputText>
+        </apex:repeat> 
+    </apex:outputText>
+    
+    <apex:outputText rendered="{!AssessmentDecisionTypeValue ='Denied in Full.'}">
+        Your request has not been approved because: 
+        <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+            <Li>{!assessmentInfo.EA_IfRAdeniedReasonForDenial__c}</Li>
+        </apex:repeat> 
+        <br/>
+    </apex:outputText>
+    
+    <br/>
+    <u>Important</u>:  If you disagree with this decision, you have the right to ask us to reconsider.  You must ask us within 30 days of this notice. Please see instructions below.
+    <br/>
+    <br/>
+    <b>To file an appeal:</b><br/>
+    <OL>
+        <Li>Log into the <a href = 'https://applyhousinghelp.mass.gov/s/login/?language=en_US&LanguageCode=en_US'>&lt;MA Emergency Housing Portal | Mass.gov>,</a></Li>
+        <Li>Begin the process by clicking the "Resume" option,</Li>
+        <Li>Click the "Appeal" button next to the applicable application</Li>
+    </OL>
+    
+    <apex:repeat value="{!AssesssmntList}" var="assessmentInfo" rows="1">
+        <span style="padding-right: 8%;">{!assessmentInfo.Owner.Name}</span>
+    </apex:repeat> 
+    <apex:outputText value="{0,date, MM/dd/YYYY}">
+        <span style="padding: 8%;"> <apex:param value="{!Today()}" /></span>
+    </apex:outputText>
+    <br/>
+    
+    <br/>
+    You <b>may also:</b>
+    
+    <UL>
+        <li>Fax or mail your request to the Central ADAC Coordinator; OR</li>
+        <li>Give this form to any shelter or EOHLC staff.  They will then forward it to the Central ADA Coordinator. </li>  
+    </UL>
+    
+    Contact information for the Central ADA Coordinator: 
+    
+    <UL>
+        <li>By email:      EOHLCeaada@mass.gov </li>
+        <li>By fax:          617-573-1578</li>
+        <li>By mail:        Central ADA Coordinator 
+            Division of Housing Stabilization, EOHLC 
+            
+            100 Cambridge Street, 3rd Floor 
+            
+            Boston, MA 02114</li>
+    </UL>
+</apex:outputPanel>
+<!--English Translation ends-->
+
+<!--Haitian Creole Translation-->
+<apex:outputPanel rendered="{!languageSelected == 'ht'}">
+    <br/>
+    <B>Demann Aranjman Rezonab ou pou:</B> 
+    <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+        <Li>{!assessmentInfo.EA_RequestedAccommodation__c}</Li>
+    </apex:repeat>                   
+    <br/><br/>
+    <B>Demann aranjman rezonab ou an se: </B> <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved'), TRUE, FALSE)}"> 
+        Apwouve,
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved in Part and Denied in Part'), TRUE, FALSE)}"> 
+        Apwouve an Pati ak Refize an Pati,
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Denied in Full.'), TRUE, FALSE)}"> 
+        Refize ann Antye.
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Alternative Accommodation Approval'), TRUE, FALSE)}"> 
+        Apwobasyon Aranjman Altènatif
+    </apex:outputText><br/><br/>
+    
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved',PendingAccomodation = True), TRUE, FALSE)}"> 
+        <br/>Eksplikasyon: Nou te apwouve demann aranjman w lan. Nou ap ba ou aranjman an kounye a. Oswa ou ka deja ap resevwa aranjman an.<br/>
+    </apex:outputText>
+    
+    <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+        <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved',assessmentInfo.EA_AccommodationPending__c == 'Yes'), TRUE, FALSE)}">
+            Eksplikasyon:  Nou te apwouve demann ou an. Men, sa pral pran tan pou ba ou aranjman an paske:{!assessmentInfo.EA_AccommodationPendingExplanation__c} <br/>
+        </apex:outputText>
+    </apex:repeat> 
+    <apex:outputText rendered="{!AssessmentDecisionTypeValue ='Alternative Accommodation Approval'}">
+        <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Alternative Accommodation Approval'}">
+                Eksplikasyon: Nou apwouve yon aranjman diferan pou ou. Nou eksplike anba a ki jan li diferan de sa ou te mande a.    {!assessmentInfo.EA_AlternativeAccommodationAcceptedDescr__c}<br/>
+            </apex:outputText>
+            <br/>
+            <br/>
+        </apex:repeat> 
+    </apex:outputText>
+    
+    <apex:outputText rendered="{!AssessmentDecisionTypeValue ='Approved in Part and Denied in Part'}">
+        N ap apwouve sèlman yon pati nan demann ou an.<br/> 
+        <b>Pati nou apwouve a se: </b>   
+        <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Approval'}">
+                <Li>{!assessmentInfo.EA_RequestedAccommodation__c}</Li>
+            </apex:outputText>
+        </apex:repeat> 
+        <br/>
+        <b>Pati nou pa apwouve a se:</b>
+        <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Denial'}">
+                <Li>
+                    {!assessmentInfo.EA_RequestedAccommodation__c}<br/>
+                    Rezon ki fè nou pa t apwouve yon pati nan demann ou an:
+                    <Li>
+                        {!assessmentInfo.EA_IfRAdeniedReasonForDenial__c}
+                </Li>
+            </Li><br/>
+        </apex:outputText>
+    </apex:repeat> 
+</apex:outputText>
+
+<apex:outputText rendered="{!AssessmentDecisionTypeValue ='Denied in Full.'}">
+    Demann ou an apwouve paske: 
+    <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+        <Li>{!assessmentInfo.EA_IfRAdeniedReasonForDenial__c}</Li>
+    </apex:repeat> 
+    <br/>
+</apex:outputText>
+
+<br/>
+<u>Enpòtan</u>:  Si w pa dakò ak desizyon sa a, ou gen dwa pou mande nou rekonsidere l. Ou dwe mande nou nan lespas 30 jou apre avi sa a. Tanpri gade enstriksyon ki anba yo.
+<br/>
+<br/>
+<b>Pou fè yon apèl:</b><br/>
+<OL>
+    <Li>Konekte nan <a href = 'https://applyhousinghelp.mass.gov/s/login/?language=en_US&LanguageCode=en_US'>&lt;MA Emergency Housing Portal | Mass.gov>,</a></Li>
+    <Li>Kòmanse pwosesis la lè w klike sou opsyon "Resume" lan,</Li>
+    <Li>Klike sou bouton "Appeal" akote aplikasyon ki aplikab la</Li>
+</OL>
+
+<apex:repeat value="{!AssesssmntList}" var="assessmentInfo" rows="1">
+    <span style="padding-right: 8%;">{!assessmentInfo.Owner.Name}</span>
+</apex:repeat> 
+<apex:outputText value="{0,date, MM/dd/YYYY}">
+    <span style="padding: 8%;"> <apex:param value="{!Today()}" /></span>
+</apex:outputText>
+<br/>
+
+<br/>
+Ou ka tou:
+
+<UL>
+    <li>Fakse oswa voye demann ou a bay Kowòdonatè ADAC Santral la; OSWA</li>
+    <li>Remèt fòm sa a bay nenpòt chèltè oswa anplwaye EOHLC. Apre sa, yo pral voye li bay Kowòdonatè Santral ADA a. </li>  
+</UL>
+
+Enfòmasyon kontak pou Kowòdonatè Santral ADA a:
+
+<UL>
+    <li>Pa imèl:      EOHLCeaada@mass.gov </li>
+    <li>Pa faks:          617-573-1578</li>
+    <li>Pa lapòs:        Kowòdonatè Santral ADA 
+        Divizyon Estabilizasyon Lojman, EOHLC 
+        
+        100 Cambridge Street, 3rd Floor 
+        
+        Boston, MA 02114</li>
+</UL>
+</apex:outputPanel>
+<!--Haitian Creole Translation ends-->
+
+<!--POrtuguese Translation-->
+<apex:outputPanel rendered="{!languageSelected == 'pt_PT'}">
+    <B>Sua solicitação de acomodação razoável para:</B> 
+    <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+        <Li>{!assessmentInfo.EA_RequestedAccommodation__c}</Li>
+    </apex:repeat>                   
+    <br/><br/>
+    <B>Sua solicitação de acomodação razoável está:  </B> <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved'), TRUE, FALSE)}"> 
+        Aprovada,
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved in Part and Denied in Part'), TRUE, FALSE)}"> 
+        Aprovada em parte e rejeitada em parte,
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Denied in Full.'), TRUE, FALSE)}"> 
+        Rejeitada na totalidade.
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Alternative Accommodation Approval'), TRUE, FALSE)}"> 
+        Aprovação de acomodação alternativa
+    </apex:outputText><br/> <br/>
+    
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved',PendingAccomodation = True), TRUE, FALSE)}"> 
+        <br/>Explicação: Aprovamos sua solicitação de acomodação. Estamos disponibilizando a acomodação. Ou talvez você já esteja recebendo a acomodação.
+    </apex:outputText><br/>
+    
+    <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+        <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved',assessmentInfo.EA_AccommodationPending__c == 'Yes'), TRUE, FALSE)}">
+            Explicação:  Aprovamos sua solicitação. Mas levará algum tempo para disponibilizar a acomodação, porque:{!assessmentInfo.EA_AccommodationPendingExplanation__c} <br/>
+        </apex:outputText>
+    </apex:repeat> 
+    <apex:outputText rendered="{!AssessmentDecisionTypeValue ='Alternative Accommodation Approval'}">
+        <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Alternative Accommodation Approval'}">
+                Explicação: Aprovamos uma acomodação diferente para você. Explicamos abaixo a diferença em relação ao que você solicitou.    {!assessmentInfo.EA_AlternativeAccommodationAcceptedDescr__c}<br/>
+            </apex:outputText>
+            <br/>
+            <br/>
+        </apex:repeat> 
+    </apex:outputText>
+    
+    <apex:outputText rendered="{!AssessmentDecisionTypeValue ='Approved in Part and Denied in Part'}">
+        Estamos aprovando apenas parte da sua solicitação.<br/> 
+        <b>A parte que aprovamos é: </b>   
+        <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Approval'}">
+                <Li>{!assessmentInfo.EA_RequestedAccommodation__c}</Li>
+            </apex:outputText>
+        </apex:repeat> 
+        <br/>
+        <b>A parte que não aprovamos é:</b>
+        <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Denial'}">
+                <Li>
+                    {!assessmentInfo.EA_RequestedAccommodation__c}<br/>
+                    Motivos pelos quais não aprovamos parte de sua solicitação:
+                    <Li>
+                        {!assessmentInfo.EA_IfRAdeniedReasonForDenial__c}
+                </Li>
+            </Li><br/>
+        </apex:outputText>
+    </apex:repeat> 
+</apex:outputText>
+
+<apex:outputText rendered="{!AssessmentDecisionTypeValue ='Denied in Full.'}">
+    Sua solicitação não foi aprovada porque: 
+    <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+        <Li>{!assessmentInfo.EA_IfRAdeniedReasonForDenial__c}</Li>
+    </apex:repeat> 
+    <br/>
+</apex:outputText>
+
+<br/>
+<u>Importante</u>:  Se não concordar com essa decisão, você terá o direito de nos pedir para reconsiderar.  Você deve nos solicitar em até 30 dias após esta notificação. Veja as instruções abaixo.
+<br/>
+<br/>
+<b>Para apresentar uma apelação:</b><br/>
+<OL>
+    <Li>Faça login no<a href = 'https://applyhousinghelp.mass.gov/s/login/?language=en_US&LanguageCode=en_US'>&lt;MA Emergency Housing Portal | Mass.gov>,</a></Li>
+    <Li>Inicie o processo clicando na opção "Resume" (Continuar),</Li>
+    <Li>Clique no botão "Appeal" (Apelar) ao lado da solicitação aplicável</Li>
+</OL>
+
+<apex:repeat value="{!AssesssmntList}" var="assessmentInfo" rows="1">
+    <span style="padding-right: 8%;">{!assessmentInfo.Owner.Name}</span>
+</apex:repeat> 
+<apex:outputText value="{0,date, MM/dd/YYYY}">
+    <span style="padding: 8%;"> <apex:param value="{!Today()}" /></span>
+</apex:outputText>
+<br/>
+
+<br/>
+Você também pode:
+
+<UL>
+    <li>Envie sua solicitação por fax ou correio ao Coordenador Central da ADAC; OU</li>
+    <li>entregue este formulário a qualquer funcionário do abrigo ou da EOHLC.  Ele encaminhará a solicitação ao Coordenador Central da ADAC. </li>  
+</UL>
+
+Informações de contato do Coordenador Central da ADA: 
+
+<UL>
+    <li>Por e-mail:      EOHLCeaada@mass.gov </li>
+    <li>Por fax:          617-573-1578</li>
+    <li>Por correio:        Central ADA Coordinator  
+        Division of Housing Stabilization, EOHLC  
+        
+        100 Cambridge Street, 3rd Floor 
+        
+        Boston, MA 02114</li>
+</UL>
+</apex:outputPanel>
+<!--POrtuguese Translation ends-->
+
+
+<!--Spanish Translation-->
+<apex:outputPanel rendered="{!languageSelected == 'es'}">
+    <B>Su solicitud de adaptación adecuada para:</B> 
+    <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+        <Li>{!assessmentInfo.EA_RequestedAccommodation__c }</Li>
+    </apex:repeat>                   
+    <br/><br/>
+    <B>Su solicitud de adaptación adecuada es:  </B> <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved'), TRUE, FALSE)}"> 
+        Aprobada,
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved in Part and Denied in Part'), TRUE, FALSE)}"> 
+        Parcialmente aprobada y parcialmente denegada,
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Denied in Full.'), TRUE, FALSE)}"> 
+        Denegada en su totalidad.
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Alternative Accommodation Approval'), TRUE, FALSE)}"> 
+        Aprobación de adaptación alternativa
+    </apex:outputText>
+    
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved',PendingAccomodation = True), TRUE, FALSE)}"> 
+        <br/>Explicación: Hemos aprobado su solicitud de adaptación. Le otorgamos la adaptación ahora. O puede que ya esté recibiéndola.
+    </apex:outputText><br/>
+    
+    <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+        <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved',assessmentInfo.EA_AccommodationPending__c == 'Yes'), TRUE, FALSE)}">
+            Explicación:  Hemos aprobado su solicitud. Pero otorgarle la adaptación llevará tiempo porque:{!assessmentInfo.EA_AccommodationPendingExplanation__c} <br/>
+        </apex:outputText>
+    </apex:repeat> 
+    <apex:outputText rendered="{!AssessmentDecisionTypeValue ='Alternative Accommodation Approval'}" style="margin-top:-500px">
+        <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Alternative Accommodation Approval'}">
+                Explicación: Hemos aprobado una adaptación diferente para usted. Le explicamos a continuación en qué se diferencia a lo que usted solicitó.    {!assessmentInfo.EA_AlternativeAccommodationAcceptedDescr__c}<br/>
+            </apex:outputText>
+            <br/>
+            <br/>
+        </apex:repeat> 
+    </apex:outputText>
+    
+    <apex:outputText rendered="{!AssessmentDecisionTypeValue ='Approved in Part and Denied in Part'}">
+        Estamos aprobando solo una parte de su solicitud.<br/> 
+        <b>La sección que hemos aprobado es la siguiente: </b>   
+        <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Approval'}">
+                <Li>{!assessmentInfo.EA_RequestedAccommodation__c}</Li>
+            </apex:outputText>
+        </apex:repeat> 
+        <br/>
+        <b>La parte que no hemos aprobado es la siguiente:</b>
+        <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Denial'}">
+                <Li>
+                    {!assessmentInfo.EA_RequestedAccommodation__c}<br/>
+                    Motivo(s) por el cual no aprobamos parte de su solicitud:
+                    <Li>
+                        {!assessmentInfo.EA_IfRAdeniedReasonForDenial__c}
+                </Li>
+            </Li><br/>
+        </apex:outputText>
+    </apex:repeat> 
+</apex:outputText>
+
+<apex:outputText rendered="{!AssessmentDecisionTypeValue ='Denied in Full.'}">
+    Su solicitud no ha sido aprobada porque: 
+    <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+        <Li>{!assessmentInfo.EA_IfRAdeniedReasonForDenial__c}</Li>
+    </apex:repeat> 
+    <br/>
+</apex:outputText>
+
+<br/>
+<u>Importante</u>:  Si no está de acuerdo con esta decisión, tiene derecho a plantearnos una reconsideración.  Debe consultarnos dentro de los 30 días siguientes a este aviso. Considere las siguientes instrucciones.
+<br/>
+<br/>
+<b>Para presentar una apelación:</b><br/>
+<OL>
+    <Li>Inicie sesión en<a href = 'https://applyhousinghelp.mass.gov/s/login/?language=en_US&LanguageCode=en_US'>&lt;MA Emergency Housing Portal | Mass.gov>,</a></Li>
+    <Li>Comience el proceso haciendo clic en la opción "Resume" (Reanudar),</Li>
+    <Li>Haga clic en el botón "Appeal" (Apelar) junto a la solicitud correspondiente</Li>
+</OL>
+
+<apex:repeat value="{!AssesssmntList}" var="assessmentInfo" rows="1">
+    <span style="padding-right: 8%;">{!assessmentInfo.Owner.Name}</span>
+</apex:repeat> 
+<apex:outputText value="{0,date, MM/dd/YYYY}">
+    <span style="padding: 8%;"> <apex:param value="{!Today()}" /></span>
+</apex:outputText>
+<br/>
+
+<br/>
+También puede:
+
+<UL>
+    <li>Enviar su solicitud por fax o correo postal al Coordinador de la Central de ADAC; O</li>
+    <li>entregar este formulario a cualquier miembro del personal del refugio o del EOHLC.  Luego lo enviarán al coordinador de la Central de ADA. </li>  
+</UL>
+
+Información de contacto del coordinador de la Central de ADA: 
+
+<UL>
+    <li>Correo electrónico:      EOHLCeaada@mass.gov </li>
+    <li>Por fax:          617-573-1578</li>
+    <li>Por correo:        Central ADA Coordinator  
+        Division of Housing Stabilization, EOHLC  
+        
+        100 Cambridge Street, 3rd Floor 
+        
+        Boston, MA 02114</li>
+</UL>
+</apex:outputPanel>
+<!--Spanish Translation ends-->
+
+<!--Cape Verdean Creole Translation-->
+<apex:outputPanel rendered="{!languageSelected == 'pr_BR'}">
+    <B>Bu Pididu di Alojamentu Razuável pa:</B> 
+    <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+        <Li>{!assessmentInfo.EA_RequestedAccommodation__c }</Li>
+    </apex:repeat>                   
+    <br/> <br/>
+    <B>Bu pididu di alojamentu Razuável é:  </B> <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved'), TRUE, FALSE)}"> 
+        Aprovadu,
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved in Part and Denied in Part'), TRUE, FALSE)}"> 
+        Aprovadu en parti i rikuzadu en parti,
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Denied in Full.'), TRUE, FALSE)}"> 
+        Rikuzadu Konpletamenti.
+    </apex:outputText>
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Alternative Accommodation Approval'), TRUE, FALSE)}"> 
+        Aprovason di Alojamentu Alternativu
+    </apex:outputText><br/> <br/>
+    
+    <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved',PendingAccomodation = True), TRUE, FALSE)}"> 
+        <br/>Splikason: Dja nu aprova bu pididu di alojamentu. Nu sta dau alojamentu gosi li. Ô bu podi dja sta ta resebi akomudason.
+    </apex:outputText><br/>
+    
+    <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+        <apex:outputText rendered="{!IF(AND(AssessmentDecisionTypeValue == 'Approved',assessmentInfo.EA_AccommodationPending__c == 'Yes'), TRUE, FALSE)}">
+            Splikason:  Dja nu aprova bu pididu. Más ta dimora algun tenpu ti nu da alojamentu pamodi:{!assessmentInfo.EA_AccommodationPendingExplanation__c} <br/>
+        </apex:outputText>
+    </apex:repeat> 
+    <apex:outputText rendered="{!AssessmentDecisionTypeValue ='Alternative Accommodation Approval'}">
+        <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Alternative Accommodation Approval'}">
+                Más ta dimora algun tenpu ti nu da alojamentu pamodi: Dja nu aprova un alojamentu diferenti pa bó. Nu ta splika di baxu modi é ki é diferenti di kel ki bu pidi.    {!assessmentInfo.EA_AlternativeAccommodationAcceptedDescr__c}<br/>
+            </apex:outputText>
+            <br/>
+            <br/>
+        </apex:repeat> 
+    </apex:outputText>
+    
+    <apex:outputText rendered="{!AssessmentDecisionTypeValue ='Approved in Part and Denied in Part'}">
+        Nu sta prova só parti di bu pididu.<br/> 
+        <b>Parti ki nu aprova é:  </b>   
+        <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Approval'}">
+                <Li>{!assessmentInfo.EA_RequestedAccommodation__c}</Li>
+            </apex:outputText>
+        </apex:repeat> 
+        <br/>
+        <b>Parti ki nu ka aprova é:</b>
+        <apex:repeat value="{!FinalReasonableAccomodationReq}" var="assessmentInfo">
+            <apex:outputText rendered="{!assessmentInfo.EA_FinalDecisionType__c ='Denial'}">
+                <Li>
+                    {!assessmentInfo.EA_RequestedAccommodation__c}<br/>
+                    Motivu(s) di pamodi ki nu ka aprova parti di bu pididu:
+                    <Li>
+                        {!assessmentInfo.EA_IfRAdeniedReasonForDenial__c}
+                </Li>
+            </Li><br/>
+        </apex:outputText>
+    </apex:repeat> 
+</apex:outputText>
+
+<apex:outputText rendered="{!AssessmentDecisionTypeValue ='Denied in Full.'}">
+    Bu pididu ka foi aprovadu pamodi:
+    <apex:repeat value="{!AssesssmntList}" var="assessmentInfo">
+        <Li>{!assessmentInfo.EA_IfRAdeniedReasonForDenial__c}</Li>
+    </apex:repeat> 
+    <br/>
+</apex:outputText>
+
+<br/>
+<u>Inportanti</u>:  Si bu ka konkorda ku kel disizon li, bu ten direitu di pidinu pa nu rikonsidera.  Bu ten ki pidinu na prazu di 30 dias dipós di kel avizu li. Pur favor djobi instrusons di baxu.
+<br/>
+<br/>
+<b>Pa rikori:</b><br/>
+<OL>
+    <Li>Inisia seson na<a href = 'https://applyhousinghelp.mass.gov/s/login/?language=en_US&LanguageCode=en_US'>&lt;MA Emergency Housing Portal | Mass.gov>,</a></Li>
+    <Li>Inisia prusesu na klika na opson "Resume",</Li>
+    <Li>Klika na boton "Appeal" na ladu di kandidatura aplikável</Li>
+</OL>
+
+<apex:repeat value="{!AssesssmntList}" var="assessmentInfo" rows="1">
+    <span style="padding-right: 8%;">{!assessmentInfo.Owner.Name}</span>
+</apex:repeat> 
+<apex:outputText value="{0,date, MM/dd/YYYY}">
+    <span style="padding: 8%;"> <apex:param value="{!Today()}" /></span>
+</apex:outputText>
+<br/>
+
+<br/>
+Tanbé bu podi:
+
+<UL>
+    <li>Manda bu pididu pa fax ô kureiu pa Kordenador di ADAC Sentral; Ô</li>
+    <li>Da kel formuláriu li pa kualker abrigo ô funsionáriu di EOHLC.  És ta ben manda pa Kordenador Sentral di ADA. </li>  
+</UL>
+
+Informasons di kontatu di Kordenador Sentral di ADA:
+
+<UL>
+    <li>Pa email:      EOHLCeaada@mass.gov </li>
+    <li>Pa fax:          617-573-1578</li>
+    <li>By kureiu:        Kordenador Sentral di ADA   
+        Divizon di Stabilizason di Abitason, EOHLC 
+        
+        100 Cambridge Street, 3rd Floor 
+        
+        Boston, MA 02114</li>
+</UL>
+</apex:outputPanel>
+<!--Cape Verdean Creole Translation ends-->
+
+</apex:component>

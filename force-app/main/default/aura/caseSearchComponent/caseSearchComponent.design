@@ -1,0 +1,5 @@
+<design:component >
+<design:attribute name="isCaseStatus" label="Case Status" />
+    <design:attribute name="firstName" label="Case Number" />
+    <design:attribute name="lastName" label="Last Name" />
+</design:component>

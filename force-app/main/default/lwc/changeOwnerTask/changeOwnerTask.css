@@ -1,0 +1,88 @@
+.lgc-bg {
+    background-color: rgb(242, 242, 242);
+}
+ 
+.lgc-bg-inverse {
+    background-color: rgb(22, 50, 92);
+}
+ 
+.label-hidden > label {
+    display: none !important;
+}
+ 
+.icon_custom_class{
+    margin-top: 5px;
+}
+ 
+.current_filter {
+    color: rgb(8, 7, 7);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    display: block;
+    cursor: pointer;
+}
+ 
+.current_filter:hover {
+    text-decoration: underline;
+}
+ 
+.custom_list_view {
+    max-width: max-content;
+}
+ 
+.button_class {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+ 
+.list_view_container {
+    max-width: max-content;
+}
+ 
+.list_view_and_table_container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.spaced-div {
+    margin: 10px; /* Adds spacing around the div */
+    /* or */
+    padding: 10px; /* Adds spacing within the div */
+  }
+  
+
+  .field-container {
+    /* white-space: nowrap; */
+    display: inline-block;
+    margin-right: 10px;
+  }
+
+  /* myTable.css */
+.task-table {
+    background-color: #f2f2f2; /* Replace with your desired background color */
+  }
+  
+  .box {
+  width: 25%; /* Adjust the width as needed */
+  float: left;
+  padding: 10px;
+}
+
+.down-padding{
+    padding-top: 32px;
+}
+
+.readOnlyTrue {
+    user-select: none;
+    background-color: red;
+}
+
+.readOnlyFalse {
+    user-select: auto;
+    background-color: none;
+}

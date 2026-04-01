@@ -1,0 +1,22 @@
+<apex:component access="global" controller="DocumentCheckListContoller">
+      <apex:attribute name="caseRecordId" type="String" description="This is the Id of the case"  access="global" assignTo="{!caseId}" />
+      <table class="table">
+        <!--
+        <thead>    
+            <tr>
+                <th>Document Name</th> 
+                <th>Document Status</th>
+            </tr>
+        </thead>   -->     
+        <tbody><ul>
+         <apex:repeat value="{!RejectedDocumentChecklist}" var="docs">
+           
+                <tr>
+                    <td><li>{!docs}</li></td>
+                                                                       
+                </tr>
+               
+        </apex:repeat>
+        </ul></tbody>   
+    </table>
+</apex:component>

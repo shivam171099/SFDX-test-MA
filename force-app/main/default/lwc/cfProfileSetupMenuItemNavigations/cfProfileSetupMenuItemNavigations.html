@@ -1,0 +1,71 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <omnistudio-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </omnistudio-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <omnistudio-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></omnistudio-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <omnistudio-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_center%22%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2014pt;%22%3ELocal%20Programs%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element0block_element1" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&lt;h2%20style=%22margin-top:2px;margin-bottom:0px;border-bottom:%202px%20solid%20blue;padding-bottom:%2010px;%22%20&gt;%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12  " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;%20&nbsp;%20&nbsp;%0A%3Cdiv%3E&lt;p&gt;The%20links%20below%20provide%20access%20to%20additional%20or%20alternative%20assistance:&lt;/p&gt;&lt;br/&gt;%3C/div%3E%0A%3Cdiv%3E&nbsp;&lt;a%20href=%20%22https://dfs.wyo.gov/assistance-programs/home-utilities-energy-assistance/emergency-rental-assistance-program-erap/%22%20target=%22_blank%22&gt;Massachusetts%20ERAP%20Home%20Page%20(includes%20guidance%20to%20this%20website)&lt;/a&gt;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22https://docs.google.com/spreadsheets/d/1Nm404DCBawOYalh3-ZDkttY63s_MCuv-ao-K6VSjYbA/edit#gid=0%22%20target=%22_blank%22&gt;Massachusetts%20County%20Assistance%20Programs&lt;/a&gt;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22https://drive.google.com/file/d/1DdOwSOTNC_qEJc2mLUw4BPPRXAq_Irfr/view%22%20target=%22_blank%22&gt;Eastern%20Shoshone%20ERAP%20Program&lt;/a&gt;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22http://wrera.com/%22%20target=%22_blank%22&gt;Northern%20Arapaho%20ERAP%20Program&lt;/a&gt;&nbsp;%20&nbsp;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22https://wy211.communityos.org/%22%20target=%22_blank%22&gt;Massachusetts%20211&lt;/a&gt;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22https://dfs.wyo.gov/assistance-programs/home-utilities-energy-assistance/emergency-rental-assistance-program-erap/need-legal-assistance-erap/%22%20target=%22_blank%22&gt;Need%20Legal%20Assistance?&lt;/a&gt;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22https://dfs.wyo.gov/assistance-programs/home-utilities-energy-assistance/emergency-rental-assistance-program-erap/housing-stability-services-erap/%22%20target=%22_blank%22&gt;Housing%20Stability%20Services%20for%20seniors%20individuals%20with%20disabilities&lt;/a&gt;%3C/div%3E%0A%3Cbr%20/%3E%3Cbr%20/%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div>
+        </div>
+      </omnistudio-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <omnistudio-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_center%22%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2014pt;%22%3ELocal%20Programs%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element0block_element1" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&lt;h2%20style=%22margin-top:2px;margin-bottom:0px;border-bottom:%202px%20solid%20blue;padding-bottom:%2010px;%22%20&gt;%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12  " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;%20&nbsp;%20&nbsp;%0A%3Cdiv%3E&lt;p&gt;The%20links%20below%20provide%20access%20to%20additional%20or%20alternative%20assistance:&lt;/p&gt;&lt;br/&gt;%3C/div%3E%0A%3Cdiv%3E&nbsp;&lt;a%20href=%20%22https://dfs.wyo.gov/assistance-programs/home-utilities-energy-assistance/emergency-rental-assistance-program-erap/%22%20target=%22_blank%22&gt;Massachusetts%20ERAP%20Home%20Page%20(includes%20guidance%20to%20this%20website)&lt;/a&gt;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22https://docs.google.com/spreadsheets/d/1Nm404DCBawOYalh3-ZDkttY63s_MCuv-ao-K6VSjYbA/edit#gid=0%22%20target=%22_blank%22&gt;Massachusetts%20County%20Assistance%20Programs&lt;/a&gt;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22https://drive.google.com/file/d/1DdOwSOTNC_qEJc2mLUw4BPPRXAq_Irfr/view%22%20target=%22_blank%22&gt;Eastern%20Shoshone%20ERAP%20Program&lt;/a&gt;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22http://wrera.com/%22%20target=%22_blank%22&gt;Northern%20Arapaho%20ERAP%20Program&lt;/a&gt;&nbsp;%20&nbsp;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22https://wy211.communityos.org/%22%20target=%22_blank%22&gt;Massachusetts%20211&lt;/a&gt;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22https://dfs.wyo.gov/assistance-programs/home-utilities-energy-assistance/emergency-rental-assistance-program-erap/need-legal-assistance-erap/%22%20target=%22_blank%22&gt;Need%20Legal%20Assistance?&lt;/a&gt;%3Cbr%20/%3E&nbsp;&lt;a%20href=%20%22https://dfs.wyo.gov/assistance-programs/home-utilities-energy-assistance/emergency-rental-assistance-program-erap/housing-stability-services-erap/%22%20target=%22_blank%22&gt;Housing%20Stability%20Services%20for%20seniors%20individuals%20with%20disabilities&lt;/a&gt;%3C/div%3E%0A%3Cbr%20/%3E%3Cbr%20/%3E%3C/div%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div>
+        </div>
+      </omnistudio-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <omnistudio-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </omnistudio-action>
+  
+            <omnistudio-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </omnistudio-action>
+            </div>
+          </template>

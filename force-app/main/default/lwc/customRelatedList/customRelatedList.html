@@ -1,0 +1,20 @@
+<template>
+    <article class="slds-card slds-card_boundary">
+        <div class="slds-page-header slds-border_bottom">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="standard:contact" size="small"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-page__header-title">
+                        <span><b>Other Contacts ({data.length})</b></span>
+                    </h2>
+                </div>
+            </header>
+        </div>
+        <template if:true={data}>
+            <lightning-datatable data={data} columns={columns} key-field="Id" hide-checkbox-column="true">
+            </lightning-datatable>
+        </template>
+    </article>
+</template>

@@ -1,0 +1,19 @@
+<template>
+    <div class="tc-status__info">
+        <div class="info-bar">
+                <div class="via-nds">
+                    <div class="info-bar__content text-left">
+                        <p class="text-left">
+                            <template if:true = {tenant}>
+                            {TenantTrackStatusBannerText}
+                            </template>
+
+                            <template if:true = {landlord}>
+                                {LandlordTrackStatusBannerText} <a href="/s/landlordapplicationintake">{LandlordTrackStatusBannerLinkText}</a>                            
+                            </template>
+                        </p>
+                    </div>
+                </div>
+        </div>
+    </div>
+</template>

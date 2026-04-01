@@ -1,0 +1,4 @@
+<apex:page sidebar="false" standardController="OB_Archiver__ArchivingPolicy__c" docType="html-5.0" >
+    <c:LWCPolicyRedirect recordId="{!OB_Archiver__ArchivingPolicy__c.Id}" recordTypeId="{!OB_Archiver__ArchivingPolicy__c.RecordTypeId}" actionMode="new">   
+    </c:LWCPolicyRedirect>
+</apex:page>

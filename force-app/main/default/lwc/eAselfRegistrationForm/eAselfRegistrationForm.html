@@ -1,0 +1,436 @@
+<template>
+    <h1 style="text-align: center;"><b>User Registration</b></h1>
+    <p style="text-align: center;">Already registered? Click here to <a aria-label="Already registered? Click here to login" href="/s/login" style="color: blue">login.</a>
+    </p>
+    <br>
+    <br>
+    <div style="padding-left: 10px;padding-right: 10px">
+        <span>&nbsp;&nbsp;Please select the option that fits you the best:</span>
+        <br>
+        <br>
+        <button type="button" aria-expanded={toggled} part="button" data-name="meorfam" onclick={toggleAccordion} class="accordion"
+            style="cursor: pointer; background-color: #388557; color: white; cursor: pointer; padding: 13px; width: 100%; border: none; text-align: left; outline: none; font-size: 15px; border-radius: 10px; box-shadow: 0 3px 3px 0 rgba(0, 0, 0, 0.5)">
+            I need to apply for help for me or my family.
+            <span class="icon" aria-hidden="true" style="color: white; float: right; margin-left: 5px">{meOrFamIcon}</span>
+        </button>
+        <div role="region" aria-labelledby="meorfam" class="content" if:true={showMeOrFamContent}>
+        </div>
+        <br>
+        <br>
+        <br>
+        <button type="button" aria-expanded={toggled} part="button" data-name="hlpsmnelse" onclick={toggleAccordion} class="accordion"
+            style="cursor: pointer; background-color: #388557; color: white; cursor: pointer; padding: 13px; width: 100%; border: none; text-align: left; outline: none; font-size: 15px; border-radius: 10px; box-shadow: 0 3px 3px 0 rgba(0, 0, 0, 0.5)">I
+            need to help someone else apply.
+            <span class="icon" aria-hidden="true" style="color: white; float: right; margin-left: 5px">{hlpsmnelseIcon}</span>
+        </button>
+        <div role="region" aria-labelledby="hlpsmnelse" class="content" if:true={showHelpSomeoneElseContent}>
+            <br>
+            <br>
+            <div class="via-nds">
+                <div
+                    style="display: flex;justify-content: space-between;align-items: stretch;flex-wrap: wrap; max-width: 100% !important;">
+                    
+                    <div style="border: 1px solid rgba(1, 1, 1, 0.25);box-shadow: 0px 4px 8px rgba(1, 1, 1, 0.25); display: flex; flex-direction: column; justify-content: space-between; padding: 1rem;"
+                        class="card-cta--3-cols">
+                        <h2 style="color:#388557">RAFT</h2>
+                        <br>
+                        <p><b>I am assisting someone who needs help with payment. </b></p>
+                        <br>
+                        <div style="border-bottom: 3px solid  #F6C51B;"></div>
+                        <br>
+                        <p>You are a <b>friend,</b> or you work as an <b>advocate,</b> and are applying for payment
+                            assistance on behalf of someone's family. </p>
+                        <br>
+                        <br>
+                        <button type="button" part="button" aria-label="Assisting someone RAFT Select" data-name="reofs" onclick={toggleButton}
+                            style="border-radius: 10px; color: white; background-color: #14558F !important; font-size: 1.2rem !important; letter-spacing: 0;line-height: 1.25rem !important;font-weight: 600 !important;padding: 1rem !important; width: 350px;max-width: 100%; margin-top: auto;">
+                            SELECT
+                        </button>
+                    </div>                  
+                    <div style="border: 1px solid rgba(1, 1, 1, 0.25);box-shadow: 0px 4px 8px rgba(1, 1, 1, 0.25); display: flex; flex-direction: column; justify-content: space-between; padding: 1rem;"
+                        class="card-cta--3-cols">
+                        <h2 style="color:#388557">RAFT</h2>
+                        <br>
+                        <p><b>I have landlord consent and need help with payment. </b></p>
+                        <br>
+                        <div style="border-bottom: 3px solid  #F6C51B;"></div>
+                        <br>
+                        <p>If you have <b>consent from landlord(s)</b> to establish their profile, Submit applications,
+                            Communicate
+                            and take action on applications on their behalf, please select this option. </p>
+                        <br>
+                        <br>
+                        <button type="button" part="button" aria-label="Have landlord consent RAFT Select" data-name="sor" onclick={toggleButton}
+                            style="border-radius: 10px; color: white; background-color: #14558F !important; font-size: 1.2rem !important; letter-spacing: 0;line-height: 1.25rem !important;font-weight: 600 !important;padding: 1rem !important; width: 350px;max-width: 100%; margin-top: auto;">
+                            SELECT
+                        </button>
+                    </div>
+                    <div style="border: 1px solid rgba(1, 1, 1, 0.25);box-shadow: 0px 4px 8px rgba(1, 1, 1, 0.25); display: flex; flex-direction: column; justify-content: space-between; padding: 1rem;"
+                        class="card-cta--3-cols">
+                        <h2 style="color:#388557">HomeBASE</h2>
+                        <br>
+                        <p><b>I am a shelter provider helping with HomeBASE or Diversion. </b></p>
+                        <br>
+                        <div style="border-bottom: 3px solid  #F6C51B;"></div>
+                        <br>
+                        <p>You are an EA Family <b>Shelter Provider</b> or EA <b>Diversion Provider.</b> </p>
+                        <br>
+                        <br>
+                        <br>
+                        <br>
+                        <br>
+                        <button type="button" part="button" aria-label="shelter provider helping with HomeBASE or Diversion Select" data-name="sohb" onclick={toggleButton}
+                            style="border-radius: 10px; color: white; background-color: #14558F !important; font-size: 1.2rem !important; letter-spacing: 0;line-height: 1.25rem !important;font-weight: 600 !important;padding: 1rem !important; width: 350px;max-width: 100%; margin-top: auto;">
+                            SELECT
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <br>
+        <br>
+        <button type="button" aria-expanded={toggled} part="button" data-name="ownmgeprpty" onclick={toggleAccordion} class="accordion"
+            style="cursor: pointer; background-color: #388557; color: white; cursor: pointer; padding: 13px; width: 100%; border: none; text-align: left; outline: none; font-size: 15px; border-radius: 10px; box-shadow: 0 3px 3px 0 rgba(0, 0, 0, 0.5)">I
+            own or manage property and need to apply for assistance for my renter.
+            <span class="icon" aria-hidden="true" style="color: white; float: right; margin-left: 5px">{ownmgeprptyIcon}</span>
+        </button>
+        <div role="region" aria-labelledby="ownmgeprpty" class="content" if:true={showOwnManagePropertyContent}>
+            <br>
+            <br>
+            <div class="via-nds">
+                <div
+                    style="display: flex;justify-content: space-between;align-items: stretch;flex-wrap: wrap; max-width: 100% !important;">
+                    <div style="border: 1px solid rgba(1, 1, 1, 0.25);box-shadow: 0px 4px 8px rgba(1, 1, 1, 0.25); display: flex; flex-direction: column; justify-content: space-between; padding: 1rem;"
+                        class="card-cta--3-cols">
+                        <h2 style="color:#388557">RAFT or HomeBASE</h2>
+                        <br>
+                        <p><b>I am a property owner operating under one tax ID number and need help with payment.</b></p>
+                        <br>
+                        <div style="border-bottom: 3px solid  #F6C51B;"></div>
+                        <br>
+                        <p>If you are a <b>property owner</b> operating under <b>one tax ID number</b> seeking assistance for a renter or mover for your
+                            property, please
+                            select this registration option. </p>
+                        <br>
+                        <button type="button" part="button" aria-label="property owner helping with RAFT or HomeBASE Select" data-name="por" onclick={toggleButton}
+                            style="border-radius: 10px; color: white; background-color: #14558F !important; font-size: 1.2rem !important; letter-spacing: 0;line-height: 1.25rem !important;font-weight: 600 !important;padding: 1rem !important; width: 350px;max-width: 100%; margin-top: auto;">
+                            SELECT
+                        </button>
+                    </div>
+                    <div style="border: 1px solid rgba(1, 1, 1, 0.25);box-shadow: 0px 4px 8px rgba(1, 1, 1, 0.25); display: flex; flex-direction: column; justify-content: space-between; padding: 1rem;"
+                        class="card-cta--3-cols">
+                        <h2 style="color:#388557">RAFT or HomeBASE</h2>
+                        <br>
+                        <p><b>I manage property under multiple tax ID numbers and need help with payment. </b></p>
+                        <br>
+                        <div style="border-bottom: 3px solid  #F6C51B;"></div>
+                        <br>
+                        <p>If you <b>manage property under multiple tax ID numbers</b> and/or <b>for other</b> property owners, please select this registration option.</p>
+                        <br>
+                        <br>
+                        <br>
+                        <br>
+                        <button type="button" part="button" aria-label="property manager helping with RAFT or HomeBASE Select" data-name="mpr" onclick={toggleButton}
+                            style="border-radius: 10px; color: white; background-color: #14558F !important; font-size: 1.2rem !important; letter-spacing: 0;line-height: 1.25rem !important;font-weight: 600 !important;padding: 1rem !important; width: 350px;max-width: 100%; margin-top: auto;">
+                            SELECT
+                        </button>
+                    </div>
+                    <div class="card-cta--3-cols">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <br>
+    <br>
+    <div role="region" aria-labelledby="meorfam" class="content" data-name="newForm" style="padding-left: 10px;padding-right: 10px;" if:true={showNewForm}>
+        <div>
+            <h2 style="color: blue;"><b>Create Account</b></h2>
+            <span>Already registered? Click here to <a aria-label="Already registered? Click here to login" href="/s/login" style="color: blue">login.</a>
+            </span>
+            <br>
+            <br>
+            <p>Please fill in your information below to create your new account. <b>The email address you use in your
+                    application is your "Username" and will be used when you log into you account later. </b>Please keep
+                your
+                username and password information in a safe place.</p>
+            <br>
+            <p>To apply online for EA Family Shelter or RAFT, you need to register with an email address. If you do not
+                have
+                an email address, there are other options. </p>
+            <br>
+            <p>For EA Family Shelter, you may apply with the help of an advocate. Click <a href="javascript:void(0);" aria-label="Click here for a list of advocates" onclick={handleOpenModal} style="color: blue">here</a> for a list of advocates. You may also apply in one of our offices or
+                with
+                our call center at +1(866) 584-0653.</p>
+            <br>
+            <!--Modal Popup For Avocate List-->
+                <template if:true={isModalOpen}>
+                    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                        <div class="slds-modal__container">
+                            <header class="slds-modal__header">
+                                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handleCloseModal}>
+                                    <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                                    <span class="slds-assistive-text">Close</span>
+                                </button>
+                                <h2 class="slds-text-heading_medium">Advocates List</h2>
+                            </header>
+                            <div class="slds-modal__content slds-p-around_medium">
+                                <h3>West/Central Advocates List</h3>
+                                <ul class ="advocate-list slds-list_dotted">
+                                    <li>MOC - Making Opportunity Count</li>
+                                    <li>Alianzia</li>
+                                    <li>Leominster Police Dept</li>
+                                    <li>Umass Hospitals (Worcester)</li>
+                                    <li>DCF (multiple offices)</li>
+                                    <li>Friendly House</li>
+                                    <li>Wayside Metrowest Community Services - Framingham Family Resource Center</li>
+                                </ul><br>
+                                <h3>SE Advocates List</h3>
+                                <ul class="advocate-list slds-list_dotted">
+                                    <li>Brockton Public Schools</li>
+                                    <li>Fall River Public Schools</li>
+                                    <li>New Bedford Public Schools</li>
+                                    <li>Brockton Health Center</li>
+                                    <li>JRI</li>
+                                    <li>GBLS</li>
+                                    <li>Old Colony YMCA</li>
+                                    <li>Father Bills</li>
+                                </ul><br>
+                                <h3>NE Advocates List</h3>
+                                <ul class="advocate-list slds-list_dotted">
+                                    <li>CTI Community Teamwork</li>
+                                    <li>Lawrence General Hospital</li>
+                                    <li>Greater Lawrence Family Health Center</li>
+                                    <li>Lowell General Hospital</li>
+                                    <li>Salem Hospital</li>
+                                    <li>Heading Home</li>
+                                    <li>Greater Lawrence Community Action Council</li>
+                                    <li>La Collabortiva</li>
+                                    <li>Lowell Public Schools</li>
+                                    <li>Lawrence Public Schools</li>
+                                    <li>Lawrence City Hall</li>
+                                    <li>Cambridge City Hall</li>
+                                    <li>Elliot Services</li>
+                                    <li>Housing Families</li>
+                                    <li>Emmaus</li>
+                                    <li>City of Somerville</li>
+                                    <li>Office of the Governor</li>
+                                    <li>Northeast Legal Services</li>
+                                    <li>GBLS</li>
+                                    <li>Senators and city officials</li>
+                                </ul><br>
+                                <h3>Boston Advocates List</h3>
+                                <ul class="advocate-list slds-list_dotted">
+                                    <li>Boston Children’s</li>
+                                    <li>BMC</li>
+                                    <li>Brigham and Women’s</li>
+                                    <li>Franciscan Children</li>
+                                    <li>Beth Israel</li>
+                                    <li>MGH</li>
+                                    <li>Dimock</li>
+                                    <li>Family Resource Center</li>
+                                    <li>Rosie's Place</li>
+                                    <li>Office of Housing Stability</li>
+                                    <li>NOAH</li>
+                                    <li>Family Aid</li>
+                                    <li>Constituent services for referrals - City Councilor Miranda's office and Chyna Taylor's office</li>
+                                </ul><br>
+                            </div>
+                            <footer class="slds-modal__footer">
+                                <button class="slds-button slds-button_neutral" onclick={handleCloseModal}>Close</button>
+                            </footer>
+                        </div>
+                    </section>
+                    <div class="slds-backdrop slds-backdrop_open"></div>
+                </template>
+            
+            <p><b>The digital application for EA Family Shelter is available in English, Español, Português, Kreyòl
+                    ayisyen,
+                    and Kriolu.</b> If you need help completing the application in another language, come visit us in
+                one of our
+                offices. You may also call us at: +1(866) 584-0653. </p>
+            <br>
+            <p><b>The digital application for RAFT is available in English, Español, Português, 中國人, Kreyòl ayisyen,
+                    ខ្មែរ, русский, and Tiếng Việt. </b></p>
+            <p>Fields marked by <span style="color: #ee0004;">*</span> are required.</p>
+            <br>
+            <br>
+            <lightning-layout multiple-rows="true" class="slds-grid_vertical-stretch">
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <lightning-input data-id="fname-input" required type="text" label="First Name" name="fname"
+                        value={fname} onchange={handleInputChange} minlength="2" maxlength="40"
+                        field-level-help="If your name has hyphens, please leave out the hyphen and just use a space">
+                    </lightning-input>
+                    <div if:true={fnameerrorMessage} aria-live="polite" aria-label={fnameerrorMessage} class="slds-form-element__help slds-show" data-error-message="">
+                        {fnameerrorMessage}</div>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <lightning-input data-id="lname-input" required type="text" label="Last Name" name="lname"
+                        value={lname} onchange={handleInputChange} minlength="2" maxlength="40"
+                        field-level-help="If your name has hyphens, please leave out the hyphen and just use a space">
+                    </lightning-input>
+                    <div if:true={lnameerrorMessage} aria-live="polite" aria-label={lnameerrorMessage} class="slds-form-element__help slds-show" data-error-message="">
+                        {lnameerrorMessage}</div>
+                </lightning-layout-item>
+            </lightning-layout>
+            <lightning-layout if:true={isDOBSSNShow} multiple-rows="true">
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <lightning-input data-id="dob-input" required type="date" label="Date of Birth" name="dob"
+                        value={dob} onchange={handleInputChange} placeholder="MM/DD/YYYY" max={todayDate}
+                        date-style="short">
+                    </lightning-input>
+                    <div if:true={doberrorMessage} aria-live="polite" aria-label={doberrorMessage} class="slds-form-element__help slds-show" data-error-message="">
+                        {doberrorMessage}</div>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <lightning-input required={intSSNRequired} disabled={intSSNDisabled} data-id="ssn-input" type="text"
+                        label="Social Security Number (SSN)" name="ssn" value={ssn} onchange={handleInputChange}
+                        maxlength="9"
+                        field-level-help="Giving your SSN  helps us know if you are receiving or may be eligible for other benefits. It also helps us tell people apart if they have similar names. You do not need an SSN to qualify for help.">
+                    </lightning-input>
+                    <div if:true={ssnerrorMessage} aria-live="polite" aria-label={ssnerrorMessage} class="slds-form-element__help slds-show" data-error-message="">
+                        {ssnerrorMessage}</div>
+                </lightning-layout-item>
+            </lightning-layout>
+            <lightning-layout if:true={isDOBSSNShow} multiple-rows="true">
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+
+                </lightning-layout-item>
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <lightning-input required={intNoSSNRequired} disabled={intNoSSNDisabled} data-id="nossn-input"
+                        type="checkbox" label="I do not have a SSN" name="nossn" value={nossn}
+                        onchange={handleInputChange}>
+                    </lightning-input>
+                </lightning-layout-item>
+            </lightning-layout>
+            <lightning-layout multiple-rows="true">
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <lightning-input data-id="email-input" required type="email" label="Email" name="email"
+                        value={email} onchange={handleInputChange}>
+                    </lightning-input>
+                    <div if:true={emailerrorMessage} aria-live="polite" aria-label={emailerrorMessage} class="slds-form-element__help slds-show" data-error-message="">
+                        {emailerrorMessage}
+                    </div>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <lightning-input data-id="reemail-input" required type="email" label="Re-enter Email" name="reemail"
+                        value={reemail} onchange={handleInputChange}>
+                    </lightning-input>
+                    <div if:true={reemailerrorMessage} aria-live="polite" aria-label={reemailerrorMessage} class="slds-form-element__help slds-show" data-error-message="">
+                        {reemailerrorMessage}
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+            <lightning-layout if:true={isPhoneShow} multiple-rows="true">
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <div class="slds-grid slds-gutters country-phone-container">
+                        <div class="slds-col">
+                            <lightning-input data-id="ctryCode-input" required type="tel" label="Country Code" name="ctryCode"
+                                value={ctryCode} onchange={handleInputChange} minlength="1" maxlength="3"
+                                class="small-input">
+                            </lightning-input>
+                            <div if:true={ctryCodeerrorMessage} aria-live="polite" aria-label={ctryCodeerrorMessage} class="slds-form-element__help slds-show" data-error-message="">
+                                {ctryCodeerrorMessage}
+                            </div>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-input data-id="phno-input" required type="tel" label="Phone Number" name="phno"
+                                value={phno} onchange={handleInputChange} minlength="10" maxlength="10"
+                                placeholder="000-000-0000">
+                            </lightning-input>
+                            <div if:true={phnoerrorMessage} aria-live="polite" aria-label={phnoerrorMessage} class="slds-form-element__help slds-show" data-error-message="">
+                                {phnoerrorMessage}
+                            </div>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <div class="slds-grid slds-gutters country-phone-container">
+                        <div class="slds-col">
+                            <lightning-input data-id="rectryCode-input" required type="tel" label="Re-enter Country Code"
+                                name="rectryCode" value={rectryCode} onchange={handleInputChange} minlength="1"
+                                maxlength="3" class="small-input">
+                            </lightning-input>
+                            <div if:true={rectryCodeerrorMessage} aria-live="polite" aria-label={rectryCodeerrorMessage} class="slds-form-element__help slds-show" data-error-message="">
+                                {rectryCodeerrorMessage}
+                            </div>
+                        </div>
+                        <div class="slds-col">
+                            <lightning-input data-id="rephno-input" required type="tel" label="Re-enter Phone Number"
+                                name="rephno" value={rephno} onchange={handleInputChange} minlength="10" maxlength="10"
+                                placeholder="000-000-0000">
+                            </lightning-input>
+                            <div if:true={rephnoerrorMessage} aria-live="polite" aria-label={rephnoerrorMessage} class="slds-form-element__help slds-show" data-error-message="">
+                                {rephnoerrorMessage}</div>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+            <lightning-layout multiple-rows="true">
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                    <lightning-select data-id="plng-input" required label="Preferred Language" name="plng" value={plng}
+                        options={plOptions} class="language-picklist" onchange={handleInputChange}></lightning-select>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small" if:true={isRTAShow}>
+                    <lightning-select data-id="relapp-input" required label="Relation to Applicant" name="relapp"
+                        value={relapp} options={raOptions} onchange={handleInputChange}></lightning-select>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" large-device-size="6" padding="around-small" if:true={isOrgdouWorkShow}>
+                    <lightning-select data-id="orgdwrk-input" required label="Which organization do you work for?"
+                        name="orgdwrk" value={orgdwrk} options={owOptions} onchange={handleInputChange}>
+                    </lightning-select>
+                </lightning-layout-item>
+            </lightning-layout>
+            <lightning-layout multiple-rows="true">
+                <template if:true={aoOptionsDisplay}>
+                    <lightning-layout-item size="12" large-device-size="6" padding="around-small" if:true={isRTAShow}>
+                        <lightning-select data-id="advorg-input" required label="Advocate Organization" name="advorg"
+                            value={advorg} options={aoOptions} onchange={handleInputChange}
+                            field-level-help="Please enter 'Family Friend' or the name of your organization">
+                        </lightning-select>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" large-device-size="6" padding="around-small">
+                        
+                    </lightning-layout-item>
+                </template>
+            </lightning-layout>
+            <lightning-layout multiple-rows="true">
+                <lightning-layout-item size="12" small-device-size="12" padding="around-small" if:true={isIndorBsnsShow}>
+                    <div class="custom-radio-group-wrapper slds-form-element" data-name="indnBs-radio-group">
+                        <label class="slds-form-element__label" for="operateType">
+                            <abbr class="required-indicator" title="required">*</abbr>
+                            Do you operate as an Individual or Business?
+                        </label>
+                        <div class="slds-form-element__control">
+                            <template for:each={checkedOptions} for:item="option">
+                                <div key={option.value} class="slds-radio">
+                                    <input type="radio" id={option.value} name="indnBs" value={option.value}
+                                        checked={option.checked} onchange={handleInputChange} required />
+                                    <label class="slds-radio__label" for={option.value}>
+                                        <span class="slds-radio_faux"></span>
+                                        <span>{option.label}</span>
+                                    </label>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </div>
+    <br>
+    <br>
+    <div if:true={recaptchaNsubmit} data-name="recaptchaCheckbox" class="slds-align_absolute-center"></div>
+    <br>
+    <br>
+    <div if:true={recaptchaNsubmit} style="position: absolute; left: 50%; transform: translateX(-50%);">
+        <lightning-button aria-label="Submit" label="Submit" disabled={chkSubmitted} onclick={handleSubmitClick}></lightning-button>
+    </div>
+    <br>
+    <br>
+    <br>
+    <br>
+</template>

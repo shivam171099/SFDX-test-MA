@@ -1,0 +1,24 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes" controller="LanguagePreference">
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+        <div  class="slds-align_absolute-center" style="display:flex; flex-wrap:wrap;justify-content: center;">
+            <div>
+         <lightning:select aura:id="preferredLang" label="{!$Label.c.Preferredlanguage}" required="true">
+            <option value="en_US">{!$Label.c.English}</option>
+            <option value="zh_TW">{!$Label.c.Chinese_Traditional}</option>
+            <option value="ht">{!$Label.c.Haitian_Creole}</option>
+            <option value="km">{!$Label.c.Khmer}</option>
+            <option value="pt_PT">{!$Label.c.Portugese}</option>
+            <option value="ru">{!$Label.c.Russian}</option>
+            <option value="es">{!$Label.c.Spanish}  </option>
+            <option value="vi">{!$Label.c.Vietnamese}</option>
+            <option value="pt_BR">{!$Label.c.Cape_Verdean_Creole}</option>
+        </lightning:select>
+        </div>
+        <div style="flex:1;padding-left: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;">
+            <lightning:button variant="brand" label="{!$Label.c.Done}" title="Done" onclick="{! c.handleDone }" />
+        </div> </div>
+</aura:component>

@@ -1,0 +1,29 @@
+<apex:page sidebar="false" showHeader="false" controller="OB_Archiver.PDFViewController">
+    <apex:includeLightning />
+
+    <div id="lightning" />
+
+    <script>
+        const sfId = "{!JSENCODE($CurrentPage.parameters.sf_id)}";
+        const externalId = "{!JSENCODE($CurrentPage.parameters.external_id)}";
+        const objectName = "{!JSENCODE($CurrentPage.parameters.object_name)}";
+        const parentObjectName = "{!JSENCODE($CurrentPage.parameters.parent_object_name)}";
+        const componentPrefix = "{!prefixForComponent}";
+        const communityPath =  "{!JSENCODE($CurrentPage.parameters.communityPath)}";
+   
+        $Lightning.use(componentPrefix+":PDF", function() {
+            $Lightning.createComponent(componentPrefix+":pdfViewerForFilesComponent",
+                {"sfId" : sfId,
+                "externalId" : externalId,
+                "objectName" : objectName,
+                "parentObjectName" : parentObjectName,
+                "componentPrefix" : componentPrefix,
+                "communityPath": communityPath},
+                "lightning",
+              function(cmp) {
+                console.log("pdf component was created");
+              }
+          );
+        });
+    </script>
+</apex:page>

@@ -1,0 +1,915 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <omnistudio-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </omnistudio-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <omnistudio-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></omnistudio-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <omnistudio-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap  tr-slds-card-main " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-10","field":"recType","operator":"==","value":"RAFT Application","type":"custom"},{"id":"state-new-condition-19","field":"recType","operator":"==","value":"HomeBASE Application","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-0","field":"recType","operator":"==","value":"Landlord Application","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-3","field":"recType","operator":"==","value":"Letter Of Intent","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' >
+    <omnistudio-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-10","field":"recType","operator":"==","value":"RAFT Application","type":"custom"},{"id":"state-new-condition-19","field":"recType","operator":"==","value":"HomeBASE Application","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-0","field":"recType","operator":"==","value":"Landlord Application","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-3","field":"recType","operator":"==","value":"Letter Of Intent","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col  tr-slds-card__status-bar slds-size_12-of-12 " data-rindex={rindex} style="      
+         " >
+    <omnistudio-custom-lwc-wrapper class="" element-name="c-h-a-f-status-bar" property='\{"status":"{cstatus}","rectype":"{recType}","userLang":"{userLang}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-h-a-f-status-bar  ></c-h-a-f-status-bar></omnistudio-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element1" class="slds-col  tr-slds-card__info tr-slds-card__case-noinfo slds-size_9-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  placeholder=""  field-name="casenumber"  label="\{Label.Flex_Case_Number}"  type="text"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  labelclass="slds-text-title_bold"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element0block_element2" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="             "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-12","group":[{"id":"state-new-condition-11","field":"status","operator":"==","value":"Denied","type":"custom"}]},{"id":"state-new-condition-70","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"},{"id":"state-new-condition-1","field":"isAppealEligible","operator":"==","value":"Yes","type":"custom","hasMergeField":false,"logicalOperator":"&&"},{"id":"state-new-condition-108","field":"recType","operator":"==","value":"WY ERAP Application","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element0block_element2_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  position="right"  label="..."  icon-position="left"  icon-size="xx-small"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-12","group":[{"id":"state-new-condition-11","field":"status","operator":"==","value":"Denied","type":"custom"}]},{"id":"state-new-condition-70","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"},{"id":"state-new-condition-1","field":"isAppealEligible","operator":"==","value":"Yes","type":"custom","hasMergeField":false,"logicalOperator":"&&"},{"id":"state-new-condition-108","field":"recType","operator":"==","value":"WY ERAP Application","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}'  styles='\{"label":{"fontSize":"50px"}}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-0-0"
+    theme="slds"
+    data-style-id="state0element0block_element2_menuitem_0"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1668522114111","type":"Custom","displayName":"{Label.Flex_Appeal}","vlocityIcon":"utility:redo","openUrlIn":"Current Window","targetType":"Community Named Page","Community Named Page":{"targetName":"AdministrativeReviewConfirmation__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","isAppealEligible":"{isAppealEligible}"},"actionConditions":null},"key":"1658150747722-3cfj0zn0d","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label={Label.Flex_Appeal}  icon-name="utility:redo"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element2_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element2_menuitem_0" data-action-key="state0element0block_element2_menuitem_0" data-show-spinner="false" 
+    data-element-label="menuappealnotusedmenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element0block_element3" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="             "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-695","field":"recType","operator":"==","value":"WY ERAP Application","type":"custom"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element0block_element3_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  position="right"  label="..."  icon-position="left"  icon-size="xx-small"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-695","field":"recType","operator":"==","value":"WY ERAP Application","type":"custom"}]}'  styles='\{"label":{"fontSize":"50px"}}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1634057870583-0"
+    theme="slds"
+    data-style-id="state0element0block_element3_menuitem_0"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1634057870607","type":"Custom","displayName":"{Label.Flex_Payment_Summary}","vlocityIcon":"utility:summarydetail","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"ERAP_Tenant_Payment_Summary__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}"},"parent":"menu","actionConditions":null}}]'  label={Label.Flex_Payment_Summary}  icon-name="utility:summarydetail"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element3_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element3_menuitem_0" data-action-key="state0element0block_element3_menuitem_0" data-show-spinner="false" 
+    data-element-label="menunotusedmenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element0block_element4" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="             "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-11","group":[{"id":"state-new-condition-10","field":"status","operator":"==","value":"Draft","type":"custom"},{"id":"state-new-condition-44","field":"status","operator":"==","value":"Application Review","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-92","field":"status","operator":"==","value":"Funding Decision","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-3","field":"status","operator":"==","value":"Ready for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-154","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-216","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-286","field":"status","operator":"==","value":"Submitted for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-1","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"}]},{"id":"state-new-condition-107","field":"type","operator":"==","value":"Lessor","type":"custom","logicalOperator":"&&"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element0block_element4_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  position="right"  label="..."  icon-position="left"  icon-size="xx-small"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-11","group":[{"id":"state-new-condition-10","field":"status","operator":"==","value":"Draft","type":"custom"},{"id":"state-new-condition-44","field":"status","operator":"==","value":"Application Review","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-92","field":"status","operator":"==","value":"Funding Decision","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-3","field":"status","operator":"==","value":"Ready for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-154","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-216","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-286","field":"status","operator":"==","value":"Submitted for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-1","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"}]},{"id":"state-new-condition-107","field":"type","operator":"==","value":"Lessor","type":"custom","logicalOperator":"&&"}]}'  styles='\{"label":{"fontSize":"50px"}}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1660886588433-0"
+    theme="slds"
+    data-style-id="state0element0block_element4_menuitem_0"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-24","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false},{"id":"state-new-group-119","group":[{"id":"state-new-condition-118","field":"chaserStatus","operator":"==","value":"null","type":"custom","hasMergeField":false},{"id":"state-new-condition-150","field":"chaserStatus","operator":"==","value":"Request for Additional Information from Landlord","type":"custom","hasMergeField":false,"logicalOperator":"||"}],"logicalOperator":"&&"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1660886588437-qcembvufl","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1676589108062","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"LandlordApplicationIntake__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","isEditMode":"Yes"}},"actionIndex":0}]'  label="\{Label.Flex_Edit}"  icon-name="utility:edit"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element4_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element4_menuitem_0" data-action-key="state0element0block_element4_menuitem_0" data-show-spinner="false" 
+    data-element-label="menulandlordsubmittedmenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1660886638817-0"
+    theme="slds"
+    data-style-id="state0element0block_element4_menuitem_1"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-182","field":"status","operator":"==","value":"Application Review","type":"custom","hasMergeField":false},{"id":"state-new-condition-189","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-205","field":"status","operator":"==","value":"Funding Decision","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-222","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1660886638820-qv3csanll","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1660891445306","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"OwnerWithdraw__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","caseNumber":"{casenumber}"}},"actionIndex":0}]'  label="\{Label.Flex_Withdraw}"  icon-name="custom:custom6"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element4_menuitem_1 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element4_menuitem_1" data-action-key="state0element0block_element4_menuitem_1" data-show-spinner="false" 
+    data-element-label="menulandlordsubmittedmenuitem1" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1661150285439-0"
+    theme="slds"
+    data-style-id="state0element0block_element4_menuitem_2"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-134","field":"status","operator":"==","value":"Application Review","type":"custom","hasMergeField":false},{"id":"state-new-condition-141","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-154","field":"status","operator":"==","value":"Funding Decision","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-167","field":"status","operator":"==","value":"Ready for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-192","field":"status","operator":"==","value":"Submitted for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-46","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1661150285443-u9bm8epx6","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1661150768222","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"landlordViewCaseSummary__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}"}},"actionIndex":0}]'  label="\{Label.ViewCaseSummary}"  icon-name="utility:summarydetail"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element4_menuitem_2 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element4_menuitem_2" data-action-key="state0element0block_element4_menuitem_2" data-show-spinner="false" 
+    data-element-label="menulandlordsubmittedmenuitem2" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1662634015235-0"
+    theme="slds"
+    data-style-id="state0element0block_element4_menuitem_3"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-31","field":"status","operator":"==","value":"Application Review","type":"custom","hasMergeField":false},{"id":"state-new-condition-38","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-97","field":"status","operator":"==","value":"Funding Decision","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-128","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-149","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-group-33","group":[{"id":"state-new-condition-32","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false},{"id":"state-new-condition-92","field":"chaserStatus","operator":"==","value":"Request for Additional Documents from Landlord","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"logicalOperator":"||"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1662634015237-6rgmktas1","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1676588423225","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"LandlordDocUpload__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","appStatus":"{status}","chaserStatus":"{chaserStatus}"}},"actionIndex":0}]'  label="\{Label.Flex_Upload_Documents}"  icon-name="utility:upload"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element4_menuitem_3 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element4_menuitem_3" data-action-key="state0element0block_element4_menuitem_3" data-show-spinner="false" 
+    data-element-label="menulandlordsubmittedmenuitem3" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element0block_element5" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="             "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-11","group":[{"id":"state-new-condition-1","field":"status","operator":"!=","value":"Approved","type":"custom","hasMergeField":false,"logicalOperator":"||"}]},{"id":"state-new-condition-107","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element0block_element5_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  position="right"  label="..."  icon-position="left"  icon-size="xx-small"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-11","group":[{"id":"state-new-condition-1","field":"status","operator":"!=","value":"Approved","type":"custom","hasMergeField":false,"logicalOperator":"||"}]},{"id":"state-new-condition-107","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"}]}'  styles='\{"label":{"fontSize":"50px"}}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1660886588433-0"
+    theme="slds"
+    data-style-id="state0element0block_element5_menuitem_0"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-24","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false},{"id":"state-new-group-41","group":[{"id":"state-new-condition-40","field":"chaserStatus","operator":"!=","value":"Request for Additional Documents Tenant","type":"custom","hasMergeField":false}],"logicalOperator":"&&"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1660886588437-qcembvufl","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1664464641602","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Renter_Edit__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}","caseRecType":"{recType}","isEditMode":"Yes","isApplyForAssistance":"{ApplyForAssistance}"}},"actionIndex":0}]'  label="\{Label.Flex_Edit}"  icon-name="utility:edit"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element5_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element5_menuitem_0" data-action-key="state0element0block_element5_menuitem_0" data-show-spinner="false" 
+    data-element-label="menurentersubmittedmenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1660886638817-0"
+    theme="slds"
+    data-style-id="state0element0block_element5_menuitem_1"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-182","field":"status","operator":"==","value":"Application Review","type":"custom","hasMergeField":false},{"id":"state-new-condition-189","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-205","field":"status","operator":"==","value":"Funding Decision","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-222","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1660886638820-qv3csanll","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1663560948538","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"WithdrawPage__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}","caseNumber":"{casenumber}"}},"actionIndex":0}]'  label="\{Label.Flex_Withdraw}"  icon-name="custom:custom6"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element5_menuitem_1 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element5_menuitem_1" data-action-key="state0element0block_element5_menuitem_1" data-show-spinner="false" 
+    data-element-label="menurentersubmittedmenuitem1" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1661150285439-0"
+    theme="slds"
+    data-style-id="state0element0block_element5_menuitem_2"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-46","field":"status","operator":"!=","value":"Draft","type":"custom","hasMergeField":false}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1661150285443-u9bm8epx6","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1671226354475","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Case_Summary_Page__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}"}},"actionIndex":0}]'  label="\{Label.ViewCaseSummary}"  icon-name="utility:summarydetail"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element5_menuitem_2 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element5_menuitem_2" data-action-key="state0element0block_element5_menuitem_2" data-show-spinner="false" 
+    data-element-label="menurentersubmittedmenuitem2" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1662634015235-0"
+    theme="slds"
+    data-style-id="state0element0block_element5_menuitem_3"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-31","field":"status","operator":"==","value":"Application Review","type":"custom","hasMergeField":false},{"id":"state-new-condition-38","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-97","field":"status","operator":"==","value":"Funding Decision","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-128","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-149","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-group-16","group":[{"id":"state-new-condition-15","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false},{"id":"state-new-condition-75","field":"chaserStatus","operator":"==","value":"Request for Additional Documents Tenant","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"logicalOperator":"||"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1662634015237-6rgmktas1","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1676588471949","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Upload_Document_Track__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}","cid":"{Id}","appStatus":"{status}","chaserStatus":"{chaserStatus}"}},"actionIndex":0}]'  label="\{Label.Flex_Upload_Documents}"  icon-name="utility:upload"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element5_menuitem_3 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element5_menuitem_3" data-action-key="state0element0block_element5_menuitem_3" data-show-spinner="false" 
+    data-element-label="menurentersubmittedmenuitem3" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1696511589561-0"
+    theme="slds"
+    data-style-id="state0element0block_element5_menuitem_4"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-79","field":"status","operator":"==","value":"Denied","type":"custom","hasMergeField":false},{"id":"state-new-condition-86","field":"isAppealEligible","operator":"==","value":"Yes","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1696511589571-pinorqo7m","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1696511760584","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"AdministrativeReviewConfirmation__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","isAppealEligible":"{isAppealEligible}"}},"actionIndex":0}]'  label="\{Label.Flex_Appeal}"  icon-name="utility:redo"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element5_menuitem_4 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element5_menuitem_4" data-action-key="state0element0block_element5_menuitem_4" data-show-spinner="false" 
+    data-element-label="menurentersubmittedmenuitem4" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element0block_element6" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="     : #ccc 1px solid; 
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Approved","type":"custom"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element0block_element6_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  label="..."  position="right"  icon-position="left"  icon-size="xx-small"  styles='\{"label":{"fontSize":"50px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Approved","type":"custom"}]}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1631919182893-0"
+    theme="slds"
+    data-style-id="state0element0block_element6_menuitem_0"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-101","field":"recType","operator":"==","value":"Letter Of Intent","type":"custom","hasMergeField":false}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1669930548762","type":"Custom","displayName":"{Label.Flex_Apply_For_Assistance}","vlocityIcon":"utility:edit","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Tenant_Applications__c"},"hasExtraParams":true,"targetParams":{"LOIcid":"{Id}","isApplyForAssistance":"Yes","isLOIEligible":"{isLOIEligible}"},"actionConditions":null},"key":"1663348656527-cp10bul3z","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  label={Label.Flex_Apply_For_Assistance}  icon-name="utility:edit"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element6_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element6_menuitem_0" data-action-key="state0element0block_element6_menuitem_0" data-show-spinner="false" 
+    data-element-label="menuloiapplyforassistancemenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1696511926522-0"
+    theme="slds"
+    data-style-id="state0element0block_element6_menuitem_1"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1696511926535-dxv8r3kgk","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1696511974528","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Case_Summary_Page__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}"}},"actionIndex":0}]'  label="\{Label.ViewCaseSummary}"  icon-name="utility:summarydetail"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element6_menuitem_1 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element6_menuitem_1" data-action-key="state0element0block_element6_menuitem_1" data-show-spinner="false" 
+    data-element-label="menuloiapplyforassistancemenuitem1" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element0block_element7" class="slds-col  tr-slds-card__info slds-size_9-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state0element0block_element7_child"   card={card}  record={record}  placeholder=""  field-name="recType"  label="\{Label.Flex_Case_Type}"  type="text"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  labelclass="slds-text-title_bold"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element0block_element8" class="slds-col  tr-slds-card__info slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-12","field":"recType","operator":"!=","value":"Letter Of Intent","type":"custom","hasMergeField":false}]}' ><omnistudio-output-field data-style-id="state0element0block_element8_child"   card={card}  record={record}  placeholder=""  field-name="address"  label="\{Label.Flex_Rental_Property}"  type="text"  labelclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-12","field":"recType","operator":"!=","value":"Letter Of Intent","type":"custom","hasMergeField":false}]}'  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"recType","operator":"==","value":"Appeal","type":"custom"}]}' >
+    <omnistudio-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"recType","operator":"==","value":"Appeal","type":"custom"}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col  tr-slds-card__status-bar slds-size_12-of-12 " data-rindex={rindex} style="      
+         " >
+    <omnistudio-custom-lwc-wrapper class="" element-name="c-h-a-f-status-bar" property='\{"status":"{cstatus}","rectype":"{recType}","userLang":"{userLang}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-h-a-f-status-bar  ></c-h-a-f-status-bar></omnistudio-custom-lwc-wrapper>
+    </div><div data-style-id="state0element1block_element1" class="slds-col  tr-slds-card__info tr-slds-card__case-noinfo slds-size_9-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state0element1block_element1_child"   card={card}  record={record}  placeholder=""  field-name="casenumber"  label="\{Label.Flex_Appeal_Number}"  type="text"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  labelclass="slds-text-title_bold"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element1block_element2" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="     : #ccc 1px solid; 
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Draft","type":"custom"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element1block_element2_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  label="..."  position="right"  icon-position="left"  icon-size="xx-small"  styles='\{"label":{"fontSize":"50px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Draft","type":"custom"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1631919182893-0"
+    theme="slds"
+    data-style-id="state0element1block_element2_menuitem_0"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-17","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1677794244845","type":"Custom","displayName":"{Label.Flex_Edit}","vlocityIcon":"utility:edit","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"AdministrativeReviewConfirmation__c"},"hasExtraParams":true,"targetParams":{"AppealId":"{Id}","cid":"{ParentId}","AppealStatus":"{status}","Operation":"edit","isAppealEligible":"{isAppealEligible}"},"actionConditions":null},"key":"1663777254725-sp7qv4wpz","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label={Label.Flex_Edit}  icon-name="utility:edit"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element1block_element2_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element1block_element2_menuitem_0" data-action-key="state0element1block_element2_menuitem_0" data-show-spinner="false" 
+    data-element-label="menuappealeditmenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1664818480465-0"
+    theme="slds"
+    data-style-id="state0element1block_element2_menuitem_1"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-10","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1664818480472-jqo8mj1yg","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1664818999504","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"WithdrawPage__c"},"hasExtraParams":true,"targetParams":{"CaseId":"{Id}","ContextId":"{Id}","caseNumber":"{casenumber}"}},"actionIndex":0}]'  label="\{Label.Flex_Withdraw}"  icon-name="standard:default"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element1block_element2_menuitem_1 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element1block_element2_menuitem_1" data-action-key="state0element1block_element2_menuitem_1" data-show-spinner="false" 
+    data-element-label="menuappealeditmenuitem1" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1664819212166-0"
+    theme="slds"
+    data-style-id="state0element1block_element2_menuitem_2"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-36","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1664819212171-1e03ry4h3","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1670622445605","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Upload_Document_Track__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}","cid":"{Id}"}},"actionIndex":0}]'  label="\{Label.Flex_Upload_Documents}"  icon-name="standard:default"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element1block_element2_menuitem_2 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element1block_element2_menuitem_2" data-action-key="state0element1block_element2_menuitem_2" data-show-spinner="false" 
+    data-element-label="menuappealeditmenuitem2" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"recType","operator":"==","value":"Letter Of Intent - DO NOT USE","type":"custom"}]}' >
+    <omnistudio-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"recType","operator":"==","value":"Letter Of Intent - DO NOT USE","type":"custom"}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  tr-slds-card__status-bar slds-size_12-of-12 " data-rindex={rindex} style="      
+         " >
+    <omnistudio-custom-lwc-wrapper class="" element-name="c-h-a-f-status-bar" property='\{"status":"{cstatus}","rectype":"{recType}","userLang":"{userLang}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-h-a-f-status-bar  ></c-h-a-f-status-bar></omnistudio-custom-lwc-wrapper>
+    </div><div data-style-id="state0element2block_element1" class="slds-col  tr-slds-card__info tr-slds-card__case-noinfo slds-size_9-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  placeholder=""  field-name="casenumber"  label="\{Label.Flex_Case_Number}"  type="text"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  labelclass="slds-text-title_bold"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element2block_element2" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="     : #ccc 1px solid; 
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Draft","type":"custom"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element2block_element2_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  label="..."  position="right"  icon-position="left"  icon-size="xx-small"  styles='\{"label":{"fontSize":"50px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Draft","type":"custom"}]}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1631919182893-0"
+    theme="slds"
+    data-style-id="state0element2block_element2_menuitem_0"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1658766408740","type":"Custom","displayName":"{Label.Flex_Edit}","vlocityIcon":"utility:edit","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Letter_of_Intent_Application__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}","caseRecType":"{recType}"},"actionConditions":null},"key":"1658766401770-rdlgt005f","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label={Label.Flex_Edit}  icon-name="utility:edit"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element2block_element2_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element2block_element2_menuitem_0" data-action-key="state0element2block_element2_menuitem_0" data-show-spinner="false" 
+    data-element-label="menu9clone0menuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1635360151248-0"
+    theme="slds"
+    data-style-id="state0element2block_element2_menuitem_1"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1635360151271","type":"Custom","displayName":"{Label.Flex_Withdraw}","vlocityIcon":"custom:custom6","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Withdraw__c"},"hasExtraParams":true,"targetParams":{"caseNumber":"{casenumber}","cid":"{Id}"},"parent":"menu","actionConditions":null}}]'  label={Label.Flex_Withdraw}  icon-name="custom:custom6"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element2block_element2_menuitem_1 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element2block_element2_menuitem_1" data-action-key="state0element2block_element2_menuitem_1" data-show-spinner="false" 
+    data-element-label="menu9clone0menuitem1" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element2block_element3" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="     : #ccc 1px solid; 
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-9","group":[{"id":"state-new-condition-8","field":"status","operator":"==","value":"Denied/Cancelled","type":"custom"},{"id":"state-new-condition-49","field":"status","operator":"==","value":"Appeal","type":"custom","logicalOperator":"||"}]},{"id":"state-new-condition-109","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element2block_element3_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  label="..."  position="right"  icon-position="left"  icon-size="xx-small"  styles='\{"label":{"fontSize":"50px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-9","group":[{"id":"state-new-condition-8","field":"status","operator":"==","value":"Denied/Cancelled","type":"custom"},{"id":"state-new-condition-49","field":"status","operator":"==","value":"Appeal","type":"custom","logicalOperator":"||"}]},{"id":"state-new-condition-109","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"}]}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1631919182893-0"
+    theme="slds"
+    data-style-id="state0element2block_element3_menuitem_0"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1635360924649","type":"Custom","displayName":"{Label.Flex_Appeal}","vlocityIcon":"utility:redo","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Appeal__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}"},"parent":"menu","actionConditions":null}}]'  label={Label.Flex_Appeal}  icon-name="utility:redo"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element2block_element3_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element2block_element3_menuitem_0" data-action-key="state0element2block_element3_menuitem_0" data-show-spinner="false" 
+    data-element-label="menu11clone0menuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element2block_element4" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="     : #ccc 1px solid; 
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-109","field":"status","operator":"==","value":"Application Review","type":"custom"},{"id":"state-new-condition-156","field":"status","operator":"==","value":"Submitted","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-157","field":"status","operator":"==","value":"QA QC Review","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-195","field":"status","operator":"==","value":"Accepted/Funding Decision","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element2block_element4_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  label="..."  position="right"  icon-position="left"  icon-size="xx-small"  styles='\{"label":{"fontSize":"50px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-109","field":"status","operator":"==","value":"Application Review","type":"custom"},{"id":"state-new-condition-156","field":"status","operator":"==","value":"Submitted","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-157","field":"status","operator":"==","value":"QA QC Review","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-195","field":"status","operator":"==","value":"Accepted/Funding Decision","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1631919182893-0"
+    theme="slds"
+    data-style-id="state0element2block_element4_menuitem_0"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1670622421397","type":"Custom","displayName":"{Label.Flex_Upload_Documents}","vlocityIcon":"utility:upload","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Upload_Document_Track__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","isLOIUpload":"Yes"},"actionConditions":null},"key":"1670622418962-ygr1987y9","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label={Label.Flex_Upload_Documents}  icon-name="utility:upload"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element2block_element4_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element2block_element4_menuitem_0" data-action-key="state0element2block_element4_menuitem_0" data-show-spinner="false" 
+    data-element-label="menu12clone0menuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element2block_element5" class="slds-col  tr-slds-card__info slds-size_9-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state0element2block_element5_child"   card={card}  record={record}  placeholder=""  field-name="recType"  label="\{Label.Flex_Case_Type}"  type="text"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  labelclass="slds-text-title_bold"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div>
+        </div>
+      </omnistudio-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <omnistudio-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap  tr-slds-card-main " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-10","field":"recType","operator":"==","value":"RAFT Application","type":"custom"},{"id":"state-new-condition-19","field":"recType","operator":"==","value":"HomeBASE Application","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-0","field":"recType","operator":"==","value":"Landlord Application","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-3","field":"recType","operator":"==","value":"Letter Of Intent","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' >
+    <omnistudio-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-10","field":"recType","operator":"==","value":"RAFT Application","type":"custom"},{"id":"state-new-condition-19","field":"recType","operator":"==","value":"HomeBASE Application","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-0","field":"recType","operator":"==","value":"Landlord Application","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-3","field":"recType","operator":"==","value":"Letter Of Intent","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col  tr-slds-card__status-bar slds-size_12-of-12 " data-rindex={rindex} style="      
+         " >
+    <omnistudio-custom-lwc-wrapper class="" element-name="c-h-a-f-status-bar" property='\{"status":"{cstatus}","rectype":"{recType}","userLang":"{userLang}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-h-a-f-status-bar  ></c-h-a-f-status-bar></omnistudio-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element1" class="slds-col  tr-slds-card__info tr-slds-card__case-noinfo slds-size_9-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  placeholder=""  field-name="casenumber"  label="\{Label.Flex_Case_Number}"  type="text"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  labelclass="slds-text-title_bold"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element0block_element2" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="             "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-12","group":[{"id":"state-new-condition-11","field":"status","operator":"==","value":"Denied","type":"custom"}]},{"id":"state-new-condition-70","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"},{"id":"state-new-condition-1","field":"isAppealEligible","operator":"==","value":"Yes","type":"custom","hasMergeField":false,"logicalOperator":"&&"},{"id":"state-new-condition-108","field":"recType","operator":"==","value":"WY ERAP Application","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element0block_element2_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  position="right"  label="..."  icon-position="left"  icon-size="xx-small"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-12","group":[{"id":"state-new-condition-11","field":"status","operator":"==","value":"Denied","type":"custom"}]},{"id":"state-new-condition-70","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"},{"id":"state-new-condition-1","field":"isAppealEligible","operator":"==","value":"Yes","type":"custom","hasMergeField":false,"logicalOperator":"&&"},{"id":"state-new-condition-108","field":"recType","operator":"==","value":"WY ERAP Application","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}'  styles='\{"label":{"fontSize":"50px"}}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-0-0"
+    theme="slds"
+    data-style-id="state0element0block_element2_menuitem_0"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1668522114111","type":"Custom","displayName":"{Label.Flex_Appeal}","vlocityIcon":"utility:redo","openUrlIn":"Current Window","targetType":"Community Named Page","Community Named Page":{"targetName":"AdministrativeReviewConfirmation__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","isAppealEligible":"{isAppealEligible}"},"actionConditions":null},"key":"1658150747722-3cfj0zn0d","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label={Label.Flex_Appeal}  icon-name="utility:redo"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element2_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element2_menuitem_0" data-action-key="state0element0block_element2_menuitem_0" data-show-spinner="false" 
+    data-element-label="menuappealnotusedmenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element0block_element3" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="             "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-695","field":"recType","operator":"==","value":"WY ERAP Application","type":"custom"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element0block_element3_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  position="right"  label="..."  icon-position="left"  icon-size="xx-small"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-695","field":"recType","operator":"==","value":"WY ERAP Application","type":"custom"}]}'  styles='\{"label":{"fontSize":"50px"}}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1634057870583-0"
+    theme="slds"
+    data-style-id="state0element0block_element3_menuitem_0"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1634057870607","type":"Custom","displayName":"{Label.Flex_Payment_Summary}","vlocityIcon":"utility:summarydetail","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"ERAP_Tenant_Payment_Summary__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}"},"parent":"menu","actionConditions":null}}]'  label={Label.Flex_Payment_Summary}  icon-name="utility:summarydetail"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element3_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element3_menuitem_0" data-action-key="state0element0block_element3_menuitem_0" data-show-spinner="false" 
+    data-element-label="menunotusedmenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element0block_element4" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="             "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-11","group":[{"id":"state-new-condition-10","field":"status","operator":"==","value":"Draft","type":"custom"},{"id":"state-new-condition-44","field":"status","operator":"==","value":"Application Review","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-92","field":"status","operator":"==","value":"Funding Decision","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-3","field":"status","operator":"==","value":"Ready for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-154","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-216","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-286","field":"status","operator":"==","value":"Submitted for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-1","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"}]},{"id":"state-new-condition-107","field":"type","operator":"==","value":"Lessor","type":"custom","logicalOperator":"&&"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element0block_element4_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  position="right"  label="..."  icon-position="left"  icon-size="xx-small"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-11","group":[{"id":"state-new-condition-10","field":"status","operator":"==","value":"Draft","type":"custom"},{"id":"state-new-condition-44","field":"status","operator":"==","value":"Application Review","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-92","field":"status","operator":"==","value":"Funding Decision","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-3","field":"status","operator":"==","value":"Ready for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-154","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-216","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-286","field":"status","operator":"==","value":"Submitted for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-1","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"}]},{"id":"state-new-condition-107","field":"type","operator":"==","value":"Lessor","type":"custom","logicalOperator":"&&"}]}'  styles='\{"label":{"fontSize":"50px"}}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1660886588433-0"
+    theme="slds"
+    data-style-id="state0element0block_element4_menuitem_0"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-24","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false},{"id":"state-new-group-119","group":[{"id":"state-new-condition-118","field":"chaserStatus","operator":"==","value":"null","type":"custom","hasMergeField":false},{"id":"state-new-condition-150","field":"chaserStatus","operator":"==","value":"Request for Additional Information from Landlord","type":"custom","hasMergeField":false,"logicalOperator":"||"}],"logicalOperator":"&&"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1660886588437-qcembvufl","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1676589108062","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"LandlordApplicationIntake__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","isEditMode":"Yes"}},"actionIndex":0}]'  label="\{Label.Flex_Edit}"  icon-name="utility:edit"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element4_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element4_menuitem_0" data-action-key="state0element0block_element4_menuitem_0" data-show-spinner="false" 
+    data-element-label="menulandlordsubmittedmenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1660886638817-0"
+    theme="slds"
+    data-style-id="state0element0block_element4_menuitem_1"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-182","field":"status","operator":"==","value":"Application Review","type":"custom","hasMergeField":false},{"id":"state-new-condition-189","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-205","field":"status","operator":"==","value":"Funding Decision","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-222","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1660886638820-qv3csanll","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1660891445306","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"OwnerWithdraw__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","caseNumber":"{casenumber}"}},"actionIndex":0}]'  label="\{Label.Flex_Withdraw}"  icon-name="custom:custom6"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element4_menuitem_1 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element4_menuitem_1" data-action-key="state0element0block_element4_menuitem_1" data-show-spinner="false" 
+    data-element-label="menulandlordsubmittedmenuitem1" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1661150285439-0"
+    theme="slds"
+    data-style-id="state0element0block_element4_menuitem_2"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-134","field":"status","operator":"==","value":"Application Review","type":"custom","hasMergeField":false},{"id":"state-new-condition-141","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-154","field":"status","operator":"==","value":"Funding Decision","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-167","field":"status","operator":"==","value":"Ready for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-192","field":"status","operator":"==","value":"Submitted for Payment","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-46","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1661150285443-u9bm8epx6","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1661150768222","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"landlordViewCaseSummary__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}"}},"actionIndex":0}]'  label="\{Label.ViewCaseSummary}"  icon-name="utility:summarydetail"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element4_menuitem_2 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element4_menuitem_2" data-action-key="state0element0block_element4_menuitem_2" data-show-spinner="false" 
+    data-element-label="menulandlordsubmittedmenuitem2" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1662634015235-0"
+    theme="slds"
+    data-style-id="state0element0block_element4_menuitem_3"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-31","field":"status","operator":"==","value":"Application Review","type":"custom","hasMergeField":false},{"id":"state-new-condition-38","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-97","field":"status","operator":"==","value":"Funding Decision","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-128","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-149","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-group-33","group":[{"id":"state-new-condition-32","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false},{"id":"state-new-condition-92","field":"chaserStatus","operator":"==","value":"Request for Additional Documents from Landlord","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"logicalOperator":"||"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1662634015237-6rgmktas1","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1676588423225","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"LandlordDocUpload__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","appStatus":"{status}","chaserStatus":"{chaserStatus}"}},"actionIndex":0}]'  label="\{Label.Flex_Upload_Documents}"  icon-name="utility:upload"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element4_menuitem_3 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element4_menuitem_3" data-action-key="state0element0block_element4_menuitem_3" data-show-spinner="false" 
+    data-element-label="menulandlordsubmittedmenuitem3" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element0block_element5" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="             "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-11","group":[{"id":"state-new-condition-1","field":"status","operator":"!=","value":"Approved","type":"custom","hasMergeField":false,"logicalOperator":"||"}]},{"id":"state-new-condition-107","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element0block_element5_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  position="right"  label="..."  icon-position="left"  icon-size="xx-small"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-11","group":[{"id":"state-new-condition-1","field":"status","operator":"!=","value":"Approved","type":"custom","hasMergeField":false,"logicalOperator":"||"}]},{"id":"state-new-condition-107","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"}]}'  styles='\{"label":{"fontSize":"50px"}}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1660886588433-0"
+    theme="slds"
+    data-style-id="state0element0block_element5_menuitem_0"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-24","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false},{"id":"state-new-group-41","group":[{"id":"state-new-condition-40","field":"chaserStatus","operator":"!=","value":"Request for Additional Documents Tenant","type":"custom","hasMergeField":false}],"logicalOperator":"&&"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1660886588437-qcembvufl","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1664464641602","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Renter_Edit__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}","caseRecType":"{recType}","isEditMode":"Yes","isApplyForAssistance":"{ApplyForAssistance}"}},"actionIndex":0}]'  label="\{Label.Flex_Edit}"  icon-name="utility:edit"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element5_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element5_menuitem_0" data-action-key="state0element0block_element5_menuitem_0" data-show-spinner="false" 
+    data-element-label="menurentersubmittedmenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1660886638817-0"
+    theme="slds"
+    data-style-id="state0element0block_element5_menuitem_1"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-182","field":"status","operator":"==","value":"Application Review","type":"custom","hasMergeField":false},{"id":"state-new-condition-189","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-205","field":"status","operator":"==","value":"Funding Decision","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-222","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1660886638820-qv3csanll","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1663560948538","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"WithdrawPage__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}","caseNumber":"{casenumber}"}},"actionIndex":0}]'  label="\{Label.Flex_Withdraw}"  icon-name="custom:custom6"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element5_menuitem_1 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element5_menuitem_1" data-action-key="state0element0block_element5_menuitem_1" data-show-spinner="false" 
+    data-element-label="menurentersubmittedmenuitem1" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1661150285439-0"
+    theme="slds"
+    data-style-id="state0element0block_element5_menuitem_2"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-46","field":"status","operator":"!=","value":"Draft","type":"custom","hasMergeField":false}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1661150285443-u9bm8epx6","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1671226354475","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Case_Summary_Page__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}"}},"actionIndex":0}]'  label="\{Label.ViewCaseSummary}"  icon-name="utility:summarydetail"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element5_menuitem_2 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element5_menuitem_2" data-action-key="state0element0block_element5_menuitem_2" data-show-spinner="false" 
+    data-element-label="menurentersubmittedmenuitem2" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1662634015235-0"
+    theme="slds"
+    data-style-id="state0element0block_element5_menuitem_3"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-31","field":"status","operator":"==","value":"Application Review","type":"custom","hasMergeField":false},{"id":"state-new-condition-38","field":"status","operator":"==","value":"QA/QC Review","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-97","field":"status","operator":"==","value":"Funding Decision","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-128","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-condition-149","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"},{"id":"state-new-group-16","group":[{"id":"state-new-condition-15","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false},{"id":"state-new-condition-75","field":"chaserStatus","operator":"==","value":"Request for Additional Documents Tenant","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"logicalOperator":"||"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1662634015237-6rgmktas1","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1676588471949","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Upload_Document_Track__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}","cid":"{Id}","appStatus":"{status}","chaserStatus":"{chaserStatus}"}},"actionIndex":0}]'  label="\{Label.Flex_Upload_Documents}"  icon-name="utility:upload"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element5_menuitem_3 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element5_menuitem_3" data-action-key="state0element0block_element5_menuitem_3" data-show-spinner="false" 
+    data-element-label="menurentersubmittedmenuitem3" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1696511589561-0"
+    theme="slds"
+    data-style-id="state0element0block_element5_menuitem_4"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-79","field":"status","operator":"==","value":"Denied","type":"custom","hasMergeField":false},{"id":"state-new-condition-86","field":"isAppealEligible","operator":"==","value":"Yes","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1696511589571-pinorqo7m","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1696511760584","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"AdministrativeReviewConfirmation__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","isAppealEligible":"{isAppealEligible}"}},"actionIndex":0}]'  label="\{Label.Flex_Appeal}"  icon-name="utility:redo"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element5_menuitem_4 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element5_menuitem_4" data-action-key="state0element0block_element5_menuitem_4" data-show-spinner="false" 
+    data-element-label="menurentersubmittedmenuitem4" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element0block_element6" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="     : #ccc 1px solid; 
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Approved","type":"custom"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element0block_element6_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  label="..."  position="right"  icon-position="left"  icon-size="xx-small"  styles='\{"label":{"fontSize":"50px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Approved","type":"custom"}]}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1631919182893-0"
+    theme="slds"
+    data-style-id="state0element0block_element6_menuitem_0"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-101","field":"recType","operator":"==","value":"Letter Of Intent","type":"custom","hasMergeField":false}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1669930548762","type":"Custom","displayName":"{Label.Flex_Apply_For_Assistance}","vlocityIcon":"utility:edit","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Tenant_Applications__c"},"hasExtraParams":true,"targetParams":{"LOIcid":"{Id}","isApplyForAssistance":"Yes","isLOIEligible":"{isLOIEligible}"},"actionConditions":null},"key":"1663348656527-cp10bul3z","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  label={Label.Flex_Apply_For_Assistance}  icon-name="utility:edit"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element6_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element6_menuitem_0" data-action-key="state0element0block_element6_menuitem_0" data-show-spinner="false" 
+    data-element-label="menuloiapplyforassistancemenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1696511926522-0"
+    theme="slds"
+    data-style-id="state0element0block_element6_menuitem_1"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1696511926535-dxv8r3kgk","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1696511974528","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Case_Summary_Page__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}"}},"actionIndex":0}]'  label="\{Label.ViewCaseSummary}"  icon-name="utility:summarydetail"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element0block_element6_menuitem_1 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element0block_element6_menuitem_1" data-action-key="state0element0block_element6_menuitem_1" data-show-spinner="false" 
+    data-element-label="menuloiapplyforassistancemenuitem1" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element0block_element7" class="slds-col  tr-slds-card__info slds-size_9-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state0element0block_element7_child"   card={card}  record={record}  placeholder=""  field-name="recType"  label="\{Label.Flex_Case_Type}"  type="text"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  labelclass="slds-text-title_bold"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element0block_element8" class="slds-col  tr-slds-card__info slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-12","field":"recType","operator":"!=","value":"Letter Of Intent","type":"custom","hasMergeField":false}]}' ><omnistudio-output-field data-style-id="state0element0block_element8_child"   card={card}  record={record}  placeholder=""  field-name="address"  label="\{Label.Flex_Rental_Property}"  type="text"  labelclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-12","field":"recType","operator":"!=","value":"Letter Of Intent","type":"custom","hasMergeField":false}]}'  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"recType","operator":"==","value":"Appeal","type":"custom"}]}' >
+    <omnistudio-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"recType","operator":"==","value":"Appeal","type":"custom"}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col  tr-slds-card__status-bar slds-size_12-of-12 " data-rindex={rindex} style="      
+         " >
+    <omnistudio-custom-lwc-wrapper class="" element-name="c-h-a-f-status-bar" property='\{"status":"{cstatus}","rectype":"{recType}","userLang":"{userLang}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-h-a-f-status-bar  ></c-h-a-f-status-bar></omnistudio-custom-lwc-wrapper>
+    </div><div data-style-id="state0element1block_element1" class="slds-col  tr-slds-card__info tr-slds-card__case-noinfo slds-size_9-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state0element1block_element1_child"   card={card}  record={record}  placeholder=""  field-name="casenumber"  label="\{Label.Flex_Appeal_Number}"  type="text"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  labelclass="slds-text-title_bold"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element1block_element2" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="     : #ccc 1px solid; 
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Draft","type":"custom"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element1block_element2_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  label="..."  position="right"  icon-position="left"  icon-size="xx-small"  styles='\{"label":{"fontSize":"50px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Draft","type":"custom"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1631919182893-0"
+    theme="slds"
+    data-style-id="state0element1block_element2_menuitem_0"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-17","field":"status","operator":"==","value":"Draft","type":"custom","hasMergeField":false}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1677794244845","type":"Custom","displayName":"{Label.Flex_Edit}","vlocityIcon":"utility:edit","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"AdministrativeReviewConfirmation__c"},"hasExtraParams":true,"targetParams":{"AppealId":"{Id}","cid":"{ParentId}","AppealStatus":"{status}","Operation":"edit","isAppealEligible":"{isAppealEligible}"},"actionConditions":null},"key":"1663777254725-sp7qv4wpz","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label={Label.Flex_Edit}  icon-name="utility:edit"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element1block_element2_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element1block_element2_menuitem_0" data-action-key="state0element1block_element2_menuitem_0" data-show-spinner="false" 
+    data-element-label="menuappealeditmenuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1664818480465-0"
+    theme="slds"
+    data-style-id="state0element1block_element2_menuitem_1"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-10","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1664818480472-jqo8mj1yg","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1664818999504","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"WithdrawPage__c"},"hasExtraParams":true,"targetParams":{"CaseId":"{Id}","ContextId":"{Id}","caseNumber":"{casenumber}"}},"actionIndex":0}]'  label="\{Label.Flex_Withdraw}"  icon-name="standard:default"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element1block_element2_menuitem_1 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element1block_element2_menuitem_1" data-action-key="state0element1block_element2_menuitem_1" data-show-spinner="false" 
+    data-element-label="menuappealeditmenuitem1" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1664819212166-0"
+    theme="slds"
+    data-style-id="state0element1block_element2_menuitem_2"
+     data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-36","field":"status","operator":"==","value":"Appeals Reviewer","type":"custom","hasMergeField":false}]}' 
+    class="condition-element"
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"key":"1664819212171-1e03ry4h3","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1670622445605","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Upload_Document_Track__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}","cid":"{Id}"}},"actionIndex":0}]'  label="\{Label.Flex_Upload_Documents}"  icon-name="standard:default"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element1block_element2_menuitem_2 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element1block_element2_menuitem_2" data-action-key="state0element1block_element2_menuitem_2" data-show-spinner="false" 
+    data-element-label="menuappealeditmenuitem2" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"recType","operator":"==","value":"Letter Of Intent - DO NOT USE","type":"custom"}]}' >
+    <omnistudio-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"recType","operator":"==","value":"Letter Of Intent - DO NOT USE","type":"custom"}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  tr-slds-card__status-bar slds-size_12-of-12 " data-rindex={rindex} style="      
+         " >
+    <omnistudio-custom-lwc-wrapper class="" element-name="c-h-a-f-status-bar" property='\{"status":"{cstatus}","rectype":"{recType}","userLang":"{userLang}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-h-a-f-status-bar  ></c-h-a-f-status-bar></omnistudio-custom-lwc-wrapper>
+    </div><div data-style-id="state0element2block_element1" class="slds-col  tr-slds-card__info tr-slds-card__case-noinfo slds-size_9-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  placeholder=""  field-name="casenumber"  label="\{Label.Flex_Case_Number}"  type="text"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  labelclass="slds-text-title_bold"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element2block_element2" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="     : #ccc 1px solid; 
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Draft","type":"custom"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element2block_element2_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  label="..."  position="right"  icon-position="left"  icon-size="xx-small"  styles='\{"label":{"fontSize":"50px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-164","field":"status","operator":"==","value":"Draft","type":"custom"}]}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1631919182893-0"
+    theme="slds"
+    data-style-id="state0element2block_element2_menuitem_0"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1658766408740","type":"Custom","displayName":"{Label.Flex_Edit}","vlocityIcon":"utility:edit","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Letter_of_Intent_Application__c"},"hasExtraParams":true,"targetParams":{"ContextId":"{Id}","caseRecType":"{recType}"},"actionConditions":null},"key":"1658766401770-rdlgt005f","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label={Label.Flex_Edit}  icon-name="utility:edit"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element2block_element2_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element2block_element2_menuitem_0" data-action-key="state0element2block_element2_menuitem_0" data-show-spinner="false" 
+    data-element-label="menu9clone0menuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item><omnistudio-flex-menu-item 
+    name="menu-item-1635360151248-0"
+    theme="slds"
+    data-style-id="state0element2block_element2_menuitem_1"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1635360151271","type":"Custom","displayName":"{Label.Flex_Withdraw}","vlocityIcon":"custom:custom6","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Withdraw__c"},"hasExtraParams":true,"targetParams":{"caseNumber":"{casenumber}","cid":"{Id}"},"parent":"menu","actionConditions":null}}]'  label={Label.Flex_Withdraw}  icon-name="custom:custom6"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element2block_element2_menuitem_1 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element2block_element2_menuitem_1" data-action-key="state0element2block_element2_menuitem_1" data-show-spinner="false" 
+    data-element-label="menu9clone0menuitem1" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element2block_element3" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="     : #ccc 1px solid; 
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-9","group":[{"id":"state-new-condition-8","field":"status","operator":"==","value":"Denied/Cancelled","type":"custom"},{"id":"state-new-condition-49","field":"status","operator":"==","value":"Appeal","type":"custom","logicalOperator":"||"}]},{"id":"state-new-condition-109","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element2block_element3_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  label="..."  position="right"  icon-position="left"  icon-size="xx-small"  styles='\{"label":{"fontSize":"50px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-group-9","group":[{"id":"state-new-condition-8","field":"status","operator":"==","value":"Denied/Cancelled","type":"custom"},{"id":"state-new-condition-49","field":"status","operator":"==","value":"Appeal","type":"custom","logicalOperator":"||"}]},{"id":"state-new-condition-109","field":"type","operator":"==","value":"Renter","type":"custom","logicalOperator":"&&"}]}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1631919182893-0"
+    theme="slds"
+    data-style-id="state0element2block_element3_menuitem_0"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1635360924649","type":"Custom","displayName":"{Label.Flex_Appeal}","vlocityIcon":"utility:redo","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Appeal__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}"},"parent":"menu","actionConditions":null}}]'  label={Label.Flex_Appeal}  icon-name="utility:redo"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element2block_element3_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element2block_element3_menuitem_0" data-action-key="state0element2block_element3_menuitem_0" data-show-spinner="false" 
+    data-element-label="menu11clone0menuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element2block_element4" class="slds-col  slds-text-align_right  slds-size_3-of-12  condition-element" data-rindex={rindex} style="     : #ccc 1px solid; 
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-109","field":"status","operator":"==","value":"Application Review","type":"custom"},{"id":"state-new-condition-156","field":"status","operator":"==","value":"Submitted","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-157","field":"status","operator":"==","value":"QA QC Review","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-195","field":"status","operator":"==","value":"Accepted/Funding Decision","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' >
+    <omnistudio-flex-menu data-style-id="state0element2block_element4_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name=""  overflow="true"  label="..."  position="right"  icon-position="left"  icon-size="xx-small"  styles='\{"label":{"fontSize":"50px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-109","field":"status","operator":"==","value":"Application Review","type":"custom"},{"id":"state-new-condition-156","field":"status","operator":"==","value":"Submitted","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-157","field":"status","operator":"==","value":"QA QC Review","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-195","field":"status","operator":"==","value":"Accepted/Funding Decision","type":"custom","logicalOperator":"||"},{"id":"state-new-condition-0","field":"status","operator":"==","value":"Application Match","type":"custom","hasMergeField":false,"logicalOperator":"||"}]}' 
+    theme="slds" > 
+     <omnistudio-flex-menu-item 
+    name="menu-item-1631919182893-0"
+    theme="slds"
+    data-style-id="state0element2block_element4_menuitem_0"
+    
+    class=""
+    >
+    <omnistudio-flex-action record={record} card={card}  action-list='\[{"stateObj":"{record}","card":"{card}","stateAction":{"id":"flex-action-1670622421397","type":"Custom","displayName":"{Label.Flex_Upload_Documents}","vlocityIcon":"utility:upload","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Upload_Document_Track__c"},"hasExtraParams":true,"targetParams":{"cid":"{Id}","isLOIUpload":"Yes"},"actionConditions":null},"key":"1670622418962-ygr1987y9","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label={Label.Flex_Upload_Documents}  icon-name="utility:upload"  re-render-flyout="undefined"  preload-flyout="undefined"  flyout-details='\{}'  flyout-channel="undefined"  class="state0element2block_element4_menuitem_0 flexActionElement" onexecuteaction={performAction} 
+    data-action-element-class="state0element2block_element4_menuitem_0" data-action-key="state0element2block_element4_menuitem_0" data-show-spinner="false" 
+    data-element-label="menu12clone0menuitem0" 
+    theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22left%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small" >
+     </omnistudio-flex-action>
+    </omnistudio-flex-menu-item>
+    </omnistudio-flex-menu>
+    </div><div data-style-id="state0element2block_element5" class="slds-col  tr-slds-card__info slds-size_9-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="state0element2block_element5_child"   card={card}  record={record}  placeholder=""  field-name="recType"  label="\{Label.Flex_Case_Type}"  type="text"  styles='\{"label":{"fontSize":"15px"},"value":{"fontSize":"13px"}}'  labelclass="slds-text-title_bold"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div>
+        </div>
+      </omnistudio-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <omnistudio-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </omnistudio-action>
+  
+            <omnistudio-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </omnistudio-action>
+            </div>
+          </template>

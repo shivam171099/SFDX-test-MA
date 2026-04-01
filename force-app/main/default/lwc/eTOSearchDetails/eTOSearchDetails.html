@@ -1,0 +1,18 @@
+<template>
+    <template if:true={hasConData}>
+        <lightning-datatable 
+          key-field="Id" 
+          data={contactsList} 
+          columns={concolumns} 
+          hide-checkbox-column="true"
+          onrowaction={clickRowSelection}>
+        </lightning-datatable>
+    </template>
+    <template if:false={hasConData}>
+        <div class="slds-align_absolute-center">
+            <br>
+            <br>
+            <p>No Duplicates</p>
+        </div>
+    </template>
+</template>

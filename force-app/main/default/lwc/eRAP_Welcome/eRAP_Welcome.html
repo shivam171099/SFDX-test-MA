@@ -1,0 +1,34 @@
+<template>
+    <div class="welcome-wrapper">
+        <div class="welcome-info">
+            <h1> Welcome to Massachusetts Emergency Housing Payment Assistance Portal </h1>
+            <p>We are undergoing some changes. Please answer the questions below for us to route you to Application Portal.</p>
+        </div>
+        <div class="welcome-form">
+        <lightning-radio-group class="validate"
+            label="Do you have an application in progress?"
+            options={appCheckoptions}
+            value={value}
+            onchange={handleChange}
+            required
+            >
+        </lightning-radio-group>
+
+        <template if:true={showApplicationNumber}>
+        <lightning-radio-group class="validate"
+        label="Does your application number begin with &quot;ME&quot; ?"
+        options={appNumberoptions}
+        value={value}
+        onchange={handleAppNumber}
+        required
+        >
+       </lightning-radio-group>
+       </template>
+
+        <div class="welcome-form__submit">
+            <lightning-button type="submit" label="Submit" onclick={handleSubmit}>
+            </lightning-button>
+        </div>
+        </div>
+    </div>
+</template>

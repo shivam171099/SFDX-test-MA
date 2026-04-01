@@ -1,0 +1,35 @@
+<apex:page extensions="OB_Archiver.OwnBackup_RedirectPolicyActionsCtrl" standardController="OB_Archiver__ArchivingPolicy__c">
+    <apex:form id="TheForm">
+        <apex:actionFunction reRender="none" action="{!policyDeleteRedirect}" name="goToPoliciesView" />
+    </apex:form>
+
+    <script type="text/javascript">
+        let recordName = "{!recordName}";
+        deletePolicy();
+
+        function deletePolicy(){
+            let confirmDelete = confirm('Are you sure you want to delete policy: '+recordName +'?');
+            if (!confirmDelete) {goToViews();return} 
+            Visualforce.remoting.Manager.invokeAction(
+            '{!$RemoteAction.OwnBackup_RedirectPolicyActionsCtrl.deletePolicy}',
+            '{!OB_Archiver__ArchivingPolicy__c.Id}','{!OB_Archiver__ArchivingPolicy__c.RecordTypeId}',
+            function(result, event){
+                if(event.status){
+                    alert('Policy deleted successfully');
+
+                }else{
+                    alert(event.message);
+                }
+                goToViews();
+            }, 
+            {escape: true}
+        );
+
+        }
+
+        function goToViews(){
+            goToPoliciesView();
+        }
+
+    </script>
+</apex:page>

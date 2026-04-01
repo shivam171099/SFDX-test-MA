@@ -1,0 +1,26 @@
+global class updateContentDocumentLinkBatchForCase implements Database.Batchable<sObject> {
+    global Database.QueryLocator start(Database.BatchableContext BC) {
+        
+        String query = 'SELECT Id, ContentDocumentId, ShareType, LinkedEntityId FROM ContentDocumentLink where LinkedEntityId IN (SELECT Id FROM Case where LastModifiedDate > 2023-04-15T00:11:12.627+05:30)';
+        return Database.getQueryLocator(query);
+    }
+    
+    global void execute(Database.BatchableContext BC, List<ContentDocumentLink> cdlList) {
+        for(ContentDocumentLink cdl : cdlList) { 
+            if(String.valueOf(cdl.LinkedEntityId).startsWith('500') || String.valueOf(cdl.LinkedEntityId).startsWith('003') || String.valueOf(cdl.LinkedEntityId).startsWith('a0N')){
+                if(cdl.ShareType != 'I'){
+                    cdl.ShareType = 'I';
+                } 
+            }   
+        }
+        try {
+            update cdlList;
+        } 
+        catch(Exception e) {
+            System.debug(e);
+        }  
+    }
+    
+    global void finish(Database.BatchableContext BC) {
+    }
+}

@@ -1,0 +1,92 @@
+.custom-radio-group-wrapper .slds-form-element__control {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.custom-radio-group-wrapper .slds-radio {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    padding: 1rem;
+    border-radius: 0.25rem;
+    width: 45%;
+}
+
+.custom-radio-group-wrapper .slds-radio__label {
+    display: flex;
+    align-items: center;
+}
+
+.custom-radio-group-wrapper .slds-radio__label .slds-radio_faux {
+    margin-right: 0.5rem;
+}
+
+.custom-radio-group-wrapper .slds-radio__label span {
+    white-space: normal;
+    line-height: 1.5;
+}
+
+.custom-radio-group-wrapper .slds-form-element__label {
+    display: flex;
+    align-items: center;
+}
+
+.custom-radio-group-wrapper .required-indicator {
+    color: red;
+    margin-right: 0.2rem;
+}
+
+/* Focus outline DHC-3350 and DHC-3355 | start */
+.accordion[data-name="meorfam"]:focus, 
+.accordion[data-name="hlpsmnelse"]:focus, 
+.accordion[data-name="ownmgeprpty"]:focus{
+    box-shadow: none !important;
+    outline: 2px solid #388557 !important;
+    outline-offset: 2px;
+    border: none !important;
+    text-decoration: none !important;
+}
+
+button[data-name="reofs"]:focus, 
+button[data-name="sor"]:focus, 
+button[data-name="sohb"]:focus,
+button[data-name="por"]:focus, 
+button[data-name="mpr"]:focus{
+    box-shadow: none !important;
+    outline: 2px solid #14558f !important;
+    outline-offset: 2px;
+    border: none !important;
+    text-decoration: none !important;
+}
+
+/*Non Contrast | DHC-3328 | start*/
+.slds-radio{
+    border: 1px solid #505050 !important;
+}
+/*Non Contrast | DHC-3328 | end*/
+
+/* Focus outline DHC-3350 and DHC-3355 | end */
+
+@media screen and (max-width: 768px) {
+    .card-cta--3-cols {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .card-cta--3-cols button {
+        width: 100%;
+    }
+
+@media screen and (max-width: 767px)
+ {
+    .country-phone-container{
+        flex-direction: column;
+    }
+ }
+
+}

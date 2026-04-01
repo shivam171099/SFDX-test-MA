@@ -1,0 +1,25 @@
+<apex:component access="global"  controller="PaymentNoticeEmail" >
+    <apex:attribute name="case" type="String" description="caseid for payment" assignTo="{!caseId}" access="global" />     
+    <table class="table" style="border:1px solid black;border-collapse: collapse;">
+        <thead>     
+            <tr  >
+                <th  style=" border: 1px solid black;"><U>Beneficiaro</U></th> 
+              <!--  <th  style=" border: 1px solid black;">Name</th>-->
+                <th  style=" border: 1px solid black;"><U>Importe</U></th>
+                <th  style=" border: 1px solid black;"><U>Tipo de pago</U></th>
+                <th  style=" border: 1px solid black;"><U>Mes de pago</U></th>        
+            </tr>
+        </thead>        
+        <tbody>
+            <apex:repeat value="{!payments}" var="pay">
+                <tr  >
+                    <!--<td   style=" border: 1px solid black; padding: 5px;">{!pay.paidToType}</td>-->
+                    <td  style=" border: 1px solid black;padding: 5px;">{!pay.paidTo}</td>
+                    <td  style=" border: 1px solid black;padding: 5px;">${!pay.amount}</td>
+                    <td  style=" border: 1px solid black;padding: 5px;">{!pay.paymentMethod}</td> 
+                    <td  style=" border: 1px solid black;padding: 5px;">{!pay.paymentMonth}</td> 
+                </tr>
+            </apex:repeat>
+        </tbody>   
+    </table>
+</apex:component>

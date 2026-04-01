@@ -1,0 +1,42 @@
+<apex:component access="global"  controller="PaymentNoticeEmail" >
+    <apex:attribute name="case" type="String" description="caseid for payment" assignTo="{!caseId}" access="global" />
+     <apex:attribute name="caseLanguage" type="String" description="language for payment" assignTo="{!caseLang}" access="global" />   
+    <table class="table" style="border:1px solid black;border-collapse: collapse;">
+        <thead>     
+            <tr  >
+            <apex:outputPanel rendered="{!caseLang =='es'}"> 
+                <th  style=" border: 1px solid black;"><U>Nombre del destinatario</U></th> 
+              <!--  <th  style=" border: 1px solid black;">Name</th>-->
+                <th  style=" border: 1px solid black;"><U>Importe</U></th>
+                <th  style=" border: 1px solid black;"><U>Tipo de pago</U></th>
+                <th  style=" border: 1px solid black;"><U>Mes de pago</U></th> 
+              </apex:outputPanel> 
+              <apex:outputPanel rendered="{!caseLang =='pt_PT'}"> 
+                <th  style=" border: 1px solid black;"><U>Nominal à</U></th> 
+              <!--  <th  style=" border: 1px solid black;">Name</th>-->
+                <th  style=" border: 1px solid black;"><U>Quantia</U></th>
+                <th  style=" border: 1px solid black;"><U>Tipo de pagamento</U></th>
+                <th  style=" border: 1px solid black;"><U>Mês de pagamento</U></th> 
+              </apex:outputPanel> 
+              <apex:outputPanel rendered="{!caseLang =='zh_TW'}"> 
+                <th  style=" border: 1px solid black;"><U>收款人姓名</U></th> 
+              <!--  <th  style=" border: 1px solid black;">Name</th>-->
+                <th  style=" border: 1px solid black;"><U>金額</U></th>
+                <th  style=" border: 1px solid black;"><U>付款類型</U></th>
+                <th  style=" border: 1px solid black;"><U>付款月份</U></th> 
+              </apex:outputPanel>             
+            </tr>
+        </thead>        
+        <tbody>
+            <apex:repeat value="{!PaidPayments}" var="pay">
+                <tr  >
+                    <!--<td   style=" border: 1px solid black; padding: 5px;">{!pay.paidToType}</td>-->
+                    <td  style=" border: 1px solid black;padding: 5px;">{!pay.paidTo}</td>
+                    <td  style=" border: 1px solid black;padding: 5px;">${!pay.amount}</td>
+                    <td  style=" border: 1px solid black;padding: 5px;">{!pay.paymentMethod}</td> 
+                    <td  style=" border: 1px solid black;padding: 5px;">{!pay.paymentMonth}</td> 
+                </tr>
+            </apex:repeat>
+        </tbody>   
+    </table>
+</apex:component>

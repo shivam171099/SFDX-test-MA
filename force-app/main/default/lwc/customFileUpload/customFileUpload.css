@@ -1,0 +1,32 @@
+.omni-file-required{
+    color: #EE0004 !important;
+}
+.lgc-bg {
+    background-color: rgb(242 242 242);
+}
+
+.lgc-bg-inverse {
+    background-color: rgb(22 50 92);
+}
+.bottom-left[omnistudio-tooltip_tooltip] {
+    left: -1rem;
+    bottom: 2rem;
+}
+.break-word {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-all;
+  }
+  .break-word-name {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+   /* Media Queries */
+   @media (max-width: 600px) {
+    .break-word,
+    .break-word-name {
+      white-space: normal;
+    }
+  }

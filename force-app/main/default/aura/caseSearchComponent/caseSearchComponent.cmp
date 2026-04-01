@@ -1,0 +1,78 @@
+<aura:component controller="SearchCase" implements="flexipage:availableForAllPageTypes,force:appHostable,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:attribute name="isCaseStatus" type="Boolean" default="true"/>
+    <aura:attribute name="isDisable" type="Boolean" default="false"/>
+    <aura:attribute name="onUploadButtonClick" type="Boolean" default="false"/>
+    <aura:attribute name="onLoadPage" type="Boolean" default="true"/>
+    <aura:attribute name="recordFound" type="Boolean" default="false"/>
+    <aura:attribute name="showError" type="Boolean" default="false"/>
+    <aura:attribute name="caseStatus" type="String"/>
+    <aura:attribute name="caseNumber" type="String"/>
+    <aura:attribute name="firstName" type="String"/>
+    <aura:attribute name="lastName" type="String"/>
+    <aura:attribute name="recaptchaResponse" type="String" /> 
+    <lightning:navigation aura:id="navService" />
+    <aura:attribute name="errorMessage" type="String" required="false" description="" access="private"/>
+    <aura:attribute name="showError1" type="Boolean" default="false"/>
+    <aura:attribute name="errorMsg" type="String"/>
+    <aura:attribute name="caseSubStatus" type="String"/>
+    <aura:attribute name="showSubStatus" type="Boolean" default="false"/>
+    <!--Handlers-->
+    <aura:handler name="init" value="{!this}" action="{!c.initialize}"/>
+    <aura:handler name="render" value="{!this}" action="{!c.onRender}" />
+    
+    <div class="form-main-wrapper">
+        <div class="form-main-card-right slds-align_absolute-center">
+            <fieldset  >
+                <legend id="newform" class="slds-text-heading-large login-heading fontStyle">
+                    <aura:if isTrue ="{!v.isCaseStatus}"> 
+                        <aura:if isTrue ="{!v.onLoadPage}">
+                            Check Status
+                            <aura:set attribute="else">
+                                Case Status
+                            </aura:set>
+                        </aura:if>
+                        <aura:set attribute="else">
+                            Find my case to upload documents
+                        </aura:set>
+                    </aura:if>
+                </legend>
+                <br/>
+                <aura:if isTrue ="{!v.recordFound}">
+                    <h3>Case Status: {!v.caseStatus}</h3>
+                </aura:if>
+                <aura:if isTrue ="{!v.showSubStatus}">
+                    <h3>Case Sub Status: {!v.caseSubStatus}</h3>
+                </aura:if>
+                <aura:if isTrue ="{!v.showError}">
+                    <h3 class="slds-align_absolute-center">{!v.errorMsg}</h3>
+                </aura:if> 
+                <aura:if isTrue ="{!v.onLoadPage}">
+                    <div>
+                        <lightning:input name="caseNum" label=" Enter Case Number or ETO Case Number:" fieldLevelHelp="Please enter the case number you received via email after submitting your application. This is an 8-10 digit number." aura:id="caseNumber" value="" required="true"/>
+                    </div>
+                    <div>
+                        <lightning:input name="lName" label="Enter Last Name or Legal Business Name:" fieldLevelHelp= "Please enter the Last Name or Landlord Company Name that you used when submitting your application." aura:id="lastName"  value="" required="true"/>
+                    </div>
+                    <div>
+                        <span style="color:red"> 
+                            <aura:renderIf isTrue="{!v.showError1}">
+                                <div id="error">
+                                    <ui:outputRichText value="{!v.errorMessage}"/>
+                                </div>
+                            </aura:renderIf>
+                        </span>
+                        <div id="recaptchaCheckbox" class="slds-align_absolute-center"></div>
+                    </div>             
+                    <div class="slds-align_absolute-center sfdc">
+                        <aura:if isTrue ="{!v.isCaseStatus}">
+                            <lightning:button aura:id="submitButton" disabled="{!v.isDisable}" type="submit" label="Search" onclick="{!c.handleSubmit }" class="sfdc_button" />
+                            <aura:set attribute="else">
+                                <lightning:button aura:id="uploadButton"  type="upload" label="Next" onclick="{!c.handleUpload }" class="sfdc_button" />
+                            </aura:set> 
+                        </aura:if>
+                    </div> 
+                </aura:if>
+            </fieldset>
+        </div>
+    </div>
+</aura:component>

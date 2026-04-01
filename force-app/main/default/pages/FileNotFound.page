@@ -1,0 +1,13 @@
+<apex:page showHeader="false" title="You are being redirected" cache="false">
+<script>
+window.onload = function() {
+    location.href = "https://applyhousinghelp.mass.gov/";
+}
+
+</script>
+<apex:pageBlock >
+    <apex:outputText >
+        You are being redirected to https://applyhousinghelp.mass.gov/
+    </apex:outputText>
+</apex:pageBlock>
+</apex:page>
