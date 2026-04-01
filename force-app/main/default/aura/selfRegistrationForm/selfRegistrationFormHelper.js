@@ -297,7 +297,8 @@
             if (rtnValue!=null) {
                 
                 var OrganizationMap = [];
-                for(var key in rtnValue){
+                /*Replaced var with let- Added as part of review now fix:Sunitha*/
+                for(let key in rtnValue){
                     
                     OrganizationMap.push({ value: rtnValue[key], label: key });
                 }
@@ -329,7 +330,8 @@
             if (rtnValue!=null) {
                 
                 var languageMap = [];
-                for(var key in rtnValue){
+                /*Replaced var with let- Added as part of review now fix:Neha*/
+                for(let key in rtnValue){
                     
                     languageMap.push({ value: rtnValue[key], label: key });
                 }
@@ -358,7 +360,8 @@
                 
                 var orgDomainMap = [ ];
                 //var orgDomainMap = new Map();
-                for(var key in rtnValue){
+                /*Replaced var with let- Added as part of review now fix:Neha*/
+                for(let key in rtnValue){
                     
                     orgDomainMap.push({key: key, value: rtnValue[key]});
                     
