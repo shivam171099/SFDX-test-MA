@@ -11,10 +11,14 @@ import {
 } from 'lightning/platformShowToastEvent';
 import getPickListValueDynamically from '@salesforce/apex/LightningLoginFormController.getPickListValueDynamically';
 import eaRegister from '@salesforce/apex/LightningLoginFormController.eaRegister';
+import EMAIL_VERIFICATION_MESSAGE from '@salesforce/label/c.EmailSentMsgFromUserRegistration';
+import SMS_CONSENT_TEXT from '@salesforce/label/c.SMS_Consent_Text'; // DHC-5311	
+import ERR02 from '@salesforce/label/c.ERR02';
 
 export default class EAselfRegistrationForm extends NavigationMixin(LightningElement) {
 
-
+    emailVerificationMessage = EMAIL_VERIFICATION_MESSAGE;
+    smsConsentText = SMS_CONSENT_TEXT; // DHC-5311
     todayDate;
     @track isSubmitted = false;
     @track isClicked = false;
@@ -35,12 +39,14 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
     @track phno = '';
     @track ctryCode = '1'
     @track rephno = '';
-    @track rectryCode = ''
+    @track rectryCode = '1'
     @track plng = '';
     @track plOptions = [];
+    @track plOptionsLL = [];
     @track aoOptions = [];
     @track raOptions = [];
     @track owOptions = [];
+    @track smsConsentOptions = []; // DHC-5311 
     @track ibOptions = [{
             label: 'Individual - If your W9 indicates you are an individual and you are seeking payment to your individual name (first name, last name), please select this registration option.',
             value: 'Individual'
@@ -70,13 +76,14 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
     @track isOrgdouWorkShow = false;
     @track isIndorBsnsShow = false;
     @track isPhoneShow = false;
+    @track smsConsent = ''; // DHC-5311
     @track recaptchaResponse = '';
     @track recaptchaRendered = false;
     @track showMeOrFamContent = false;
     @track showHelpSomeoneElseContent = false;
     @track showOwnManagePropertyContent = false;
     @track showNewForm = false;
-    @track isModalOpen = false;
+    // Removed is model open Property : DHC-5155
 
 
 
@@ -95,10 +102,13 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
             this.isSubmitted = false;
         });
         this.fetchPicklistValues('Contact', 'Preferred_Language__c', 'plOptions');
+        this.fetchPicklistValues('Contact', 'Preferred_Language__c', 'plOptionsLL');
         this.fetchPicklistValues('Contact', 'EA_RelationToApplicant__c', 'raOptions');
         this.fetchPicklistValues('Contact', 'EA_AdvocateOrganization__c', 'aoOptions');
         //this.fetchPicklistValues('Contact', 'Do_you_operate_as_an_Individual_or_Busin__c', 'ibOptions');
         this.fetchPicklistValues('Account', 'WhichOrganizationDoYouWorkFor__c', 'owOptions');
+        // DHC-5311 - Fetch SMS consent options dynamically from picklist
+        this.fetchPicklistValues('Contact', 'Consent_to_receiving_text_messages__c', 'smsConsentOptions');
 
     }
 
@@ -147,7 +157,8 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
             .then(result => {
                 this[stateProperty] = Object.keys(result).map(key => ({
                     label: key,
-                    value: result[key]
+                    value: result[key],
+                    checked: false
                 }));
             })
             .catch(error => {
@@ -178,6 +189,10 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
         return this.showNewForm;
     }
 
+    get displayplOptions() {
+        return (this.SelectedUserType === 'Landlord/Owner' || this.SelectedUserType === 'Property Manager' || this.SelectedUserType === 'Landlord Advocate') ? this.plOptionsLL : this.plOptions;
+    }
+
     toggleAccordion(event) {
         const target = event.currentTarget;
         const sectionName = target.dataset.name;
@@ -196,8 +211,10 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
                     this.showOwnManagePropertyContent = false;
                     this.showNewForm = true;
                     this.isRTAShow = false;
+                    this.isIndorBsnsShow = false;
                     this.isDOBSSNShow = true;
                     this.isPhoneShow = true;
+                    this.isOrgdouWorkShow = false;
                     this.scrollTarget = 'newForm';
                     this.SelectedUserType = 'Tenant';
                 } else {
@@ -268,6 +285,8 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
                 this.isDOBSSNShow = false;
                 this.SelectedUserType = 'Landlord Advocate';
                 this.scrollTarget = 'newForm';
+                this.scrollTarget = 'newForm';
+                this.plOptionsLL = this.plOptionsLL.filter(option => option.value !== 'pt_BR');
                 if (this.recaptchaResponse) {
                     this.isSubmitted = true;
                 } else {
@@ -302,6 +321,7 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
                 this.isDOBSSNShow = false;
                 this.SelectedUserType = 'Landlord/Owner';
                 this.scrollTarget = 'newForm';
+                this.plOptionsLL = this.plOptionsLL.filter(option => option.value !== 'pt_BR');
                 if (this.recaptchaResponse) {
                     this.isSubmitted = true;
                 } else {
@@ -319,6 +339,7 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
                 this.isDOBSSNShow = false;
                 this.SelectedUserType = 'Property Manager';
                 this.scrollTarget = 'newForm';
+                this.plOptionsLL = this.plOptionsLL.filter(option => option.value !== 'pt_BR');
                 if (this.recaptchaResponse) {
                     this.isSubmitted = true;
                 } else {
@@ -451,7 +472,7 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
             } else if (field === 'ssn') {
                 const ssn = event.target.value;
                 const ssnPattern = /^\d{9}$/;
-                var regSSNValidation = /^(000000000|111111111|222222222|333333333|333333333|444444444|555555555|666666666|777777777|888888888|999999999|123456789|000123456)$/;
+                const regSSNValidation = /^(000000000|111111111|222222222|333333333|333333333|444444444|555555555|666666666|777777777|888888888|999999999|123456789|000123456)$/; //Pooja: Modified as part of Review now Rule Variables should be declared with "let" or "const"
                 if (ssn) {
                     if (ssnPattern.test(ssn) && !regSSNValidation.test(ssn)) {
                         this.ssn = ssn;
@@ -459,7 +480,7 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
                         this.nossn = false;
                         this.ssnerrorMessage = ''
                     } else {
-                        this.ssnerrorMessage = 'SSN cannot be entered as 000000000, 111111111, 222222222, etc., and 123456789';
+                        this.ssnerrorMessage = ERR02;
                     }
                 } else {
                     this.hasssn = true;
@@ -532,6 +553,13 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
                         this.rephnoerrorMessage = 'Only numbers can be entered';
                     }
                 }
+            } else if (field === 'smsConsent') {
+                // Modified as Part of DHC-5311
+                this.smsConsent = event.target.value;
+                this.smsConsentOptions = this.smsConsentOptions.map(option => ({
+                    ...option,
+                    checked: option.value === event.target.value
+                }));
             } else {
                 this[field] = event.target.value;
             }
@@ -575,7 +603,7 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
 
             const ssnInput = this.template.querySelector('[data-id="ssn-input"]');
             this.ssn = ssnInput.value;
-            if (!this.ssn && !this.nossn) {
+            if ((!this.ssn && !this.nossn) || (this.ssnerrorMessage == ERR02)) {
                 ssnInput.setCustomValidity('Social Security Number (SSN) is required.');
                 isValid = false;
             } else {
@@ -665,6 +693,16 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
                 rephnoInput.setCustomValidity('');
             }
             rephnoInput.reportValidity();
+
+            // Modified as part of DHC-5311 - SMS Consent validation (following same pattern as Individual/Business radio)
+            const smsConsentGroup = this.template.querySelector('div[data-name="smsConsent-radio-group"]');
+            const smsConsentSelected = this.template.querySelector('input[name="smsConsent"]:checked');
+            if (!smsConsentSelected) {
+                this.showError(smsConsentGroup, 'SMS consent selection is required.');
+                isValid = false;
+            } else {
+                this.clearError(smsConsentGroup);
+            }
         }
 
 
@@ -770,6 +808,10 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
                 Contact_Type__c: this.SelectedUserType === 'Tenant' ? 'Household' : this.SelectedUserType === 'Landlord Advocate' ? 'Landlord Advocate' : this.SelectedUserType === 'Landlord' ? 'Owner' : this.SelectedUserType === 'Property Manager' ? 'Property Manager' : '',
                  ...(this.ctryCode && {
                      EA_CountryCode__c : this.ctryCode
+                }),
+                //  DHC-5311 - Map SMS consent radio button value to backend field
+                ...(this.smsConsent && {
+                    Consent_to_receiving_text_messages__c: this.smsConsent
                 })
             };
 
@@ -814,7 +856,7 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
                 })
                 .then(async result => {
                     console.log(result, 'result');
-                    if (result === 'An email verification has been sent to the provided email address') {
+                    if (result === this.emailVerificationMessage) {
                         this.navigateToHome();
                         const modalResult = await CustomModal.open({
                             header: 'Success',
@@ -858,12 +900,9 @@ export default class EAselfRegistrationForm extends NavigationMixin(LightningEle
         const selected = radioGroup.querySelector('input[type="radio"]:checked');
         return !!selected; // Returns true if an option is selected, false otherwise
     }
-    handleOpenModal() {
-        this.isModalOpen = true;
-    }
-
-    handleCloseModal() {
-        this.isModalOpen = false;
+// Removed Model Open and Close Method and added logic to redirect on link : DHC-5155 
+    handleAdvocateRedirect() {
+        window.open('https://www.mass.gov/how-to/review-eligibility-apply-for-emergency-assistance-ea-family-shelter', '_blank');
     }
     
     // handleFocus(){

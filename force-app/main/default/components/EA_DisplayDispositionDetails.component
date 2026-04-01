@@ -1,0 +1,29 @@
+<apex:component controller="EA_FamilyMembersController" access="global">
+    <apex:attribute Name="visitRecordId" type="String" description="Visit ID for disposition details data" access="global" assignTo="{!visitId}"/>
+    
+    <table border="0" cellpadding="5" width="750" cellspacing="5">
+        <tr valign="top">
+            <td style="background-color:#FFFFFF; color:#000000; font-size:12pt; font-family:arial;">
+                
+                <!-- Notes for Coordinator Section -->
+                <div style="margin-bottom: 15px;">
+                    <span style="font-weight: bold; color: #000000;">Notes for Coordinator: </span>
+                    <span style="color: #000000;">{!dispositionDetails.notesForCoordinator}</span>
+                </div>
+                
+                <!-- Final Disposition Section -->
+                <div style="margin-bottom: 15px;">
+                    <span style="font-weight: bold; color: #000000;">Final Disposition of this Inspection: </span>
+                    <span style="color: #000000;">{!dispositionDetails.finalDisposition}</span>
+                </div>
+                
+                <!-- Additional Findings Section -->
+                <div style="margin-bottom: 15px;">
+                    <span style="font-weight: bold; color: #000000;">Additional Findings: </span>
+                    <span style="color: #000000;">{!dispositionDetails.additionalFindings}</span>
+                </div>
+                
+            </td>
+        </tr>
+    </table>
+</apex:component>

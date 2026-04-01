@@ -1,11 +1,14 @@
 @isTest
+// This class is used to test email notification for payments
 public With Sharing class PaymentNoticeEmailTest {
+    // This is a test setup method used to load moke data.
  @testSetup static void setupData() {
         
         String firstName = 'Test';
         String lastName = 'Test';
         Id recordTypeId = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get('Standard_Account').getRecordTypeId();
         
+
         Account account = new Account();
         account.Name = 'Utility'; 
         account.RecordTypeId=recordTypeId;
@@ -114,15 +117,17 @@ public With Sharing class PaymentNoticeEmailTest {
         insert exp;
         exp.Verification_Status__c= 'Verified by Worker';
         Update exp;
-        ERAP_Provider__c  provider = new ERAP_Provider__c();
-        provider.Name ='provider';
-        provider.Vendor_Code__c='12345';
-        insert provider;
+     
+        ERAP_Provider__c  newProvider = new ERAP_Provider__c(); //updated naming convention as part of Review Now Changes.
+        newProvider.Name ='provider';
+        newProvider.Vendor_Code__c='12345';
+        insert newProvider;
+     
         Id utilityTypeId = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByDeveloperName().get('Utility').getRecordTypeId();
         exp = new Expense_Detail__c();
         exp.Case__c =  cs.id;
         exp.RecordTypeId =utilityTypeId;
-        exp.ERAP_Provider__c =provider.id;
+        exp.ERAP_Provider__c =newProvider.id;
         exp.Amount_Due__c =200;
         exp.Verification_Status__c= 'Verified by Worker';
         exp.Do_you_require_first_months_rent__c = 'Yes';
@@ -135,7 +140,7 @@ public With Sharing class PaymentNoticeEmailTest {
         exp = new Expense_Detail__c();
         exp.Case__c =  cs.id;
         exp.RecordTypeId =utilityTypeIdMovingExpense;
-        exp.ERAP_Provider__c =provider.id;
+        exp.ERAP_Provider__c =newProvider.id;
         exp.Amount_Due__c =200;
         exp.Verification_Status__c= 'Verified by Worker';
         exp.Do_you_require_first_months_rent__c = 'Yes';
@@ -151,7 +156,7 @@ public With Sharing class PaymentNoticeEmailTest {
         exp = new Expense_Detail__c();
         exp.Case__c =  cs.id;
         exp.RecordTypeId =stipendTypeId;
-        exp.ERAP_Provider__c =provider.id;
+        exp.ERAP_Provider__c =newProvider.id;
         exp.Amount_Due__c =200;
         exp.Do_you_require_a_rent_stipend__c = 'Yes';
         exp.Do_you_require_last_months_rent__c = 'Yes';
@@ -166,11 +171,11 @@ public With Sharing class PaymentNoticeEmailTest {
         exp.Verified_Stipend_Months__c ='February 2025;March 2025';
         insert exp;
         
-        Id stipendTypeIdVar = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByDeveloperName().get('Stipend').getRecordTypeId();
+        //Id stipendTypeIdVar = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByDeveloperName().get('Stipend').getRecordTypeId();
         exp = new Expense_Detail__c();
         exp.Case__c =  cs.id;
         exp.RecordTypeId =stipendTypeId;
-        exp.ERAP_Provider__c =provider.id;
+        exp.ERAP_Provider__c =newProvider.id;
         exp.Amount_Due__c =200;
         exp.Do_you_require_a_rent_stipend__c = 'Yes';
         exp.Do_you_require_last_months_rent__c = 'Yes';
@@ -190,7 +195,7 @@ public With Sharing class PaymentNoticeEmailTest {
         exp = new Expense_Detail__c();
         exp.Case__c =  cs.id;
         exp.RecordTypeId =utilityTypeId;
-        exp.ERAP_Provider__c =provider.id;
+        exp.ERAP_Provider__c =newProvider.id;
         exp.Amount_Due__c =200;
         exp.Do_you_require_a_rent_stipend__c = 'Yes';
         exp.Does_tenant_need_security_deposit__c = 'Yes';
@@ -205,7 +210,7 @@ public With Sharing class PaymentNoticeEmailTest {
         exp = new Expense_Detail__c();
         exp.Case__c =  cs.id;
         exp.RecordTypeId =utilityTypeIdMovingExpense;
-        exp.ERAP_Provider__c =provider.id;
+        exp.ERAP_Provider__c =newProvider.id;
         exp.Amount_Due__c =200;
         exp.Do_you_require_a_rent_stipend__c = 'Yes';
         exp.Do_you_require_last_months_rent__c = 'Yes';
@@ -220,7 +225,7 @@ public With Sharing class PaymentNoticeEmailTest {
         exp = new Expense_Detail__c();
         exp.Case__c =  cs.id;
         exp.RecordTypeId =stipendTypeId;
-        exp.ERAP_Provider__c =provider.id;
+        exp.ERAP_Provider__c =newProvider.id;
         exp.Amount_Due__c =200;
         exp.Do_you_require_a_rent_stipend__c = 'Yes';
         exp.Do_you_require_last_months_rent__c = 'Yes';
@@ -237,7 +242,7 @@ public With Sharing class PaymentNoticeEmailTest {
         exp = new Expense_Detail__c();
         exp.Case__c =  cs.id;
         exp.RecordTypeId =movingTypeId;
-        exp.ERAP_Provider__c =provider.id;
+        exp.ERAP_Provider__c =newProvider.id;
         exp.Amount_Due__c =200;
         exp.Verification_Status__c= 'Verified by Worker';
         exp.Do_you_require_first_months_rent__c = 'Yes';
@@ -251,7 +256,7 @@ public With Sharing class PaymentNoticeEmailTest {
         expense.Case__c = cs.Id;
         expense.Account_Number__c = '113232';
         expense.Amount_Due__c = 5;
-        expense.ERAP_Provider__c = provider.Id;
+        expense.ERAP_Provider__c = newProvider.Id;
         expense.Original_Requested_Amount__c = 5;
         expense.Program_Type__c = 'ERAP2';
         expense.Verification_Status__c = 'Verified by Worker';
@@ -272,32 +277,66 @@ public With Sharing class PaymentNoticeEmailTest {
             insert pay;
 
     }
-
+    // This method is used to test Paid Payments for Tenant
     @isTest
-    public static void PaidPaymentsTest(){
-        Case varCase = [SELECT Id FROM Case WHERE Application_Type__c = 'Tenant' LIMIT 1];
-		PaymentNoticeEmail testNotice = new PaymentNoticeEmail();
-        testNotice.caseId = varCase.Id;
-        testNotice.caseLang = 'en_US';
-        system.AssertEquals('en_US',testNotice.caseLang);
-        Test.startTest();
-            testNotice.getPaidPayments();
-        Test.stopTest();
-
+    public static void paidPaymentsTest(){ //Updated Method names to comply with a naming convention.
+      	UserRole portalRole = [Select Id From UserRole Where PortalType = 'None' Limit 1];
+        //system.debug('portalRole is ' + portalRole);
+        Profile adminProfile = [SELECT Id FROM Profile WHERE Name = 'System Administrator' LIMIT 1];
+        User testUser = new User(
+            Alias = 'standt',
+            UserRoleId = portalRole.Id,
+            Email = 'standarduser@testorg.com',
+            EmailEncodingKey = 'UTF-8',
+            LastName = 'Test',
+            LanguageLocaleKey = 'en_US',
+            LocaleSidKey = 'en_US',
+            ProfileId = adminProfile.Id,
+            TimeZoneSidKey = 'America/Los_Angeles',
+            UserName = 'standarduser' + DateTime.now().getTime() + '@testorg.com'
+        );
+        insert testUser;        
+        System.runAs(testUser) 
+        {
+            Case varCase = [SELECT Id FROM Case WHERE Application_Type__c = 'Tenant' LIMIT 1];
+            PaymentNoticeEmail testNotice = new PaymentNoticeEmail();
+            testNotice.caseId = varCase.Id;
+            testNotice.caseLang = 'en_US';
+            system.AssertEquals('en_US',testNotice.caseLang, 'testNotice.caseLang should be "en_US".');
+            Test.startTest();
+                testNotice.getPaidPayments();
+            Test.stopTest();
+        }
     }
-    
+    // This method is used to test Payments for Tenant
     @isTest
-    public static void PaymentsTest(){
-
-        Case varCase = [SELECT Id FROM Case WHERE Application_Type__c = 'Tenant' LIMIT 1];
-		PaymentNoticeEmail testNotice = new PaymentNoticeEmail();
-        testNotice.caseId = varCase.Id;
-        testNotice.caseLang = 'en_US';
-        system.AssertEquals('en_US',testNotice.caseLang);
-        Test.startTest();
-            testNotice.getpayments();
-        Test.stopTest();
-
+    public static void paymentsTest(){ //Updated Method names to comply with a naming convention.
+      	UserRole portalRole = [Select Id From UserRole Where PortalType = 'None' Limit 1];
+        //system.debug('portalRole is ' + portalRole);
+        Profile adminProfile = [SELECT Id FROM Profile WHERE Name = 'System Administrator' LIMIT 1];
+        User testUser = new User(
+            Alias = 'standt',
+            UserRoleId = portalRole.Id,
+            Email = 'standarduser@testorg.com',
+            EmailEncodingKey = 'UTF-8',
+            LastName = 'Test',
+            LanguageLocaleKey = 'en_US',
+            LocaleSidKey = 'en_US',
+            ProfileId = adminProfile.Id,
+            TimeZoneSidKey = 'America/Los_Angeles',
+            UserName = 'standarduser' + DateTime.now().getTime() + '@testorg.com'
+        );
+        insert testUser;        
+        System.runAs(testUser) 
+        {
+            Case varCase = [SELECT Id FROM Case WHERE Application_Type__c = 'Tenant' LIMIT 1];
+            PaymentNoticeEmail testNotice = new PaymentNoticeEmail();
+            testNotice.caseId = varCase.Id;
+            testNotice.caseLang = 'en_US';
+            system.AssertEquals('en_US',testNotice.caseLang, 'testNotice.caseLang should be "en_US".');
+            Test.startTest();
+                testNotice.getpayments();
+            Test.stopTest();
+        }
     }
-
 }

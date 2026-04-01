@@ -17,11 +17,11 @@ export default class anonymousFileUpload extends OmniscriptBaseMixin(
   files = [];
   _showValidation = true;
   connectedCallback() {
-    if (this.omniJsonData != null && this.omniJsonData != undefined) {
+    if (this.omniJsonData !== null && this.omniJsonData !== undefined) { // Added Review Rule "!==" should be used instead of "!="
       let jsonData = JSON.parse(JSON.stringify(this.omniJsonData));
       this.guestCaseId =
         jsonData.DRId_Anonymous_Case__c + "-" + this.fileprefix;
-      if (this.fileprefix == "OtherDocuments") {
+      if (this.fileprefix === "OtherDocuments") {      //Added Review Rule"===" should be used instead of "=="
         this.isReq = false;
         this._showValidation = false;
       }

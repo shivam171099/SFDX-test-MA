@@ -1,5 +1,18 @@
+/*
+------------------------------------------------------------------------------------------------------------------------------
+* @NAME         :  partialPaymentsControllerTest
+* @DESCRIPTION  :  Test Class for partialPaymentsController
+* @AUTHOR       :  
+* @DATE         :  
+* MODIFICATION LOG:
+* DEVELOPER                   DATE                        DESCRIPTION
+Mahesh Shindge                3/2/2025                    Added Comments to fix review now violations 
+Ashwini                       07/15/2025                  Updated Class names to comply with a naming convention.
+* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+*/
 @isTest
-public With Sharing class partialPaymentsControllerTest {
+public With Sharing class PartialPaymentsControllerTest {
+    // set test user in setup method
     @testSetup static void setupData() {
         UserRole adminRole = [Select Id From UserRole Where Name = 'Admin' Limit 1];
         String uniqueUserName = 'standarduserdel23' + DateTime.now().getTime() + '@testorg.com';
@@ -13,11 +26,13 @@ public With Sharing class partialPaymentsControllerTest {
         
         
     }
+    // Query data to validate no expense
     @istest
     static void noExpenseTest(){  
         user usr = [select id,UserRoleId,Email from user where Email='standardusr@testorg.com' Limit 1 ];
         System.runAs(usr) {
-            Id utilsRecTypeId = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByName().get('Utility').getRecordTypeId();
+            //used getRecordTypeInfosByDeveloperName() - ReviewNow: Sunitha
+            Id utilsRecTypeId = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByDeveloperName().get('Utility').getRecordTypeId();
             Case appreviewCase = new Case(Status = 'Funding Decision');
             insert appreviewCase;         
             PageReference pageRef = Page.partialPayments;
@@ -32,11 +47,13 @@ public With Sharing class partialPaymentsControllerTest {
             Test.stopTest();
         }       
     }
+    // correct expense wrong test
     @isTest
     static void correctExpenseWrongStatusTest(){ 
         user usr = [select id,UserRoleId,Email from user where Email='standardusr@testorg.com' Limit 1 ];
         System.runAs(usr) {
-            Id utilsRecTypeId = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByName().get('Utility').getRecordTypeId();
+             //used getRecordTypeInfosByDeveloperName() - ReviewNow: Sunitha
+            Id utilsRecTypeId = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByDeveloperName().get('Utility').getRecordTypeId();
             Case draftreviewCase = new Case(Status = 'Draft');
             insert draftreviewCase;
             Contact newcon = new Contact(Case__c = draftreviewCase.id, FirstName='Tenant',LastName='Contact', Birthdate=Date.today().addYears(-15), Contact_Type__c  = 'Household', SSN__c = '132465798', Contact_Gender__c = 'Man (Boy, if child)', Ethnicity__c = 'Hispanic/Latino', Relationship__c = 'Spouse',Race__c = 'White',Do_Not_Have_SSN__c = false);
@@ -57,11 +74,13 @@ public With Sharing class partialPaymentsControllerTest {
             Test.stopTest();    
         } 
     }
+    // check diff case 
     @isTest
     static void diffCaseTest(){
         user usr = [select id,UserRoleId,Email from user where Email='standardusr@testorg.com' Limit 1 ];
         System.runAs(usr) {
-            Id utilsRecTypeId = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByName().get('Utility').getRecordTypeId();
+             //used getRecordTypeInfosByDeveloperName() - ReviewNow: Sunitha
+            Id utilsRecTypeId = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByDeveloperName().get('Utility').getRecordTypeId();
             Case appreviewCase1 = new Case(Status = 'Funding Decision');
             insert appreviewCase1;
             Case appreviewCase2 = new Case(Status = 'Funding Decision');
@@ -87,11 +106,13 @@ public With Sharing class partialPaymentsControllerTest {
         }
     }
     
+    // check case status
     @isTest
     static void caseStatustest(){
         user usr = [select id,UserRoleId,Email from user where Email='standardusr@testorg.com' Limit 1 ];
         System.runAs(usr) {
-            Id utilsRecTypeId = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByName().get('Utility').getRecordTypeId();
+             //used getRecordTypeInfosByDeveloperName() - ReviewNow: Sunitha
+            Id utilsRecTypeId = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByDeveloperName().get('Utility').getRecordTypeId();
             Case draftreviewCase = new Case(Status = 'Draft');
             insert draftreviewCase;
             Contact newcon = new Contact(FirstName='Tenant',LastName='Contact', Birthdate=Date.today().addYears(-15), Contact_Type__c  = 'Household', SSN__c = '132465798', Contact_Gender__c = 'Man (Boy, if child)', Ethnicity__c = 'Hispanic/Latino', Relationship__c = 'Spouse',Race__c = 'White',Do_Not_Have_SSN__c = false,Case__c = draftreviewCase.id);
@@ -100,7 +121,7 @@ public With Sharing class partialPaymentsControllerTest {
             Expense_Detail__c wrongExpense = new Expense_Detail__c(recordTypeId = utilsRecTypeId,Case__c = draftreviewCase.Id, Amount_Due__c = 123,Verification_Status__c = 'Not Verified');
             insertExpDetails.add(wrongExpense);
             insert insertExpDetails;       
-            system.assert(draftreviewCase != NULL);
+            system.assert(draftreviewCase != NULL, 'draftreviewCase should not be null.');
             Test.startTest();
             PageReference pageRef = Page.partialPayments;
             Test.setCurrentPage(pageRef);
@@ -113,11 +134,13 @@ public With Sharing class partialPaymentsControllerTest {
         }
         
     }
+     // check corrected status
     @isTest 
     static void correctStatusTest(){
         user usr = [select id,UserRoleId,Email from user where Email='standardusr@testorg.com' Limit 1 ];
         System.runAs(usr) {
-            Id utilsRecTypeId = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByName().get('Utility').getRecordTypeId();
+            //used getRecordTypeInfosByDeveloperName() - ReviewNow: Sunitha
+            Id utilsRecTypeId = Schema.SObjectType.Expense_Detail__c.getRecordTypeInfosByDeveloperName().get('Utility').getRecordTypeId();
             Case draftreviewCase = new Case(Status = 'Funding Decision');
             insert draftreviewCase;
             Contact newcon = new Contact(FirstName='Tenant',LastName='Contact', Contact_Type__c = 'Household', Birthdate = System.today(),
@@ -128,7 +151,7 @@ public With Sharing class partialPaymentsControllerTest {
             Expense_Detail__c correctExpense = new Expense_Detail__c(recordTypeId = utilsRecTypeId,Case__c = draftreviewCase.Id, Amount_Due__c = 123,Verification_Status__c = 'Not Verified');
             insertExpDetails.add(correctExpense);
             insert insertExpDetails;       
-             system.assert(draftreviewCase != NULL);
+             system.assert(draftreviewCase != NULL, 'draftreviewCase should not be null.');
             Test.startTest();
             PageReference pageRef = Page.partialPayments;
             Test.setCurrentPage(pageRef);

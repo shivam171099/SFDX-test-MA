@@ -13,8 +13,9 @@
 @isTest
 public class DocumentCheckListContollerTest {
     @testSetup 
+    /*setup data to validate DocumentCheckListContoller*/
     static void setupData() {
-        User adminProfile = [Select Id From User Where Profile.Name  = 'System Administrator' Limit 1 ];
+        //User adminProfile = [Select Id From User Where Profile.Name  = 'System Administrator' Limit 1 ];
         String uniqueUserName = 'standarduserdel23' + DateTime.now().getTime() + '@testorg.com';
         Profile prof = [SELECT Id FROM Profile WHERE Name='System Administrator'];
         User testUser = new User(Alias = 'standt', Email='standardusr@testorg.com',
@@ -23,28 +24,15 @@ public class DocumentCheckListContollerTest {
                                  TimeZoneSidKey='America/Los_Angeles',
                                  UserName=uniqueUserName);
         insert testUser;
-        List<PermissionSet> psg = [select Id from PermissionSet where Name in ('EA_Staff','EA_Super_User','EA_ADAC','EA_Appeals','EA_Business_Admin','EA_Homeless_Coordinator','EA_Placement','EA_Supervisor')];          
+        //List<PermissionSet> psg = [select Id from PermissionSet where Name in ('EA_Staff','EA_Super_User','EA_ADAC','EA_Appeals','EA_Business_Admin','EA_Homeless_Coordinator','EA_Placement','EA_Supervisor')];          
         List<PermissionSetAssignment> lisPerm=new List<PermissionSetAssignment>();  
-        for(PermissionSet perm:psg){
+       // added as part of review now- sunitha
+        for(PermissionSet perm:[select Id from PermissionSet where Name in ('EA_Staff','EA_Super_User','EA_ADAC','EA_Appeals','EA_Business_Admin','EA_Homeless_Coordinator','EA_Placement','EA_Supervisor')]){
             lisPerm.add(new PermissionSetAssignment(PermissionSetId = perm.Id, AssigneeId = testUser.id));
         }
         insert lisPerm;
         System.runAs(testUser) {
-            Id caseTypeId = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('EA_Appeal').getRecordTypeId();
-            Case cs = new Case();
-            cs.Paid_To__c = 'Landlord';
-            cs.status= 'Draft';
-            cs.Application_Type__c='Tenant';
-            cs.RecordTypeId=caseTypeId;
-            insert cs;
-            List<Case_Checklist_Item__c> checkLis = new List<Case_Checklist_Item__c>();
-            for(integer i=0;i<5;i++){
-                Case_Checklist_Item__c checkList = new Case_Checklist_Item__c();
-                checkList.Checklist_Item_Name__c = 'test checklist'+i;
-                checkList.Case__c = cs.id;
-                checkLis.add(checkList);
-            }     
-            insert checkLis;
+            
             
             Id caseRecTypeId1 = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('EA_Family_Shelter').getRecordTypeId();
             Case newCase = new Case();
@@ -62,6 +50,23 @@ public class DocumentCheckListContollerTest {
             }
             insert checkLis1;
             
+            Id caseTypeId = Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('EA_Appeal').getRecordTypeId();
+            Case cs = new Case();
+            cs.Paid_To__c = 'Landlord';
+            cs.status= 'Draft';
+            cs.Application_Type__c='Tenant';
+            cs.RecordTypeId=caseTypeId;
+            cs.ParentId = newCase.id;
+            cs.EA_Whatareyouappealing__c  = 'Reasonable Accommodation Appeal';
+            insert cs;
+            List<Case_Checklist_Item__c> checkLis = new List<Case_Checklist_Item__c>();
+            for(integer i=0;i<5;i++){
+                Case_Checklist_Item__c checkList = new Case_Checklist_Item__c();
+                checkList.Checklist_Item_Name__c = 'test checklist'+i;
+                checkList.Case__c = cs.id;
+                checkLis.add(checkList);
+            }     
+            insert checkLis;
             Case newCase1 = new Case();
             newCase1.Languages__c = 'es';
             newCase1.RecordTypeId=caseRecTypeId1;
@@ -262,17 +267,18 @@ public class DocumentCheckListContollerTest {
         }
     }
     @isTest
+    /*Method to test DocumentCheckList*/
     static void testDocumentCheckList(){
         user usr = [select id,UserRoleId,Email from User where Email='standardusr@testorg.com' Limit 1 ];
         
         System.runAs(usr) {
             test.startTest();
-            case cs = [select id,status from case limit 1];
+            case cs = [select id,status from case where EA_Whatareyouappealing__c  = 'Reasonable Accommodation Appeal' limit 1];
             List<Case_Checklist_Item__c> caseChecklist =  [select id,Checklist_Item_Name__c,case__c from Case_Checklist_Item__c LIMIT 4];
-            DocumentCheckListContoller doc= new DocumentCheckListContoller();
+            documentCheckListContoller doc= new documentCheckListContoller();
             doc.caseId = cs.id;
             caseChecklist = doc.DocumentCheckList;
-            system.assertEquals('Draft', cs.Status);
+            system.assertEquals('Draft', cs.Status, 'Expected case status to be Draft but was');
             Test.stopTest();
         }
     }
@@ -284,19 +290,20 @@ public class DocumentCheckListContollerTest {
         
         System.runAs(usr) {
             Test.startTest();
-            Case cs = [SELECT Id, Status FROM Case LIMIT 1];
-            DocumentCheckListContoller doc = new DocumentCheckListContoller();
+            Case cs = [SELECT Id, Status FROM Case where EA_Whatareyouappealing__c  = 'Reasonable Accommodation Appeal' LIMIT 1];
+            documentCheckListContoller doc = new documentCheckListContoller();
             doc.caseId = cs.Id;
             List<String> caseChecklist = doc.DocCheckListForMissingID;
-            System.assertNotEquals(null, caseChecklist);
+            System.assertNotEquals(null, caseChecklist, 'Expected caseChecklist to be not null, but it was null.');
             for (String item : caseChecklist) {
-                System.assert(item.contains('Proof of Familial Relationship') || item.contains('Proof of Identity'));
+                System.assert(item.contains('Proof of Familial Relationship') || item.contains('Proof of Identity'), 'Item must contain either "Proof of Familial Relationship" or "Proof of Identity" ');
             }
             Test.stopTest();
         }
     }
     
     @isTest
+    /*method to test GetTranslateMissingIdDocChecklist*/
     static void testGetTranslateMissingIdDocChecklist() {
         // Retrieve the test user
         User usr = [SELECT Id, UserRoleId, Email FROM User WHERE Email = 'standardusr@testorg.com' LIMIT 1];
@@ -315,11 +322,11 @@ public class DocumentCheckListContollerTest {
             
             // Create an instance of the controller and test for each language
             for (Case testCase : testCases) {
-                DocumentCheckListContoller controller = new DocumentCheckListContoller();
-                controller.caseId = testCase.Id;
+                documentCheckListContoller controllerCall = new documentCheckListContoller();
+                controllerCall.caseId = testCase.Id;
                 
                 // Invoke the method
-                List<String> translatedChecklist = controller.getTranslateMissingIdDocChecklist();
+                List<String> translatedChecklist = controllerCall.getTranslateMissingIdDocChecklist();
             }
             
             Test.stopTest();
@@ -327,6 +334,7 @@ public class DocumentCheckListContollerTest {
     }
     
     @isTest
+    /*Method to test RejectedDocumentChecklist*/
     static void testRejectedDocumentChecklist() {
         User usr = [SELECT Id, UserRoleId, Email FROM User WHERE Email = 'standardusr@testorg.com' LIMIT 1];
         System.runAs(usr) {
@@ -334,30 +342,30 @@ public class DocumentCheckListContollerTest {
             
             // Test for Haitian Creole (ht)
             Case caseHt = [SELECT Id FROM Case WHERE Languages__c = 'ht' LIMIT 1];
-            DocumentCheckListContoller handlerHt = new DocumentCheckListContoller();
+            documentCheckListContoller handlerHt = new documentCheckListContoller();
             handlerHt.caseId = caseHt.Id;
             List<String> translatedCheckListHt = handlerHt.RejectedDocumentChecklist;
-            System.assert(translatedCheckListHt.contains('1. Prèv Idantite pou Lisans chofè, sètifika nesans, dosye tribinal, paspò, oswa lòt dokiman nou aksepte.'));
-            System.assert(translatedCheckListHt.contains('2. Prèv Relasyon pou Sètifika nesans ki montre non(yo) paran(yo), sètifika maryaj, papye divòs, papye adopsyon, oswa lòt dokiman yo aksepte.'));
-            System.assert(translatedCheckListHt.contains('3. Prèv Responsablite legal ak/oswa gad pou Dokiman ajans pwoteksyon timoun oswa dosye tribinal, oswa lòt dokiman nou aksepte'));
-            System.assert(translatedCheckListHt.contains('4. Prèv gwosès pou Deklarasyon doktè/enfimyè ou siyen ki verifye gwosès la ak dat akouchman an.'));
+            System.assert(translatedCheckListHt.contains('1. Prèv Idantite pou Lisans chofè, sètifika nesans, dosye tribinal, paspò, oswa lòt dokiman nou aksepte.'), 'Expected translated checklist to contain the required Haitian Creole text.');
+            System.assert(translatedCheckListHt.contains('2. Prèv Relasyon pou Sètifika nesans ki montre non(yo) paran(yo), sètifika maryaj, papye divòs, papye adopsyon, oswa lòt dokiman yo aksepte.'), 'Expected translated checklist to contain the required Haitian Creole text.');
+            System.assert(translatedCheckListHt.contains('3. Prèv Responsablite legal ak/oswa gad pou Dokiman ajans pwoteksyon timoun oswa dosye tribinal, oswa lòt dokiman nou aksepte'), 'Expected translated checklist to contain the required Haitian Creole text.');
+            System.assert(translatedCheckListHt.contains('4. Prèv gwosès pou Deklarasyon doktè/enfimyè ou siyen ki verifye gwosès la ak dat akouchman an.'), 'Expected translated checklist to contain the required Haitian Creole text.');
             
             // Test for Spanish (es)
             Case caseEs = [SELECT Id FROM Case WHERE Languages__c = 'es' LIMIT 1];
-            DocumentCheckListContoller handlerEs = new DocumentCheckListContoller();
+            documentCheckListContoller handlerEs = new documentCheckListContoller();
             handlerEs.caseId = caseEs.Id;
             List<String> translatedCheckListEs = handlerEs.RejectedDocumentChecklist;
             
             
             // Test for European Portuguese (pt_PT)
             Case casePtPt = [SELECT Id FROM Case WHERE Languages__c = 'pt_PT' LIMIT 1];
-            DocumentCheckListContoller handlerPtPt = new DocumentCheckListContoller();
+            documentCheckListContoller handlerPtPt = new documentCheckListContoller();
             handlerPtPt.caseId = casePtPt.Id;
             List<String> translatedCheckListPtPt = handlerPtPt.RejectedDocumentChecklist;
             
             // Test for Brazilian Portuguese (pt_BR)
             Case casePtBr = [SELECT Id FROM Case WHERE Languages__c = 'pt_BR' LIMIT 1];
-            DocumentCheckListContoller handlerPtBr = new DocumentCheckListContoller();
+            documentCheckListContoller handlerPtBr = new documentCheckListContoller();
             handlerPtBr.caseId = casePtBr.Id;
             List<String> translatedCheckListPtBr = handlerPtBr.RejectedDocumentChecklist;
             Test.stopTest();

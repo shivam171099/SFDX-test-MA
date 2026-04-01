@@ -10,8 +10,8 @@ export default class customFileUpload extends omniscriptFile{
         if(this._propSetMap.helpText != null){
             this.helpText = true;
         }
-        var FileNameParse = JSON.stringify(this._propSetMap.remoteOptions);
-        var parsedData = JSON.parse(FileNameParse);
+        const FileNameParse = JSON.stringify(this._propSetMap.remoteOptions);//Pooja: Modified as part of Review now Rule Variables should be declared with "let" or "const"
+        const parsedData = JSON.parse(FileNameParse);
         if(this._propSetMap.remoteOptions.filename) {   
             this.nodeNm = this._propSetMap.remoteOptions.filename + '_Files';
             if(this._jsonData[this.nodeNm]) {  
@@ -32,8 +32,8 @@ export default class customFileUpload extends omniscriptFile{
         this.notifyUploadChange(documentId);
         this.files = this.files.filter(doc => doc.data !== documentId);  
         if(this.nodeNm) { 
-            for (var i = 0; i < this.files.length; i++) {  
-                var fileData =  this.files[i];
+            for (const i = 0; i < this.files.length; i++) {  //Pooja: Modified as part of Review now Rule Variables should be declared with "let" or "const"
+                const fileData =  this.files[i];
                 if(fileData.data === documentId) {
                     this.files.splice(i,1);
                 }
@@ -68,8 +68,8 @@ export default class customFileUpload extends omniscriptFile{
             let options = {  month: "numeric",day: "numeric",year: "numeric",   hour: "2-digit", minute: "2-digit"  };  
             // var uploadedFile = {"filename":fileData.name,"deleteLabel":"Delete" + fileData.name,"data":fileData.documentId,"vId":fileData.contentVersionId,"isFileUploaded":false,"UploadedOn":date.toLocaleTimeString("en-us", options)};
             //var uploadedFile = {"filename":this._propSetMap.remoteOptions.filename+'.pdf',"deleteLabel":"Delete" + this._propSetMap.remoteOptions.filename+'.pdf',"data":fileData.documentId,"vId":fileData.contentVersionId,"isFileUploaded":false,"UploadedOn":date.toLocaleTimeString("en-us", options)};
-            var fileData = Array.from(event.detail.files);
-            var uploadedFile = [];
+            const fileData = Array.from(event.detail.files);//Pooja: Modified as part of Review now Rule Variables should be declared with "let" or "const"
+            const uploadedFile = [];
             fileData.forEach(element => {            
                     uploadedFile.push({
                         "filename": element.name,
