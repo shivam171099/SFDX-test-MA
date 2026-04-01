@@ -2,4 +2,7 @@
 <design:attribute name="isCaseStatus" label="Case Status" />
     <design:attribute name="firstName" label="Case Number" />
     <design:attribute name="lastName" label="Last Name" />
+    <design:attribute name="hardshipCheck" label="Hardship" />
+    <design:attribute name="ADAnexus" label="ADA Nexus" />
+    <design:attribute name="extraordinaryCircumstancesWaiver" label="Extraordinary Circumstances Waiver" />
 </design:component>
