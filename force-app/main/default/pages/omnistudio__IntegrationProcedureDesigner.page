@@ -7,6 +7,7 @@
            extensions="omnistudio.OmniScriptHomeController,omnistudio.DRMapperControllerFoundation,omnistudio.DRDataPackRunnerController"
            language="{!$CurrentPage.parameters.LanguageCode}"
            action="{!checkIfIpDesignerThisIsFirstInstalledPackage}">
+    <apex:slds />
     <script src="{!URLFOR($Resource.jsforce_1_7, '/jsforce-core.min.js')}"></script>
     <script src="{!URLFOR($Resource.jsforce_1_7, '/jsforce-api-metadata.min.js')}"></script>
     <script src="{!URLFOR($Resource.jsforce_1_7, '/jszip.min.js')}"></script>
@@ -20,12 +21,68 @@
         window.industryPkgNSPrefix = '{!industryPkgNSPrefix}';
         window.showLegacyOmniStudioUi = {!JSENCODE(IF(showLegacyOmniStudioUi, "true", "false"))};
     </script>
+     <div id="modal" class="slds-modal slds-modal_medium slds-fade-in-open" style="display: none;">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h1 class="slds-modal__title slds-hyphenate">
+                    Managed Package Designer Disabled
+                </h1>
+            </header>
+            <div class="slds-modal__content">
+                <div class="slds-p-around_medium slds-text-longform">
+                    {!$label.RedirectMessageCoreUpdatedComponent}
+                    <a href="#" id="redirectLink">{!$label.StandardDesigner}</a>
+                </div>
+                <div class="slds-p-around_medium slds-text-longform">
+                    {!$label.PostLinkCoreUpdatedComponent}
+                </div>
+                <div class="slds-p-around_medium slds-text-longform">
+                    {!$label.NoteCoreUpdatedComponent}
+                </div>
+            </div>
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_brand" onclick="closeModal()">Close tab</button>
+            </footer>
+        </div>
+    </div>
+    <div id="backdrop" class="slds-backdrop" style="display: none;"></div>
     <script>
         var isCoreEnabled = {!isCoreEnabled};
-        if (isCoreEnabled) {
-            var key = "{!key}"
-            var url = {!isFileBased}? "/builder_industries_interaction_rule/industriesBuilder.app?recordId="+ key: "/builder_industries_interaction_rule/industriesBuilder.app?fileType=IntegrationProcedure&fileName="+ key;
-            window.location.href = url;
+        var IsManagedUsingStdDesigner = {!IsManagedUsingStdDesigner};
+
+        if (isCoreEnabled || IsManagedUsingStdDesigner) {
+            showModal();
+        }
+
+        function showModal() {
+            var isCoreEnabledcc = {!isCoreEnabled};
+            document.addEventListener("DOMContentLoaded", function () {
+                var showPackageDesignerDiv = document.getElementById("showPackageDesigner");
+                if (showPackageDesignerDiv) {
+                    showPackageDesignerDiv.style.display = isCoreEnabledcc ? "none" : "block";
+                }
+            });
+            document.getElementById('modal').style.display = 'block';
+            document.getElementById('backdrop').style.display = 'block';
+            document.getElementById('modal').classList.add('slds-fade-in-open');
+            document.getElementById('backdrop').classList.add('slds-backdrop_open');
+            document.getElementById("redirectLink").href = getRedirectUrl();
+        }
+
+        function getRedirectUrl() {
+            var key = "{!JSENCODE(key)}";
+            return {!isFileBased}? "/builder_industries_interaction_rule/industriesBuilder.app?recordId="+ key: "/builder_industries_interaction_rule/industriesBuilder.app?fileType=IntegrationProcedure&fileName="+ key;       
+        }
+
+        function closeModal() {
+            if (typeof sforce !== 'undefined' && sforce.console && sforce.console.isInConsole()) {
+                sforce.console.getEnclosingTabId(function(result) {
+                    sforce.console.closeTab(result.id);
+                });
+            } else {
+                document.getElementById('modal').style.display = 'none';
+                document.getElementById('backdrop').style.display = 'none';
+            }
         }
     </script>
     <script src="{!URLFOR($Resource.vlocity_core_assets, '/latest/vlocity_core_assets.js')}"></script>
@@ -64,7 +121,7 @@
         })();
     </script>
     <div class="via-slds"></div>
-    <div class="vloc-body ng-cloak {!$User.UIThemeDisplayed}"
+    <div class="vloc-body ng-cloak {!$User.UIThemeDisplayed}" id="showPackageDesigner"
          ng-app="omniscriptDesigner"
          ng-controller="omniscriptDesignerController"
          dir="ltr">
@@ -573,7 +630,11 @@
             IntProcQueueableChainableHeapSizeLimitTooltip: '{!JSENCODE($Label.IntProcQueueableChainableHeapSizeLimitTooltip)}',
             IntProcQueueableChainableCpuLimitTooltip: '{!JSENCODE($Label.IntProcQueueableChainableCpuLimitTooltip)}',
             IntProcChainableActualTimeLimit: '{!JSENCODE($Label.IntProcChainableActualTimeLimit)}',
-            IntProcAssertAction: '{!JSENCODE($Label.IntProcAssertAction)}'
+            IntProcAssertAction: '{!JSENCODE($Label.IntProcAssertAction)}',
+            RedirectMessageCoreUpdatedComponent: '{!JSENCODE($Label.RedirectMessageCoreUpdatedComponent)}',
+            StandardDesigner: '{!JSENCODE($Label.StandardDesigner)}',
+            PostLinkCoreUpdatedComponent: '{!JSENCODE($Label.PostLinkCoreUpdatedComponent)}',
+            NoteCoreUpdatedComponent: '{!JSENCODE($Label.NoteCoreUpdatedComponent)}'
         };
     /* END_VLOC_I18N */
     </script>

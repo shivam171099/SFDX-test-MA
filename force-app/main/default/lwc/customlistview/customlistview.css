@@ -1,0 +1,15 @@
+.custom-combobox {
+    width: 400px;
+    font-size: 16px;
+}
+
+.custom-datatable {
+    margin-top: 1rem;
+}
+
+.no-records-message {
+    padding: 1rem;
+    text-align: center;
+    color: #999;
+    font-style: italic;
+}

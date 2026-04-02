@@ -4,7 +4,6 @@ public with sharing class BatchDuplicateHappyFix implements Database.Batchable<s
      }
   
      public void execute(Database.BatchableContext BC, List<Contact> scope){
-        System.debug('scope >> ' + scope.size());
         List<Contact> lstContactToUpdate = new List<Contact>();
        for(Contact varContact : scope){
         varContact.OtherState = varContact.MailingState;

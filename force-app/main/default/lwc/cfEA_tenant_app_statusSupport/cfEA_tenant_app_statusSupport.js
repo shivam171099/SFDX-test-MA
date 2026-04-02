@@ -28,16 +28,29 @@ import { FlexCardMixin } from "omnistudio/flexCardMixin";
                   }
               @track record;
               
-              @track Label={Flex_Case_Type:"Case Type",
+              @track Label={EA_FlexCaseNumber:"EA Case #:",
+        EA_ExpectedTESIReturnDate:"Expected TESI Return Date",
+        EA_TESIReturn:"TESI Return",
+        EA_TESIExtension:"TESI Extension",
+        EA_TESI_Number:"TESI Number",
+        EA_AppealDocketNumber:"Docket Number",
         EA_OriginalApplicationNumber:"Original Application Number",
         Flex_Appeal_Number:"Appeal Number",
         EA_Flex_ApplicantName:"Applicant Name",
+        Flex_Case_Type:"Case Type",
+        EA_RequestHardshipReconsideration:"Request Hardship Reconsideration",
+        EA_Hardshipwaiverrequest:"Request Hardship Waiver",
+        EA_TESIButton:"Request TESI",
+        EA_RequestTransfer:"Request Transfer",
         RequestReconsideration:"Request Reconsideration for Reasonable Accommodation",
+        EA_RequestInspection:"Submit Complaint",
         EA_Upload_Reasonable_Accommodation_Docs:"Upload Reasonable Accommodation Docs",
+        EA_AddReasonableAccommodationRequestButtonFlexCard:"Add Reasonable Accommodation Request",
         CaseSummary:"Case Summary",
         EA_Appeal:"Appeal",
         Flex_Withdraw:"Withdraw",
         Flex_Edit:"Edit",
+        EA_Add_Remove_Family_Members:"Add / Remove Family Members",
         Flex_Case_Number:"Case Number"
         };
               pubsubEvent = [];

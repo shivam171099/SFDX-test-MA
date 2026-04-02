@@ -14,7 +14,7 @@ public with sharing class MetadataMapperSimple extends MetadataMapperDefault {
 
   private String csFieldName;
   private String mdtFieldName;
-
+	// Constructor method
   public MetadataMapperSimple() {
     super();
   }
@@ -67,7 +67,6 @@ public with sharing class MetadataMapperSimple extends MetadataMapperDefault {
 
     }
     catch (Exception e) {
-      System.debug('MetadataMapperSimple.Error Message=' + e.getMessage());
       throw e;
     }
   }
@@ -84,7 +83,7 @@ public with sharing class MetadataMapperSimple extends MetadataMapperDefault {
   public override boolean validate(){
     return true;
   }
-
+// Method to  map source Target
   public override void mapSourceTarget() {
     Map<String, String> csToMDT_fieldMapping = mappingInfo.getCSToMDT_fieldMapping();
     csToMDT_fieldMapping.put(csFieldName, mdtFieldName);

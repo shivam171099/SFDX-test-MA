@@ -7,10 +7,15 @@ public with sharing class MyProfilePageController {
     private User user;
     private boolean isEdit = false;
 
+    //returns user
     public User getUser() {
         return user;
     }
 
+    /*
+     * get running user info
+     * If user is guest user then throws exception
+	*/
     public MyProfilePageController() {
         user = [SELECT id, email, username, usertype, communitynickname, timezonesidkey, languagelocalekey, firstname, lastname, phone, title,
                 street, city, country, postalcode, state, localesidkey, mobilephone, extension, fax, contact.email
@@ -22,14 +27,17 @@ public with sharing class MyProfilePageController {
         }
     }
 
+    // retuns isEdit true or flase
     public Boolean getIsEdit() {
         return isEdit;
     }
 
+    //assign isEdit to true
     public void edit() {
         isEdit=true;
     }
 
+	//Save the user record and makes isEdit to false
     public void save() {
         try {
             if(Schema.sObjectType.user.isUpdateable()){
@@ -41,10 +49,12 @@ public with sharing class MyProfilePageController {
         }
     }
 
+    //Navigates changepassword VF Page
     public PageReference changePassword() {
         return Page.ChangePassword;
     }
 
+    //Invokes when clicked in Cancel and makes isEdit to false
     public void cancel() {
         isEdit=false;
         user = [SELECT id, email, username, communitynickname, timezonesidkey, languagelocalekey, firstname, lastname, phone, title,

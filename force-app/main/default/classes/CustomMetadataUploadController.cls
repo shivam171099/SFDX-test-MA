@@ -18,6 +18,7 @@ public class CustomMetadataUploadController {
     public List<SelectOption> cmdTypes{public get;set;}
     public List<String> fieldNamesForDisplay{public get;set;}
     
+    //Constructor which invokes loadCustomMetadataMetadata method
     public CustomMetadataUploadController() {
         showRecordsTable = false;
         loadCustomMetadataMetadata();
@@ -45,6 +46,7 @@ public class CustomMetadataUploadController {
         }
     }
     
+    //Method to upsert custom metadata records
     public PageReference upsertCustomMetadata() {
         ApexPages.getMessages().clear();
         showRecordsTable = false;
@@ -86,6 +88,7 @@ public class CustomMetadataUploadController {
         return null;
     }
     
+    //Method to import CSV File
     public void importCSVFileAndCreateUpdateCmdRecords(){
         List<List<String>> fields;
         try{ 
@@ -145,6 +148,7 @@ public class CustomMetadataUploadController {
         }
     }
     
+    //Method to check Header is valid or not
     private boolean isHeaderValid(Set<String> fieldNamesInHeader, String selectedType) {
         //label or devName - atleast one of the two must be specified
         if(!fieldNamesInHeader.contains(AppConstants.DEV_NAME_ATTRIBUTE) && !fieldNamesInHeader.contains(AppConstants.LABEL_ATTRIBUTE)) {
@@ -199,6 +203,7 @@ public class CustomMetadataUploadController {
         this.csvFileBody = file;
     }
     
+    //for tests
     public void setSelectedTypeForTest(String selectedType) {
         this.selectedType = selectedType;
     }

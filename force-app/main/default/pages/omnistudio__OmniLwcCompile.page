@@ -46,6 +46,7 @@
             const OMNISCRIPT_ID = '{!JSENCODE($CurrentPage.parameters.id)}';
             const POST_MESSAGE_ENABLED = '{!JSENCODE($CurrentPage.parameters.postmessage)}' === 'true';
             const POST_MESSAGE_KEY = '{!JSENCODE($CurrentPage.parameters.postmessagekey)}';
+            const DEPLOYBULK = '{!JSENCODE($CurrentPage.parameters.deploybulk)}' === 'true';
 
             window.IsFoundation = {!JSENCODE(IF(isFoundation, "true", "false"))};
             window.IsStandardRuntime = {!JSENCODE(IF(isStandardRuntime, "true", "false"))};
@@ -108,7 +109,19 @@
                                     subType = OmniScriptJson.{!namespace}__SubType__c,
                                     lang = OmniScriptJson.{!namespace}__Language__c;
                                 resources?.push({name:"package.xml", source: compilerService.getZipFileMetadata()});
-                                return bpService.deployResources(resources);
+                                if(!DEPLOYBULK){
+                                    return bpService.deployResources(resources);
+                                }
+                                sessionStorage.clear();
+                                const existingResources = {};
+                                resources.forEach(resource => {
+                                    const fileName = resource.name || resource.fileName || 'unnamed';
+                                    existingResources[fileName] = resource.source;
+                                });
+                                
+                                sessionStorage.setItem('bulkAllResources', JSON.stringify(existingResources));
+                                
+                                return Promise.resolve();
                             })
                             .then(() => {
                                 setMessage('DONE');

@@ -1,5 +1,6 @@
+// batch class to update total benefit on paymant records
 global class UpdateTotalBenefitBatch implements Database.Batchable<sObject> {
-    
+    // Start method to query records for operation.
     global Database.QueryLocator start(Database.BatchableContext BC) {
         String query; 
         //string LOIcaseId ='5003R000009dpnQQAQ';
@@ -11,7 +12,7 @@ global class UpdateTotalBenefitBatch implements Database.Batchable<sObject> {
         }
         return Database.getQueryLocator(query);
     }
-    
+    // Execute method to handle logic to update payment records with total benefit.
     global void execute(Database.BatchableContext BC, List<Case> cases) {
         List<Case> updateCases = new List<Case>();
         for (Case c : cases) {
@@ -28,7 +29,7 @@ global class UpdateTotalBenefitBatch implements Database.Batchable<sObject> {
         }
        update updateCases;
     }
-    
+    // Finish method to handle post execution logics
     global void finish(Database.BatchableContext BC) {
         // Add any post-processing logic here
     }

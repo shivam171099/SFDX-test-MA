@@ -1,5 +1,5 @@
 <apex:page sidebar="false" controller="OB_Archiver.HomePageController">
-    
+
     <apex:stylesheet value="{!URLFOR($Resource.OB_Archiver__OwnBackup_Archive, 'styles/slds_popover.min.css')}" />
     <apex:includeLightning />
     <div id="lightning"/>
@@ -21,7 +21,7 @@
                     subtree: true,
                     attributeOldValue: true,
                     characterDataOldValue: true
-                
+
             });
         }
         let prefixForComponent = "{!prefixForComponent}"

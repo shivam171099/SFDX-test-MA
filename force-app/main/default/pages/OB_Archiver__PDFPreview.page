@@ -10,7 +10,7 @@
         const parentObjectName = "{!JSENCODE($CurrentPage.parameters.parent_object_name)}";
         const componentPrefix = "{!prefixForComponent}";
         const communityPath =  "{!JSENCODE($CurrentPage.parameters.communityPath)}";
-   
+
         $Lightning.use(componentPrefix+":PDF", function() {
             $Lightning.createComponent(componentPrefix+":pdfViewerForFilesComponent",
                 {"sfId" : sfId,

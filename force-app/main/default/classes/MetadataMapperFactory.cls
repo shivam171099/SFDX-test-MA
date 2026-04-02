@@ -6,7 +6,7 @@
  */
 
 public with sharing class MetadataMapperFactory {
-
+// helper method.
   public static MetadataMapperDefault getMapper(MetadataMapperType mt) {
     MetadataMapperDefault mapper = null;
     if(mt == MetadataMapperType.ASIS) {

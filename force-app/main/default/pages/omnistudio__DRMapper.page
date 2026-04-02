@@ -23,14 +23,162 @@
     <script type="text/javascript">
       window.industryPkgNSPrefix = '{!industryPkgNSPrefix}';
     </script>
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 9000;
+            padding: 1rem;
+        }
+        
+        .modal.open {
+            display: block;
+        }
+        
+        .modal-container {
+            position: relative;
+            background: white;
+            border-radius: 0.25rem;
+            max-width: 70rem;
+            max-width: 79%; 
+            margin: 0 auto;
+            margin-top: 5%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .modal-header {
+            padding: 1rem;
+            border-bottom: 1px solid #dddbda;
+            background-color: #f3f3f3;
+            text-align: center; 
+        }
+        
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin: 0; 
+        }
+        
+        .modal-content {
+            padding: 1rem;
+        }
+        
+        .content-section {
+            margin: 1rem;
+            line-height: 1.5;
+        }
+        
+        .modal-footer {
+            padding: 0.75rem;
+            border-top: 1px solid #dddbda;
+            text-align: right;
+            background-color: #f3f3f3; 
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            border: 1px solid transparent;
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+        
+        .btn-brand {
+            background-color: #0070d2;
+            color: white;
+        }
+        
+        .btn-brand:hover {
+            background-color: #005fb2;
+        }
+        
+        .backdrop {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 8000;
+            display: none;
+        }
+        
+        .backdrop.open {
+            display: block;
+        }
+    </style>
+    <div id="modal" class="modal">
+        <div class="modal-container">
+            <header class="modal-header">
+                <h1 class="modal-title">
+                    Managed Package Designer Disabled
+                </h1>
+            </header>
+            <div class="modal-content">
+                <div class="content-section" style="white-space: nowrap;">
+                    {!$label.RedirectMessageCoreUpdatedComponent}
+                    <a href="#" id="redirectLink">{!$label.StandardDesigner}</a>
+                </div>
+                <div class="content-section" style="white-space: nowrap;">
+                    {!$label.PostLinkCoreUpdatedComponent}
+                </div>
+                <div class="content-section" style="white-space: nowrap;">
+                    {!$label.NoteCoreUpdatedComponent}
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <button class="btn btn-brand" onclick="closeModal()">Close tab</button>
+            </footer>
+        </div>
+    </div>
+    <div id="backdrop" class="backdrop"></div>
     <script type="text/javascript">
-    var coreEnabled = {!coreEnabled};
-      if (coreEnabled) {
-        var key = "{!key}"
-        var url = {!isFileBased}? "/builder_omnistudio/omnistudioBuilder.app?type=dataraptor&name="+ key: "/builder_omnistudio/omnistudioBuilder.app?type=dataraptor&id="+ key;
-        window.location.href = url;
-      }
+        var isCoreEnabled = {!coreEnabled};
+        var IsManagedUsingStdDesigner = {!managedUsingStdDesigner};
+
+        if (isCoreEnabled || IsManagedUsingStdDesigner) {
+            showModal();
+        }
+
+        function showModal() {
+            var isCoreEnabledcc = {!coreEnabled};
+            document.addEventListener("DOMContentLoaded", function () {
+                var showPackageDesignerDiv = document.getElementById("showPackageDesigner");
+                if (showPackageDesignerDiv) {
+                    showPackageDesignerDiv.style.display = isCoreEnabledcc ? "none" : "block";
+                }
+            });
+            
+            document.getElementById('modal').classList.add('open');
+            document.getElementById('backdrop').classList.add('open');
+            document.getElementById("redirectLink").href = getRedirectUrl();
+        }
+
+        function getRedirectUrl() {
+            var key = "{!key}";
+            var isFileBased = {!isFileBased};
+            var type = "DataRaptor";
+            return isFileBased
+                ? "/builder_omnistudio/omnistudioBuilder.app?type=dataraptor&name=" + encodeURIComponent(key)
+                : "/builder_omnistudio/omnistudioBuilder.app?type=dataraptor&id=" + encodeURIComponent(key);
+        }
+
+        function closeModal() {
+            if (typeof sforce !== 'undefined' && sforce.console && sforce.console.isInConsole()) {
+                sforce.console.getEnclosingTabId(function(result) {
+                    sforce.console.closeTab(result.id);
+                });
+            } else {
+                document.getElementById('modal').classList.remove('open');
+                document.getElementById('backdrop').classList.remove('open');
+            }
+        }
     </script>
+
   </head>
   <style>
     body {
@@ -65,7 +213,7 @@
   </script>
 
   <body xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-    <div class="via-slds {!$User.UIThemeDisplayed}">
+    <div class="via-slds {!$User.UIThemeDisplayed}" id="showPackageDesigner">
       <div class="slds-grid slds-grid--frame">
         <div ng-app="drmapper" class="slds-col slds-grid slds-grid--vertical slds-grid--vertical-stretch" ng-controller="drmapper as vm"
           style="max-width: 100%;">
@@ -104,5 +252,4 @@
         .value('attributesJson', JSON.parse("{!JSENCODE(attributesJson)}"));
     </script>
   </body>
-
 </apex:page>

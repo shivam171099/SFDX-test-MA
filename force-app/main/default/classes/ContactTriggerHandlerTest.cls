@@ -1,11 +1,11 @@
 @isTest
+/*Class to test ContactTriggerHandler*/
 public with sharing class ContactTriggerHandlerTest {
 
     @TestSetup
-    static void makeData(){
-
+    /*setup method to validate ContactTriggerHandler*/
+    static void makeData(){        
         List<Contact> lstContact = new List<Contact>();
-
         Contact varContact = new Contact();
         varContact.FirstName = 'firstName';
         varContact.LastName = 'lastname';
@@ -53,9 +53,27 @@ public with sharing class ContactTriggerHandlerTest {
     }
 
     @isTest
+    /*method to test populateOtherAddress*/
     public static void populateOtherAddressTest(){
         Contact varContact = [SELECT Id FROM Contact WHERE FirstName = 'firstName' LIMIT 1];
-
+		 UserRole adminRole = [Select Id From UserRole Where Name = 'Admin' Limit 1];
+        String uniqueUserName = 'standarduserdel23' + DateTime.now().getTime() + '@testorg.com';
+        Profile prof = [SELECT Id FROM Profile WHERE Name='System Administrator'];
+        User testUser = new User(Alias = 'standt', 
+                                 Email='standardusr@testorg.com',
+                                 UserRoleId = adminRole.Id,
+                                 EmailEncodingKey='UTF-8', 
+                                 LastName='Testing', 
+                                 LanguageLocaleKey='en_US',
+                                 LocaleSidKey='en_US', 
+                                 ProfileId = prof.Id,
+                                 DigestFrequency='D',
+                                 TimeZoneSidKey='America/Los_Angeles',
+                                 UserName=uniqueUserName
+                                );
+        insert testUser;
+        
+        System.runAs(testUser) {
         Test.startTest();
             varContact.FirstName = 'firstName2';
             update varContact;
@@ -67,5 +85,6 @@ public with sharing class ContactTriggerHandlerTest {
         Assert.areNotEqual(varContactToCheck.OtherCountry, null, 'OtherCountry changed.');
         Assert.areNotEqual(varContactToCheck.OtherPostalCode, null, 'OtherPostalCode changed.');
         Assert.areNotEqual(varContactToCheck.OtherStreet, null, 'OtherStreet changed.');
+        }
     }
 }

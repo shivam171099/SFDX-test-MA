@@ -1,16 +1,20 @@
-global class reprocessMHDTAFailures implements Database.Batchable<sObject>, Database.Stateful{
+// Batch to update verification status from MH/DTA on case
+global class ReprocessMHDTAFailures implements Database.Batchable<sObject>, Database.Stateful{
     
     private String queryParameter;
     
-    public reprocessMHDTAFailures(String queryParam) {
+    // Constructor method
+    public ReprocessMHDTAFailures(String queryParam) {
         queryParameter = queryParam;
     }
     
+    // Start method to query reocrds.
     global Database.QueryLocator start(Database.BatchableContext BC) {
         String query = 'Select Id, Verification_Status__c, MH_DTA__c, Renters_Contact__c,Renters_Contact__r.FirstName, Renters_Contact__r.LastName, Renters_Contact__r.Birthdate, Renters_Contact__r.MailingStreet, Renters_Contact__r.MailingCity, Renters_Contact__r.MailingState, Renters_Contact__r.MailingPostalCode,(Select Id, FirstName, LastName, Birthdate, Age__c, Do_Not_Have_SSN__c,SSN__c, Contact_Gender__c,Relationship__c, Race__c,Ethnicity__c, Contact_Type__c from Contacts__r where Relationship__c != \'\' and Is_HOH__c != true) from Case where ' + queryParameter;
         return Database.getQueryLocator(query);
     }
     
+    //Execute method to handle the logic.
     global void execute(Database.BatchableContext BC, List<Case> caseList) {
         List<Case> updateCaseList = new List<Case>();
         
@@ -140,15 +144,17 @@ global class reprocessMHDTAFailures implements Database.Batchable<sObject>, Data
                         }
                     }
                 }
-                
-                if(validresponse != true){
+                // Mahesh Review Now: Removed Useless True condition
+                if(!validresponse){
                     VerificationStatus = 'Not Verified';
                     FAILURE_REASON = '';
                 }
-                else if(validresponse == true && verificationTag != true){
+                // Mahesh Review Now: Removed Useless True condition
+                else if(validresponse && !verificationTag){
                     VerificationStatus = 'Not Verified';
                 }
-                else if(validresponse == true && verificationTag == true && VerificationStatus != 'Verified by Automated Service - Green' && !allStatus.contains('Verified')){
+                // Mahesh Review Now: Removed Useless True condition
+                else if(validresponse && verificationTag && VerificationStatus != 'Verified by Automated Service - Green' && !allStatus.contains('Verified')){
                     VerificationStatus = 'Rejected by Automated Service';
                     FAILURE_REASON = '';
                 }
@@ -168,10 +174,11 @@ global class reprocessMHDTAFailures implements Database.Batchable<sObject>, Data
             }    
         } 
         catch(Exception e) {
-            System.debug(e);
+            CreateLogMessage.logMessageRecord('ReprocessMHDTAFailures', 'Execute', e.getMessage() + '>>Line No.' + e.getLineNumber(), 'ERROR');
         } 
     }  
     
+    // Finish method to hangle post executions logic.
     global void finish(Database.BatchableContext BC) {
     }
 }

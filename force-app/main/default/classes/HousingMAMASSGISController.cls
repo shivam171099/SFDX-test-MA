@@ -1,14 +1,25 @@
+/*------------------------------------------------------------------------------------------------------------------------------
+* @NAME         :  HousingMAMASSGISController
+* @DESCRIPTION  :  
+* @AUTHOR       :  Salesforce Admin1
+* @DATE         : 10/27/2022
+* MODIFICATION LOG:
+* DEVELOPER                   DATE                         DESCRIPTION
+* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ ------------------Added as part of review now fix:Sunitha 
+*/
 global with sharing class HousingMAMASSGISController implements omnistudio.VlocityOpenInterface,Callable  {
-    public static String  classname ='HousingMAMASSGISController';
-    public static String errorType ='Error';
-    public static String message ='Success';
+    ////added final keyword as part of Review Now fix
+    public static final String  classname ='HousingMAMASSGISController';
+    public static final String errorType ='Error';
+    public static final String message ='Success';
     //DHC-300 Property Information
-    public static String geoAddress = 'confirmaddress'; //'GeoAddress';
-    public static String address = 'SaveStreet'; // 'Address';
-    public static String city = 'SaveCity';   //'City';
-    public static String state = 'SaveState' ;  //'State';
-    public static String zip = 'SelectedZip'; //'Zip';
-    
+    public static final String geoAddress = 'confirmaddress'; //'GeoAddress';
+    public static final String address = 'SaveStreet'; // 'Address';
+    public static final String city = 'SaveCity';   //'City';
+    public static final String state = 'SaveState' ;  //'State';
+    public static final String zip = 'SelectedZip'; //'Zip';
+     /*Invokes the method based on parameters - Added as part of review now fix:Sunitha */
     Public Object call(String action, Map<String, Object> args) {
 
     Map<String, Object> input = (Map<String, Object>)args.get('input');
@@ -17,7 +28,7 @@ global with sharing class HousingMAMASSGISController implements omnistudio.Vloci
 
     return invokeMethod(action, input, output, options);
     }
-    
+      /*Calls the housingMAMassGISServiceCall Method- Added as part of review now fix:Sunitha */
     public Boolean invokeMethod(String methodName, Map<String,Object> input, Map<String,Object> output, Map<String,Object> options) {
         if(methodName.equals('housingMAMassGISServiceCall')) { 
             try{
@@ -29,7 +40,7 @@ global with sharing class HousingMAMASSGISController implements omnistudio.Vloci
         return true;
     }   
     
-  
+    /*Logic to handle housingMAMassGISServiceCall- Added as part of review now fix:Sunitha */
     public static void housingMAMassGISServiceCall(Map<String,Object> input, Map<String,Object> output, Map<String,Object> options) {
         Map<String,Object> GeoAddress = (Map<String,Object>) input.get(geoAddress);  
         
@@ -43,7 +54,7 @@ global with sharing class HousingMAMASSGISController implements omnistudio.Vloci
       
         HousingMAMassGISService instance = new HousingMAMassGISService();
         HousingMAMassGISService.MassGISCustomGeocodeServiceSoap instance2 = new HousingMAMassGISService.MassGISCustomGeocodeServiceSoap();
-        HousingMAMassGISService.GeocodedAddress GeoAddressResult = instance2.GeocodeAddress(Address,City,State,Zip);
+        HousingMAMassGISService.GeocodedAddress GeoAddressResult = instance2.geocodeAddress(Address,City,State,Zip);
         
         String MatchedAddress = GeoAddressResult.MatchedAddress;
         output.put('MatchedAddress', MatchedAddress);
@@ -53,6 +64,7 @@ global with sharing class HousingMAMASSGISController implements omnistudio.Vloci
         output.put('MatchedOwnerAddress', OwnerAddress);
         String Score = GeoAddressResult.Score;
         output.put('MatchedScore', Score);
+        
             
         }
     

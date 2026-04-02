@@ -16,6 +16,7 @@ public virtual with sharing class MetadataMapperDefault implements MetadataMappe
   protected MetadataMappingInfo mappingInfo;
   private List<String> srcFieldNames;
 
+  //Constructor
   public MetadataMapperDefault() {
     this.mappingInfo = new MetadataMappingInfo();
   }
@@ -106,6 +107,7 @@ public virtual with sharing class MetadataMapperDefault implements MetadataMappe
     }
   }
 
+   //Returns mappingInfo
   public MetadataMappingInfo getMappingInfo() {
     return mappingInfo;
   }

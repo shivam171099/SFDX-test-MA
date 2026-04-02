@@ -89,6 +89,10 @@ global class DocumentTemplateDisplayController {
         return null;
     }
     @RemoteAction
+    global static List<Object> getAllCloneableTemplatesWithoutSections(Map<String,String> inputMap) {
+        return null;
+    }
+    @RemoteAction
     global static List<Object> getAllCloneableTemplates(Map<String,String> inputMap) {
         return null;
     }

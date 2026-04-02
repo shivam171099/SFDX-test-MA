@@ -1,0 +1,51 @@
+.slds-modal__container{
+	max-width: 50rem !important;
+	width: 100% !important;
+	z-index: 9002 !important;
+	position: relative;
+	pointer-events: auto;
+}
+
+.slds-backdrop {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	background: rgba(126, 140, 153, 0.8) !important;
+	z-index: 9000 !important;
+	pointer-events: auto;
+}
+
+.slds-modal {
+	position: fixed !important;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 9001 !important;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	pointer-events: auto !important;
+}
+
+.slds-modal.slds-fade-in-open {
+	pointer-events: auto !important;
+}
+
+.slds-modal__content {
+	pointer-events: auto !important;
+}
+
+.slds-modal__header {
+	pointer-events: auto !important;
+}
+
+.slds-modal__footer {
+	pointer-events: auto !important;
+}
+
+.create-note-button {
+	margin: 10px;
+}

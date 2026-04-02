@@ -28,7 +28,19 @@ import { FlexCardMixin } from "omnistudio/flexCardMixin";
                   }
               @track record;
               
-              
+              @track Label={Flex_Case_Number:"Case Number",
+        Flex_Appeal:"Request Administrative Review/Appeal",
+        Flex_Payment_Summary:"Payment Summary",
+        Flex_Edit:"Edit",
+        Flex_Withdraw:"Withdraw",
+        ViewCaseSummary:"View Case Summary",
+        Flex_Upload_Documents:"Upload Documents",
+        Flex_Apply_For_Assistance:"Apply For Assistance",
+        Flex_Case_Type:"Case Type",
+        Flex_Case_SubType:"Sub Status",
+        Flex_Rental_Property:"Rental Property",
+        Flex_Appeal_Number:"Appeal Number"
+        };
               pubsubEvent = [];
               customEvent = [];
               
@@ -39,7 +51,10 @@ import { FlexCardMixin } from "omnistudio/flexCardMixin";
                 data.Session = {} //reinitialize on reload
                 
                 
-                
+                this.customLabels = this.Label;
+                      
+                          this.fetchUpdatedCustomLabels();
+                      
                 this.setDefinition(data);
  this.registerEvents();
                 

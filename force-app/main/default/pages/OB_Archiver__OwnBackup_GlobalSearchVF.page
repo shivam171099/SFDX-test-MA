@@ -35,7 +35,7 @@
                     subtree: true,
                     attributeOldValue: true,
                     characterDataOldValue: true
-                
+
             });
         }
         let prefixForComponent = "{!prefixForComponent}"

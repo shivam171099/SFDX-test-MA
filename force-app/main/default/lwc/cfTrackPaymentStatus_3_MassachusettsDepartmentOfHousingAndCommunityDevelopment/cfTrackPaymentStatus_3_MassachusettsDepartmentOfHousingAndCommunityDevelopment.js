@@ -22,7 +22,21 @@ import { FlexCardMixin } from "omnistudio/flexCardMixin";
               
               @track record;
               
-              
+              @track Label={Payment_Summary:"Payment Summary",
+        Payment_Details:"Payment Details",
+        Application_Number:"Application Number",
+        Tenant_Name:"Tenant Name",
+        PaymentDate:"Payment Date",
+        Payment_Method:"Payment Method",
+        PaymentMethodNickname:"Payment Method Nickname",
+        ACHAccountNumber:"ACH Account Number",
+        Payment_Amount:"Payment Amount",
+        Payment_Status:"Payment Status",
+        Payment_Type:"Payment Type",
+        Payment_Number:"Payment Number",
+        RAA:"RAA",
+        Done:"Done"
+        };
               pubsubEvent = [];
               customEvent = [];
               
@@ -33,7 +47,10 @@ import { FlexCardMixin } from "omnistudio/flexCardMixin";
                 data.Session = {} //reinitialize on reload
                 
                 
-                
+                this.customLabels = this.Label;
+                      
+                          this.fetchUpdatedCustomLabels();
+                      
                 this.setDefinition(data);
  this.registerEvents();
                 

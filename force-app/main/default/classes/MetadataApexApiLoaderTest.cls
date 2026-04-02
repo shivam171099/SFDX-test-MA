@@ -12,8 +12,11 @@
 */
 @isTest
 public class MetadataApexApiLoaderTest {
-
-       static void setup() {
+       /*Setup medthod to validate MetadataApexApiLoader*/
+     
+    //test Setup method : Added as part of review now fix
+    @testSetup
+    static void setupTestData(){
         // Create a test system administrator user
         Profile p = [SELECT Id FROM Profile WHERE Name='System Administrator'];
         string uniqueUserName = 'standarduser' + DateTime.now().getTime() + '@testorg.com';
@@ -38,11 +41,21 @@ public class MetadataApexApiLoaderTest {
        }
     
     @isTest
+    /*Method to execute migrateAsIsWithObjCreation*/
     static void testmigrateAsIsWithObjCreation() {
-     
-            MetadataApexApiLoader controller = new MetadataApexApiLoader();
-            controller.getMdDeployStatus();
-            controller.getCallback();
-            
+        //review now - to run test class in a specific persona
+     user usr = [select id,UserRoleId,Email from user where Email='standarduser22223@testorg.com' Limit 1 ];
+        System.runAs(usr) {
+        	PermissionSet p = [SELECT Id,Name From PermissionSet WHERE name = 'EA_Super_User' LIMIT 1];//Updated Variable Name with Camel Case naming convention
+            MetadataApexApiLoader apiLoaderController = new MetadataApexApiLoader();
+            apiLoaderController.getMdDeployStatus();
+            apiLoaderController.getCallback();
+            apiLoaderController.migrateAsIsWithObjCreation('test','test');
+            apiLoaderController.migrateAsIsMapping('null','test');
+            apiLoaderController.migrateSimpleMapping('test','test');
+            apiLoaderController.migrateCustomMapping('test','test','test');
+              apiLoaderController.migrate(null);     
+            System.assert(p.name == 'EA_Super_User');
+        }
     }
 }

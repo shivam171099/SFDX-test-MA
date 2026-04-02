@@ -36,6 +36,7 @@
             const SAVE_CONTENT_VERSION_OPERATION = 'SAVE_CONTENT_VERSION';
             
             window.addEventListener("message", (event) => {
+                console.log('docgenFileUtilVF event.origin:'+ event.origin);
                 if (event.data.key === POST_MESSAGE_KEY) {
                     if(event.data.operation === GET_CONTENT_VERSION_OPERATION) {
                         startGetContentVersionViaJSForce(event.data);
@@ -49,7 +50,20 @@
             });
 
             function startGetContentVersionViaJSForce(data){
-
+                // Validate fetch payload to be string only
+                if (!data.payload || typeof data.payload !== 'string') {
+                    console.error('Payload must be a non-empty string. Payload: '+ data.payload);
+                    return;
+                }
+                
+                // Ensure payload is a valid ContentVersion ID
+                // ContentVersion IDs start with "068" and are 15 or 18 character alphanumeric strings
+                const contentVersionIdPattern = /^068[a-zA-Z0-9]{12,15}$/;
+                if (!contentVersionIdPattern.test(data.payload)) {
+                    console.error('Invalid payload: payload must be a valid ContentVersion ID');
+                    return;
+                }
+                
                 window.conn.sobject('ContentVersion').retrieve(data.payload, function(err, response) {
                     console.log('CV');
                     let CV = response;
@@ -73,7 +87,23 @@
             }
 
             function startSaveContentVersionViaJSForce(data) {
-                window.conn.sobject('ContentVersion').create(data.payload, function(err, ret) {
+                // Validate payload structure
+                if (!data.payload || typeof data.payload !== 'object') {
+                    console.error('Invalid payload: payload must be an object');
+                    return;
+                }
+                
+                // Validate ContentVersion specific fields and prevent injection of malicious properties
+                const allowedFields = ['Title', 'PathOnClient', 'VersionData'];
+                const sanitizedPayload = {};
+                for (const field of allowedFields) {
+                    if (data.payload.hasOwnProperty(field)) {
+                        sanitizedPayload[field] = data.payload[field];
+                    }
+                }
+                
+                // proceed with sanitised payload
+                window.conn.sobject('ContentVersion').create(sanitizedPayload, function(err, ret) {
                     if (err || !ret.success) { 
                         console.error('Failed to save content version:'+data.payload);
                         console.error(err);

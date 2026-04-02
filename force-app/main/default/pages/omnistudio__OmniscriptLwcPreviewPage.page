@@ -155,7 +155,7 @@
                         detail: {
                             element: data.element,
                             response: data.response,
-                            args: [data.params.sClassName, data.params.sMethodName, data.params.input, data.params.options]
+                            args: [data.params?.sClassName, data.params?.sMethodName, data.params?.input, data.params?.options]
                         }
                     });
                     try {
@@ -202,7 +202,7 @@
                                     document.querySelector("#auraErrorMessage").innerHTML = "";
                                 }
 
-                                if(attrs.theme === 'newport') {
+                                if (attrs.theme === 'newport') {
                                     document.getElementById('lightning').classList.remove('slds-scope');
                                 }
 

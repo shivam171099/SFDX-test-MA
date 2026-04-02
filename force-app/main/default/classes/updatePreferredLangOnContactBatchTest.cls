@@ -1,6 +1,8 @@
 @isTest
-private class updatePreferredLangOnContactBatchTest {
+/*Class to test updatePreferredLangOnContactBatch*/
+private class UpdatePreferredLangOnContactBatchTest {
 	@testSetup
+     /*setup data to validate updatePreferredLangOnContactBatch*/
     static void setup() {
         UserRole adminRole = [Select Id From UserRole Where Name = 'Admin' Limit 1];
         String uniqueUserName = 'standarduserdel23' + DateTime.now().getTime() + '@testorg.com';
@@ -17,6 +19,7 @@ private class updatePreferredLangOnContactBatchTest {
         
     }
     @isTest 
+     /*Method to test Update Preferred_Language__c Batch*/
     private static void testUpdatePrefLangBatch(){
         user usr = [select id,UserRoleId,Email from user where Email='standardusr@testorg.com' Limit 1 ];
         System.runAs(usr) {
@@ -52,7 +55,7 @@ private class updatePreferredLangOnContactBatchTest {
             insert portalUser;
             system.assert(portalProfile != NULL);
             user usrrec = [select id,UserRoleId,Email from user where Contact.Preferred_Language__c=null Limit 1 ];
-            updatePreferredLanguageOnContactBatch batch = new updatePreferredLanguageOnContactBatch();
+            UpdatePreferredLanguageOnContactBatch batch = new UpdatePreferredLanguageOnContactBatch();
 			Database.executeBatch(batch);
             system.assert(usr != NULL);
         }

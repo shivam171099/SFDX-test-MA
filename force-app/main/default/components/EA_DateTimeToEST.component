@@ -1,0 +1,4 @@
+<apex:component controller="EA_DateTimeCaseController" access="global">
+    <apex:attribute name="caseRecordId" type="String" description="ID of the Case" access="global" assignTo="{!caseId}"/>
+    {!fetchConvertedDate}
+</apex:component>

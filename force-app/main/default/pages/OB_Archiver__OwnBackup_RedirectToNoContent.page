@@ -15,10 +15,10 @@
                 headerTitle: 'This tab is no longer active. You are being redirected to the new policy form.'},
               "lightning",
               function(cmp) {
-                 
+
               });
         });
         window.setTimeout(redirectToPolicyModal,4000)
     </script>    
-    
+
 </apex:page>

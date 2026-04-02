@@ -80,6 +80,10 @@
                         action: '{!$RemoteAction.DocumentTemplateDisplayController.getAllCloneableTemplates}',
                         config: {escape: false}
                     },
+                    getAllCloneableTemplatesWithoutSections: {
+                        action: '{!$RemoteAction.DocumentTemplateDisplayController.getAllCloneableTemplatesWithoutSections}',
+                        config: {escape: false}
+                    },
                     getSectionsForTemplate: {
                         action: '{!$RemoteAction.DocumentTemplateDisplayController.getSectionsForTemplate}',
                         config: {escape: false}

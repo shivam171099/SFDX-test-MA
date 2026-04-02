@@ -22,12 +22,12 @@ import { FlexCardMixin } from "omnistudio/flexCardMixin";
               
               @track record;
               
-              @track Label={SetupPayment:"Payment Methods",
-        SetupProperty:"Properties",
-        SetupPayee:"Payee",
-        LandlordProfileMessageWithMultiplePayee:"You may have multiple payee with multiple properties and multiple payment methods configured for use.",
+              @track Label={SetupyourProfile:"Your Profile",
         LandlordProfileMessage:"You may have one payee with multiple properties and multiple payment methods configured for use.",
-        SetupyourProfile:"Your Profile"
+        LandlordProfileMessageWithMultiplePayee:"You may have multiple payee with multiple properties and multiple payment methods configured for use.",
+        SetupPayee:"Payee",
+        SetupProperty:"Properties",
+        SetupPayment:"Payment Methods"
         };
               pubsubEvent = [];
               customEvent = [];

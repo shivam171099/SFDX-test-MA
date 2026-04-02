@@ -12,7 +12,7 @@
     <targetConfigs>
         <targetConfig targets="lightning__HomePage,lightning__RecordPage">
             <property name="CardTitle" type="String" default="Attachments" label="Enter the title" />
-            <property name="FieldAPIName" type="String" label="Enter Field API Name" />
+             <property name="RecordTypeName" type="String" label="Enter Record Type Name" />
         </targetConfig>
     </targetConfigs>
 

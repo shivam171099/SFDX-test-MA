@@ -22,8 +22,12 @@ import { FlexCardMixin } from "omnistudio/flexCardMixin";
               
               @track record;
               @track _sessionApiVars = {};
-              @track Label={AllCases:"All Cases",
-        RecentCases:"Recent Cases"
+              @track Label={RecentCases:"Recent Cases",
+        AllCases:"All Cases",
+        EA_MyRecentCases:"My Recent Cases",
+        EA_AllMyCases:"All My Cases",
+        EA_GroupRecentCases:"Group Recent Cases",
+        EA_AllGroupCases:"All Group Cases"
         };
               pubsubEvent = [];
               customEvent = [];

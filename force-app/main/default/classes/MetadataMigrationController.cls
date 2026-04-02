@@ -75,7 +75,7 @@ public class MetadataMigrationController {
    * Queries to find all custom metadata types in the org and make it available to the VF page as drop down
    */
   private void loadCustomMetadataMetadata(){
-    List<SObject> entityDefinitions =[select QualifiedApiName from EntityDefinition where IsCustomizable =true];
+    List<SObject> entityDefinitions =[select QualifiedApiName from EntityDefinition where IsCustomizable =true LIMIT 50000];
     for(SObject entityDefinition : entityDefinitions){
       String entityQualifiedApiName = (String)entityDefinition.get(AppConstants.QUALIFIED_API_NAME_ATTRIBUTE);
       if(entityQualifiedApiName.endsWith(AppConstants.MDT_SUFFIX)) {

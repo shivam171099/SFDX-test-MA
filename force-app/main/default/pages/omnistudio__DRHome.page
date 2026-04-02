@@ -102,7 +102,9 @@
         "AllType":"{!JSENCODE($Label.omnistudio__AllType)}",
         "MyType":"{!JSENCODE($Label.omnistudio__MyType)}",
         "DRHomeStandard":"{!JSENCODE($Label.omnistudio__DRHomeStandard)}",
-        "DRHomeActive":"{!JSENCODE($Label.omnistudio__DRHomeActive)}"
+        "DRHomeActive":"{!JSENCODE($Label.omnistudio__DRHomeActive)}",
+        "DrCoreUpdatedComponent":"{!JSENCODE($Label.omnistudio__DrCoreUpdatedComponent)}",
+        "MgdUsingStdDesigner": "{!JSENCODE($Label.omnistudio__MgdUsingStdDesigner)}",
       };
       if (typeof sforce !== 'undefined') {
           if (sforce.console && sforce.console.isInConsole()) {

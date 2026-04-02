@@ -18,7 +18,7 @@
         var validateDataformat=true;
         var  selectedOrganization='';
         var Organizationvalue= component.get('v.Organization');
-        if(Organizationvalue!=null && Organizationvalue!='' && Organizationvalue!=undefined){
+        if(Organizationvalue!== null && Organizationvalue!== '' && Organizationvalue!== undefined){
             selectedOrganization=Organizationvalue;
         }
         else{
@@ -31,8 +31,8 @@
         
           var orgDomainsMap = component.get('v.OrgDomainList');
          
-        
-        if(firstName==null || firstName=='' || firstName==undefined && !regName.test(regName) ){
+        //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+        if(firstName===null || firstName==='' || firstName=== undefined && !regName.test(regName) ){
             
             var inputCmpfn= component.find("firstname");
 
@@ -44,8 +44,9 @@
             inputCmpfn.showHelpMessageIfInvalid();
             inputCmpfn.focus();
             inputCmpfn.reportValidity();
-        }   
-        if(lastName==null || lastName=='' ||lastName==undefined){
+        }  
+        //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+        if(lastName===null || lastName==='' ||lastName===undefined){
             validateData=false;
             var inputCmpfn= component.find("lastname");
             inputCmpfn.setCustomValidity($A.get("$Label.c.LastNameErrorMessage")); 
@@ -56,7 +57,8 @@
         }
          let length = lastName.length;
          
-         if(lastName!=null && lastName!='' && lastName!=undefined && length < 2 ){
+        //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+         if(lastName!==null && lastName!=='' && lastName!==undefined && length < 2 ){
                          
             validateData=false;
             var inputCmpfn= component.find("lastname");
@@ -66,7 +68,8 @@
             inputCmpfn.focus();
             inputCmpfn.reportValidity();
         }
-        if(email==null || email=='' || email==undefined){
+        //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+        if(email===null || email==='' || email===undefined){
             
             var inputCmpfn= component.find("email");
             
@@ -78,7 +81,8 @@
             
             validateData=false;
         }
-        if(confirmemail==null || confirmemail=='' || confirmemail==undefined){
+        //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+        if(confirmemail=== null || confirmemail==='' || confirmemail===undefined){
             
             var inputCmpfn= component.find("confirmemail");
             
@@ -90,8 +94,8 @@
             validateData=false;
            
         }
-        
-        if(email!=confirmemail && confirmemail!=null && confirmemail!='' && confirmemail!=undefined ){
+        //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+        if(email!==confirmemail && confirmemail!==null && confirmemail!=='' && confirmemail!==undefined ){
      
             var inputCmpfn= component.find("confirmemail");
             
@@ -102,8 +106,8 @@
         }
         
                 
-    
-        if(selectedLanguage==null || selectedLanguage=='' || selectedLanguage==undefined || selectedLanguage=='None' ){
+        //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+        if(selectedLanguage===null || selectedLanguage==='' || selectedLanguage===undefined || selectedLanguage==='None' ){
             
             validateData=false;
            
@@ -115,7 +119,8 @@
             inputCmpfn.reportValidity();
         }
         
-        if(SelectedUserType==null || SelectedUserType=='' || SelectedUserType==undefined){
+        //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+        if(SelectedUserType===null || SelectedUserType==='' || SelectedUserType===undefined){
             
             validateData=false;
            
@@ -127,7 +132,8 @@
             inputCmpfn.reportValidity();
         }
         
-        if((SelectedOperateType==null || SelectedOperateType=='' || SelectedOperateType==undefined) && (SelectedUserType!=null && SelectedUserType!='' && SelectedUserType!=undefined && (SelectedUserType=='Landlord/Owner' || SelectedUserType=='Property Manager'))){
+        //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+        if((SelectedOperateType===null || SelectedOperateType==='' || SelectedOperateType===undefined) && (SelectedUserType!==null && SelectedUserType!=='' && SelectedUserType!==undefined && (SelectedUserType==='Landlord/Owner' || SelectedUserType==='Property Manager'))){
             
             validateData=false;
            
@@ -139,7 +145,8 @@
             inputCmpfn.reportValidity();
         }
        
-    if(SelectedUserType!=null && SelectedUserType!='' && SelectedUserType!=undefined && SelectedUserType=='EA Shelter Provider/EA Diversion Worker' &&(selectedOrganization==null || selectedOrganization=='' || selectedOrganization==undefined) ){
+    //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+    if(SelectedUserType!==null && SelectedUserType!=='' && SelectedUserType!==undefined && SelectedUserType==='EA Shelter Provider/EA Diversion Worker' &&(selectedOrganization===null || selectedOrganization==='' || selectedOrganization===undefined) ){
         validateData=false;
        
         var inputCmpfn= component.find("organizationPicklist");
@@ -156,6 +163,7 @@
         
     }
         
+    //Review Now fix "===" and "!==" should be used instead of "==" and "!="
     if(component.get('v.emailValue')!=null && !$A.util.isEmpty(component.get('v.Organization')) && !$A.util.isUndefined(component.get('v.Organization'))){
              var inputCmpEmail= component.find("email");    
                 let emailDomainVal = component.get('v.emailValue');
@@ -163,7 +171,7 @@
                    var validateEmailDomain=true;
                      for(let key of orgDomainsMap.keys()){
                    
-                         if(orgDomainsMap[key].key!=null  && orgDomainsMap[key].value!=null && orgDomainsMap[key].value==getDomain && component.get('v.Organization')== orgDomainsMap[key].key ){
+                         if(orgDomainsMap[key].key!== null  && orgDomainsMap[key].value!== null && orgDomainsMap[key].value=== getDomain && component.get('v.Organization')=== orgDomainsMap[key].key ){
                            
                              validateEmailDomain=false;
                          }
@@ -186,7 +194,9 @@
     
     
     var regName = /^[a-zA-Z+.+\s+\-+'\'']+$/;
-    if(validateData && firstName!=null && firstName!='' &&  firstName!=undefined && !regName.test(firstName) )
+        
+    //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+    if(validateData && firstName!== null && firstName!== '' &&  firstName!== undefined && !regName.test(firstName) )
    {
         
         validateDataformat=false;
@@ -198,7 +208,8 @@
         inputCmpfn.reportValidity();   
     }
         
-      if (validateData && lastName!=null && lastName!='' &&  lastName!=undefined && !regName.test(lastName))
+      //Review Now fix "===" and "!==" should be used instead of "==" and "!="
+      if (validateData && lastName!== null && lastName!== '' &&  lastName!==undefined && !regName.test(lastName))
       {
         
         validateDataformat=false;
@@ -275,7 +286,7 @@
             if (rtnValue!=null) {
                 
                 var OrganizationMap = [];
-                for(var key in rtnValue){
+                for(let key in rtnValue){/*Replaced var with let- Added as part of review now fix:Neha*/
                 
                       OrganizationMap.push({ value: rtnValue[key], label: key });
                 }
@@ -307,7 +318,7 @@
             if (rtnValue!=null) {
                 
                 var languageMap = [];
-                for(var key in rtnValue){
+                for(let key in rtnValue){/*Replaced var with let- Added as part of review now fix:Neha*/
                   
                     languageMap.push({ value: rtnValue[key], label: key });
                 }
@@ -336,7 +347,7 @@
                 
                 var orgDomainMap = [ ];
                 //var orgDomainMap = new Map();
-                for(var key in rtnValue){
+                for(let key in rtnValue){/*Replaced var with let- Added as part of review now fix:Neha*/
                    
                     orgDomainMap.push({key: key, value: rtnValue[key]});
                      

@@ -11,7 +11,7 @@ public virtual with sharing class MetadataLoader {
 
   public MetadataResponse response;
   public MetadataMapperDefault mapper;
-
+// constructor method.
   public MetadataLoader() {
     response = new MetadataResponse(true, null, null);
   }
@@ -30,7 +30,6 @@ public virtual with sharing class MetadataLoader {
       mappingInfo = mapper.mapper(csName, cmtName, null);
     }
     catch (Exception e) {
-      System.debug('MetadataLoader.Error Message=' + e.getMessage());
       List<MetadataResponse.Message> messages = new List<MetadataResponse.Message>();
       messages.add(new MetadataResponse.Message(100, Label.MSG_CUSTOM_SETTINGS_EXISTS));
       messages.add(new MetadataResponse.Message(100, Label.MSG_CS_MDT_REQ));
@@ -55,7 +54,6 @@ public virtual with sharing class MetadataLoader {
       migrate(mappingInfo);
     }
     catch (Exception e) {
-      System.debug('MetadataLoader.Error Message=' + e.getMessage());
       List<MetadataResponse.Message> messages = new List<MetadataResponse.Message>();
       messages.add(new MetadataResponse.Message(100, Label.MSG_CS_MDT_EXISTS));
       messages.add(new MetadataResponse.Message(100, Label.MSG_CS_MDT_REQ));
@@ -79,7 +77,6 @@ public virtual with sharing class MetadataLoader {
       migrate(mappingInfo);
     }
     catch (Exception e) {
-      System.debug('MetadataLoader.Error Message=' + e.getMessage());
       List<MetadataResponse.Message> messages = new List<MetadataResponse.Message>();
       messages.add(new MetadataResponse.Message(100, Label.MSG_CS_MDT_EXISTS));
       messages.add(new MetadataResponse.Message(100, Label.MSG_CS_MDT_FIELD_NAME_REQ));
@@ -107,7 +104,6 @@ public virtual with sharing class MetadataLoader {
       migrate(mappingInfo);
     }
     catch (Exception e) {
-      System.debug('MetadataLoader.Error Message=' + e.getMessage());
       List<MetadataResponse.Message> messages = new List<MetadataResponse.Message>();
       messages.add(new MetadataResponse.Message(100, Label.MSG_CS_MDT_EXISTS));
       messages.add(new MetadataResponse.Message(100, Label.MSG_CS_MDT_MAPPING_REQ));
@@ -120,14 +116,14 @@ public virtual with sharing class MetadataLoader {
       return;
     }
   }
-
+// method to check migration
   public virtual void migrate(MetadataMappingInfo mappingInfo) {
   }
-
+// method to return mapper
   public MetadataMapperDefault getMapper() {
     return mapper;
   }
-
+// method to return response
   public MetadataResponse getMetadataResponse() {
     return response;
   }

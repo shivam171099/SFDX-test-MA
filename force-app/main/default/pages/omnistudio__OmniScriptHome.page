@@ -79,7 +79,9 @@
                 OmniDesActivation: '{!JSENCODE($Label.OmniDesActivation)}',
                 OmniDesActivationError: '{!JSENCODE($Label.OmniDesActivationError)}',
                 OmniDesActivationValidationError: '{!JSENCODE($Label.OmniDesActivationValidationError)}',
-                ActivateOmniscriptLwcComponentsMessage: '{!JSENCODE($Label.ActivateOmniscriptLwcComponentsMessage)}'
+                ActivateOmniscriptLwcComponentsMessage: '{!JSENCODE($Label.ActivateOmniscriptLwcComponentsMessage)}',
+                OsCoreUpdatedComponent: '{!JSENCODE($Label.OsCoreUpdatedComponent)}',
+                MgdStdDesigner : '{!JSENCODE($Label.MgdStdDesigner)}',
             };
     /* END_VLOC_I18N */
         </script>

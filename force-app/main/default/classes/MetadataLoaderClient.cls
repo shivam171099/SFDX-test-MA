@@ -12,6 +12,7 @@
  **/
 public class MetadataLoaderClient {
 
+  /** @description Migrates metadata using Apex */
   public void migrateMetatdataApex() {
   }
 

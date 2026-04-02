@@ -1,0 +1,57 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <omnistudio-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </omnistudio-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <omnistudio-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></omnistudio-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                      <omnistudio-flex-card-state   data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-size_12-of-12  " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Ch1%20class=%22slds-text-align_left%22%3E%3Cspan%20style=%22font-size:%2014pt;%22%3E%3Cstrong%3EPayments%3C/strong%3E%3C/span%3E%3C/h1%3E"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element1" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-flex-datatable data-style-id="state0element1_child"   card={card}  record={record}  issearchavailable="false"  issortavailable="true"  records={records}  columns='\[]'  theme="slds"  ></omnistudio-flex-datatable>
+      </div><div data-style-id="state0element2" class="slds-col   slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"PaymentNotPresent","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' ><omnistudio-flex-datatable data-style-id="state0element2_child"   card={card}  record={record}  issearchavailable="false"  issortavailable="true"  cell-level-edit="true"  pagelimit="3"  group-order="asc"  search-datatable=""  specialcharactersort="false"  user-selectable-column="false"  pagesize=""  extraclass=""  row-delete="false"  hide-table-header="false"  user-selectable-row="false"  fireevent-on-deleteconfirm="false"  confirmdeleterow="false"  draggable="false"  row-level-edit="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"PaymentNotPresent","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  columns='\[{"fieldName":"PaymentID","label":"Payment ID","searchable":true,"sortable":true,"type":"text"},{"fieldName":"Status","label":"Status","searchable":true,"sortable":true,"type":"text"},{"fieldName":"VerifiedorActualPayment","label":"Verified or Actual Payment","searchable":true,"sortable":true,"type":"text"},{"fieldName":"PaymentReason","label":"Payment Reason","searchable":true,"sortable":true,"type":"text"},{"fieldName":"FormulaURL","label":"View","searchable":true,"sortable":true,"type":"url"}]'  records={records}  theme="slds"  ></omnistudio-flex-datatable>
+      </div><div data-style-id="state0element3" class="slds-col   slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"PaymentNotPresent","operator":"==","value":"false","type":"custom","hasMergeField":false}]}' ><omnistudio-output-field data-style-id="state0element3_child"   card={card}  record={record}  merge-field="%3Ch2%20class=%22slds-text-align_center%22%3E%3Cspan%20style=%22color:%20#e03e2d;%22%3EThere%20are%20no%20payments%20associated%20with%20this%20account.%3C/span%3E%3C/h2%3E"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"PaymentNotPresent","operator":"==","value":"false","type":"custom","hasMergeField":false}]}'  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div>
+      </omnistudio-flex-card-state>
+                </template>
+                <template if:false={hasRecords}>
+                      <omnistudio-flex-card-state   data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-size_12-of-12  " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Ch1%20class=%22slds-text-align_left%22%3E%3Cspan%20style=%22font-size:%2014pt;%22%3E%3Cstrong%3EPayments%3C/strong%3E%3C/span%3E%3C/h1%3E"  theme="slds"  ></omnistudio-output-field>
+      </div><div data-style-id="state0element1" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-flex-datatable data-style-id="state0element1_child"   card={card}  record={record}  issearchavailable="false"  issortavailable="true"  records={records}  columns='\[]'  theme="slds"  ></omnistudio-flex-datatable>
+      </div><div data-style-id="state0element2" class="slds-col   slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"PaymentNotPresent","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' ><omnistudio-flex-datatable data-style-id="state0element2_child"   card={card}  record={record}  issearchavailable="false"  issortavailable="true"  cell-level-edit="true"  pagelimit="3"  group-order="asc"  search-datatable=""  specialcharactersort="false"  user-selectable-column="false"  pagesize=""  extraclass=""  row-delete="false"  hide-table-header="false"  user-selectable-row="false"  fireevent-on-deleteconfirm="false"  confirmdeleterow="false"  draggable="false"  row-level-edit="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"PaymentNotPresent","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  columns='\[{"fieldName":"PaymentID","label":"Payment ID","searchable":true,"sortable":true,"type":"text"},{"fieldName":"Status","label":"Status","searchable":true,"sortable":true,"type":"text"},{"fieldName":"VerifiedorActualPayment","label":"Verified or Actual Payment","searchable":true,"sortable":true,"type":"text"},{"fieldName":"PaymentReason","label":"Payment Reason","searchable":true,"sortable":true,"type":"text"},{"fieldName":"FormulaURL","label":"View","searchable":true,"sortable":true,"type":"url"}]'  records={records}  theme="slds"  ></omnistudio-flex-datatable>
+      </div><div data-style-id="state0element3" class="slds-col   slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"PaymentNotPresent","operator":"==","value":"false","type":"custom","hasMergeField":false}]}' ><omnistudio-output-field data-style-id="state0element3_child"   card={card}  record={record}  merge-field="%3Ch2%20class=%22slds-text-align_center%22%3E%3Cspan%20style=%22color:%20#e03e2d;%22%3EThere%20are%20no%20payments%20associated%20with%20this%20account.%3C/span%3E%3C/h2%3E"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"PaymentNotPresent","operator":"==","value":"false","type":"custom","hasMergeField":false}]}'  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div>
+      </omnistudio-flex-card-state>
+                </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <omnistudio-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </omnistudio-action>
+  
+            <omnistudio-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </omnistudio-action>
+            </div>
+          </template>

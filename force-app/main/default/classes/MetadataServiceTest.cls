@@ -30,12 +30,18 @@
  **/ 
 @isTest  
 private class MetadataServiceTest
-{    
+{ 
+    @testSetup
+    // Dummy Test Setup Method
+    static void setupData() {
+        //system.debug('Test Setup Method');
+    }
     /**
      * Dummy Metadata API web service mock class (see MetadataCreateJobTest.cls for a better example)
      **/
     private class WebServiceMockImpl implements WebServiceMock 
     {
+         // Invoke Parameters 
         public void doInvoke(
             Object stub, Object request, Map<String, Object> response,
             String endpoint, String soapAction, String requestName,
@@ -70,54 +76,97 @@ private class MetadataServiceTest
     }    
         
     @IsTest
+     // Cover Generated Code for CRUD Operations
     private static void coverGeneratedCodeCRUDOperations()
-    {   
-        // Null Web Service mock implementation
-        System.Test.setMock(WebServiceMock.class, new WebServiceMockImpl());
-        // Only required to workaround a current code coverage bug in the platform
-        MetadataService metaDataService = new MetadataService();
-        // Invoke operations         
-        MetadataService.MetadataPort metaDataPort = new MetadataService.MetadataPort();
+    {  
+        UserRole portalRole = [Select Id From UserRole Where PortalType = 'None' Limit 1];
+        
+        Profile adminProfile = [SELECT Id FROM Profile WHERE Name = 'System Administrator' LIMIT 1];
+        User adminUser = new User(
+            Alias = 'standt',
+            UserRoleId = portalRole.Id,
+            Email = 'standarduser@testorg.com',
+            EmailEncodingKey = 'UTF-8',
+            LastName = 'Test',
+            LanguageLocaleKey = 'en_US',
+            LocaleSidKey = 'en_US',
+            ProfileId = adminProfile.Id,
+            TimeZoneSidKey = 'America/Los_Angeles',
+            UserName = 'standarduser' + DateTime.now().getTime() + '@testorg.com'
+        );
+        insert adminUser;
+        System.runAs(adminUser) 
+        {
+            // Null Web Service mock implementation
+            System.Test.setMock(WebServiceMock.class, new WebServiceMockImpl());
+            // Only required to workaround a current code coverage bug in the platform
+            MetadataService metaDataService = new MetadataService();
+            // Invoke operations         
+            MetadataService.MetadataPort metaDataPort = new MetadataService.MetadataPort();
+        }
     }
     
     @IsTest
+     // Cover Generated code file based operations
     private static void coverGeneratedCodeFileBasedOperations1()
-    {       
-        // Null Web Service mock implementation
-        System.Test.setMock(WebServiceMock.class, new WebServiceMockImpl());
-        // Only required to workaround a current code coverage bug in the platform
-        MetadataService metaDataService = new MetadataService();
-        // Invoke operations         
-        MetadataService.MetadataPort metaDataPort = new MetadataService.MetadataPort();
-        metaDataPort.retrieve(null);
-        metaDataPort.checkDeployStatus(null, false);
-        metaDataPort.listMetadata(null, null);
-        metaDataPort.describeMetadata(null);
-        metaDataPort.checkRetrieveStatus(null);
-        metaDataPort.deploy(null, null);
-        metaDataPort.checkDeployStatus(null, false);
-        metaDataPort.updateMetadata(null);
-        metaDataPort.renameMetadata(null, null, null);
-        metaDataPort.cancelDeploy(null);
+    {    
+            // Null Web Service mock implementation
+            System.Test.setMock(WebServiceMock.class, new WebServiceMockImpl());
+            // Only required to workaround a current code coverage bug in the platform
+            MetadataService metaDataService = new MetadataService();
+            // Invoke operations         
+            MetadataService.MetadataPort metaDataPort = new MetadataService.MetadataPort();
+            metaDataPort.retrieve(null);
+            metaDataPort.checkDeployStatus(null, false);
+            metaDataPort.listMetadata(null, null);
+            metaDataPort.describeMetadata(null);
+            metaDataPort.checkRetrieveStatus(null);
+            metaDataPort.deploy(null, null);
+            metaDataPort.checkDeployStatus(null, false);
+            metaDataPort.updateMetadata(null);
+            metaDataPort.renameMetadata(null, null, null);
+            metaDataPort.cancelDeploy(null);
+        
     }
 
     @IsTest
+    // Cover generated code file based operations2
     private static void coverGeneratedCodeFileBasedOperations2()
     {       
-        // Null Web Service mock implementation
-        System.Test.setMock(WebServiceMock.class, new WebServiceMockImpl());
-        // Only required to workaround a current code coverage bug in the platform
-        MetadataService metaDataService = new MetadataService();
-        // Invoke operations         
-        MetadataService.MetadataPort metaDataPort = new MetadataService.MetadataPort();
-        metaDataPort.deleteMetadata(null, null);
-        metaDataPort.upsertMetadata(null);
-        metaDataPort.createMetadata(null);
+            // Null Web Service mock implementation
+            System.Test.setMock(WebServiceMock.class, new WebServiceMockImpl());
+            // Only required to workaround a current code coverage bug in the platform
+            MetadataService metaDataService = new MetadataService();
+            // Invoke operations         
+            MetadataService.MetadataPort metaDataPort = new MetadataService.MetadataPort();
+            metaDataPort.deleteMetadata(null, null);
+            metaDataPort.upsertMetadata(null);
+            metaDataPort.createMetadata(null);
+        
     }
         
     @IsTest
+     // Cover Generated code Types
     private static void coverGeneratedCodeTypes()
-    {              
+    {       
+        UserRole portalRole = [Select Id From UserRole Where PortalType = 'None' Limit 1];
+        //system.debug('portalRole is ' + portalRole);
+        Profile adminProfile = [SELECT Id FROM Profile WHERE Name = 'System Administrator' LIMIT 1];
+        User adminUser = new User(
+            Alias = 'standt',
+            UserRoleId = portalRole.Id,
+            Email = 'standarduser@testorg.com',
+            EmailEncodingKey = 'UTF-8',
+            LastName = 'Test',
+            LanguageLocaleKey = 'en_US',
+            LocaleSidKey = 'en_US',
+            ProfileId = adminProfile.Id,
+            TimeZoneSidKey = 'America/Los_Angeles',
+            UserName = 'standarduser' + DateTime.now().getTime() + '@testorg.com'
+        );
+        insert adminUser;
+        System.runAs(adminUser) 
+        {
         // Reference types
         new MetadataService();
         new MetadataService.listMetadataResponse_element();
@@ -870,6 +919,7 @@ private class MetadataServiceTest
         new MetadataService.AuraDefinitionBundle();
         new MetadataService.FeedItemSettings();
         new MetadataService.FlowBaseElement();
-        new MetadataService.Territory2();        
+        new MetadataService.Territory2();    
+        }
     }
 }

@@ -22,11 +22,11 @@ import { FlexCardMixin } from "omnistudio/flexCardMixin";
               
               @track record;
               @track _sessionApiVars = {};
-              @track Label={View_Case_Details:"View Case Details",
-        Status:"Status",
-        Assigned_RAA:"Assigned RAA",
+              @track Label={CaseNumber:"Case Number",
         Tenant_Name:"Tenant Name",
-        CaseNumber:"Case Number"
+        Assigned_RAA:"Assigned RAA",
+        Status:"Status",
+        View_Case_Details:"View Case Details"
         };
               pubsubEvent = [];
               customEvent = [];

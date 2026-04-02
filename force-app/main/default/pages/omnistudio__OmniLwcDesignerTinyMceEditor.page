@@ -38,7 +38,7 @@
                     border-radius: .4rem;
                 }
             </style>
-        <script src="{!URLFOR($Resource.tinymce_5, '/tinymce.min.js')}"></script>
+        <script src="{!URLFOR($Resource.tinymce_7, '/tinymce.min.js')}"></script>
     </head>
 
     <body>
@@ -50,6 +50,8 @@
             let _initialized;
             let _config;
             let _rteId;
+
+            const ORG_DOMAIN = window.location.origin;
 
             window.addEventListener("message", receiveMessage, false);
 
@@ -80,20 +82,22 @@
                     tinymce.remove("#mytextarea");
                 }
                 tinymce.init(config);
+
             }
 
             function setConfigDefaults(config) {
                 return Object.assign({
                     body_class: 'slds-rich-text-editor__output',
                     content_style: 'html {background: #fff!important}',
-                    menubar: true,
+                    menubar: 'file edit view insert format tools table help',
                     relative_urls: false,
                     elementpath: false,
                     plugins: [
-                        'code advlist autolink lists link image charmap hr anchor pagebreak',
-                        'searchreplace wordcount code',
-                        'insertdatetime table media nonbreaking directionality',
-                        'template paste textpattern imagetools smartlink',
+                        "advlist", "autolink", "lists", "link", "image",
+                        "charmap", "preview", "anchor", "searchreplace",
+                        "visualblocks", "code", "fullscreen", "insertdatetime",
+                        "media", "table", "help", "wordcount", "smartlink", "directionality",
+                        "pagebreak", "nonbreaking"
                     ],
                     imagetools_toolbar: 'imageoptions',
                     menu: {
@@ -123,8 +127,8 @@
                         success(self.imageDocs);
                     },
                     height: 450,
-                    toolbar1: 'undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image',
-                    toolbar2: 'preview | forecolor backcolor | code | example | ltr rtl',
+                    toolbar1: 'undo redo | styles | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image',
+                    toolbar2: 'preview | forecolor backcolor | code | example | ltr rtl | formatselect | removeformat | help | table  media',
                     extended_valid_elements: 'button[*],a[*],p[*],ul[*],input[*],li[*],nav[*],script[language|type|src|defer],select[*]',
                     forced_root_block: 'p',
                     resize: false
@@ -149,13 +153,22 @@
                             }, "*");
                         });
                     },
-                    images_upload_handler:function (blobInfo, success, failure) {
-                        uploadDocument(blobInfo.base64(), blobInfo.filename(), blobInfo.blob().type)
-                            .then(function(result) {
-                                success(`https://${window.location.hostname}/servlet/servlet.ImageServer?id=${result[0].Id}&docName=${result[0].DeveloperName}&oid=${window.oid}`);
-                            }).catch(function(fail) {
-                                failure(fail.message ? `{!JSENCODE($Label.ODCPropertyLabelErrUnexpected)} ${fail.message}` : '.');
-                            });
+                    images_upload_credentials: true,
+                    images_upload_handler: function (blobInfo) {
+                        return new Promise((resolve, reject) => {
+                            uploadDocument(blobInfo.base64(), blobInfo.filename(), blobInfo.blob().type)
+                                .then(function(result) {
+                                    if (result && result[0] && result[0].Id) {
+                                        const url = `${ORG_DOMAIN}/servlet/servlet.ImageServer?id=${result[0].Id}&oid=${window.oid}`;
+                                        resolve(url);
+                                    } else {
+                                        reject('Upload failed: Invalid document returned from server.');
+                                    }
+                                })
+                                .catch(function(fail) {
+                                    reject(fail && fail.message ? fail.message : 'Image upload failed.');
+                                });
+                        });
                     },
                     image_uploadtab: true
                 });
@@ -245,6 +258,12 @@
 
         </script>
         <script>
+            function decodeHTMLEntities(text) {
+                var txt = document.createElement('textarea');
+                txt.innerHTML = text;
+                return txt.value;
+            }
+            
             (function() {
                 'use strict';
                 window.tinymce.PluginManager.add('smartlink', function(editor, url) {
@@ -314,31 +333,47 @@
                                 api.block('{!JSENCODE($Label.ODCTinyMceLabelSearching)}');
                                 getKnowledgeArticles(data.name, data.publishStatus, data.langCode)
                                     .then(results => {
-                                        const articles = JSON.parse(results.replace(/&quot;/g,'"'));
-
-                                        if (!articles.error) {
-                                            matchingArticles = articles.map(article => {
-                                                const displayName = article.urlName;
-                                                return {
-                                                    value: `/articles/${article.articleType}/${article.urlName}?popup=true`,
-                                                    text: displayName
-                                                };
-                                            });
-                                        } else {
-                                            matchingArticles = [];
+                                        let articles = [];
+                                        try {
+                                            let decoded = decodeHTMLEntities(results);
+                                            articles = JSON.parse(decoded);
+                                        } catch (e) {
+                                            articles = []; 
                                         }
 
-                                        api.redial(Object.assign(smartLinkWindow, {
-                                            initialData: data
-                                        }));
+                                        try {
+                                            if (Array.isArray(articles)) {
+                                                matchingArticles = articles.map(article => ({
+                                                    value: `/lightning/r/${article.id}/view`,
+                                                    text: article.title || article.urlName
+                                                }));
+                                            } else {
+                                                matchingArticles = [];
+                                            }
+                                        } catch (e) {
+                                            console.error('Error mapping articles:', e);
+                                            matchingArticles = [];
+                                        }
+                                        
+                                        const articlesDropdown = smartLinkWindow.body.items.find(item => item.name === 'articles');
+                                        if (articlesDropdown) {
+                                            articlesDropdown.items = matchingArticles;
+                                        }
+
+                                        const updatedData = Object.assign({}, data, {
+                                            articles: matchingArticles.length > 0 ? matchingArticles[0].value : ''
+                                        });
+                                        Object.assign(smartLinkWindow, { initialData: updatedData });
+                                        api.redial(smartLinkWindow);
                                         api.focus('articles');
                                         api.unblock();
                                     })
                                     .catch(err => {
                                         matchingArticles = [];
-                                        api.redial(Object.assign(smartLinkWindow, {
+                                        api.redial({
+                                            ...smartLinkWindow,
                                             initialData: data
-                                        }));
+                                        });
                                         api.unblock();
                                     })
                             },
@@ -348,8 +383,10 @@
                                 if (!data.articles) {
                                     return;
                                 }
+                                const selected = matchingArticles.find(a => a.value === data.articles);
+                                const linkText = selected ? selected.text : data.articles;
+                                tinymce.activeEditor.execCommand('mceInsertContent', false, `<a class="mce-anchor" href="${data.articles}" target="_blank">${linkText}</a>&nbsp;`);
 
-                                tinymce.activeEditor.execCommand('mceInsertContent', false, `<a class=mce-anchor href="${data.value}" target="_blank">${data.value}</a>&nbsp;`);
                                 api.close();
                             }
                         }

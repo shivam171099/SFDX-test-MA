@@ -6,6 +6,7 @@ methods, variables, and properties.
 To enable code to compile, all methods return null.
 */
 global class PlatformSecurityChecker {
+    global static Boolean doAdvancedOmnistudioAccessCheck;
     global static Boolean ignoreFLSChecks;
     global static List<String> PlatformAccessExceptionMsgs;
     global PlatformSecurityChecker() {
@@ -72,6 +73,24 @@ global class PlatformSecurityChecker {
 
     }
     global static Boolean checkPermission(String requiredPermission) {
+        return null;
+    }
+    global static void checkViewSetupConfiguration() {
+
+    }
+    global static Boolean isAdvancedOmnistudioAccessCheckEnabled() {
+        return null;
+    }
+    global static Boolean isApexClassChecksForIPEnabled() {
+        return null;
+    }
+    global static Boolean isEnableQueryWithFLSEnabled() {
+        return null;
+    }
+    global static Boolean isEnforceDMFLSAndDataEncryptionEnabled() {
+        return null;
+    }
+    global static Boolean isRollbackSecurityChangeEnabled() {
         return null;
     }
     global static Boolean parseSoqlStr(String soqlStr, Map<String,Object> options) {

@@ -26,6 +26,7 @@
     (function () {
       let url = '{!$CurrentPage.URL}';
       let flexCardIds = getUrlParam(url, 'id');
+      let deploybulk = getUrlParam(url, 'deploybulk');
       window.addEventListener("message", receiveMessage, false);
       document.getElementById("lightning").addEventListener('deployLightningWebComponent', handleDeployLightningWebComponent);
       let componentLoading = false;
@@ -60,13 +61,32 @@
         if (event?.detail) {
           const resources = [...event.detail.resources];
           const identifier = event.detail.identifier;
-          getDeployedLWC(resources, (result, event) => {
-            const response = {
-              result: result,
-              event: event
-            }
-            window.postMessage({ name: `deployLightningWebComponentResponse_${identifier ? identifier : 'default'}`, response: response }, "*");
-          })
+          if(deploybulk && deploybulk == "true") {
+              sessionStorage.clear();
+              const existingResources = {};
+              resources && resources.forEach(resource => {
+                const fileName = resource.filepath || resource.name || 'unnamed';
+                existingResources[fileName] = resource.source;
+              });
+
+              sessionStorage.setItem('bulkAllResources', JSON.stringify(existingResources));
+              let element = document.getElementById("lightning");
+              if(element) {
+                let successMessage = `<div class="compileMessage slds-p-around_small" style="font-size: 16px;" id="compileMessage-0">DONE SUCCESSFULLY</div>`;
+                element.innerHTML = successMessage;
+              }
+              return Promise.resolve();
+          } 
+          else {
+              getDeployedLWC(resources, (result, event) => {
+                const response = {
+                  result: result,
+                  event: event
+                }
+                window.postMessage({ name: `deployLightningWebComponentResponse_${identifier ? identifier : 'default'}`, response: response }, "*");
+              })
+          }
+          
         }
       }
       function getUrlParam(url, paramName) {

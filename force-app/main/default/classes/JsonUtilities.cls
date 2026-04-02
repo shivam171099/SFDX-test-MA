@@ -10,7 +10,7 @@
  *
  */
 public with sharing class JsonUtilities {
-
+    // inner class extending the exception class
     public class JsonUtilException extends Exception {}
     
     /**
@@ -43,7 +43,7 @@ public with sharing class JsonUtilities {
             throw new JsonUtilException(Label.ERROR_JSON_BAD_FORMAT, e);
         }   
     }
-
+    // Invocable method to Extract JSON Value
     @Invocablemethod(label='Extract JSON Value')
     public static List<String> extractValue(List<JsonInput> requests) {
         List<String> results = new List<String>();
@@ -79,7 +79,7 @@ public with sharing class JsonUtilities {
        return results;
     }
 
-    
+    // wrapper class to pass parameters to flow.
     public class JsonInput {
         @InvocableVariable(required=true)
         public String jsonString;

@@ -15,6 +15,9 @@ global class DocgenPostInstallClass implements System.InstallHandler {
     global static Boolean deleteCustomFontFiles(Set<String> fontNames) {
         return null;
     }
+    global static void populateDocgenDefault() {
+
+    }
     global static void processCustomFontFiles(Set<String> fontNameSet) {
 
     }

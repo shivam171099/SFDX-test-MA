@@ -70,7 +70,7 @@ public with sharing class MetadataWrapperApiLoader extends MetadataLoader {
   }
 
   public override void migrate(MetadataMappingInfo mappingInfo) {
-    System.debug('MetadataWrapperApiLoader.migrate -->');
+    //System.debug('MetadataWrapperApiLoader.migrate -->');
 
     try {
       String devName;
@@ -87,7 +87,7 @@ public with sharing class MetadataWrapperApiLoader extends MetadataLoader {
       for(sObject csRecord : mappingInfo.getRecordList()) {
 
         String typeDevName = cmdName.subString(0, cmdName.indexOf(AppConstants.MDT_SUFFIX));
-        System.debug('typeDevName ->' + typeDevName);
+        //System.debug('typeDevName ->' + typeDevName);
 
         for(String csField : srcTgtFieldsMap.keySet()) {
           // Set Target, Source
@@ -119,14 +119,14 @@ public with sharing class MetadataWrapperApiLoader extends MetadataLoader {
             strippedLabel = 'X' + strippedLabel;
           }
 
-          System.debug('strippedLabel -> 1 *' + strippedLabel);
+          //System.debug('strippedLabel -> 1 *' + strippedLabel);
           strippedLabel = strippedLabel.replaceAll('\\W+', '_').replaceAll('__+', '_').replaceAll('\\A[^a-zA-Z]+', '').replaceAll('_$', '');
-          System.debug('strippedLabel -> 2 *' + strippedLabel);
+          //System.debug('strippedLabel -> 2 *' + strippedLabel);
 
           //default fullName to type_dev_name.label
           fieldsAndValues.put(AppConstants.FULL_NAME_ATTRIBUTE, typeDevName + '.'+ strippedLabel);
 
-          System.debug(AppConstants.FULL_NAME_ATTRIBUTE + ' ::: ' + typeDevName + '.' + strippedLabel);
+          //System.debug(AppConstants.FULL_NAME_ATTRIBUTE + ' ::: ' + typeDevName + '.' + strippedLabel);
         }
         customMetadataRecords[rowCount++] = transformToCustomMetadata(mappingInfo.getStandardFields(), fieldsAndValues);
       }

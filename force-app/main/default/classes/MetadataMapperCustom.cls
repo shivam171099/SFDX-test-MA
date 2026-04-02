@@ -73,7 +73,7 @@ public with sharing class MetadataMapperCustom extends MetadataMapperDefault {
          mappingInfo.setSrcFieldResultMap(srcFieldResultMap);
      }
     catch (Exception e) {
-      System.debug('MetadataMapperCustom.Error Message=' + e.getMessage());
+      System.debug(LoggingLevel.ERROR,'MetadataMapperCustom.Error Message=' + e.getMessage());// added LoggingLevel as part of ReviewNow fix
       throw e;
     }
 

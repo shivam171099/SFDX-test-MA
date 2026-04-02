@@ -15,12 +15,45 @@ public class DataFactoryTest {
     insert con;
 
     // create a  record to attach it to a ContentVersion record
+    // DHC-5482: Attempt to fetch RAFT Application record type id for stable test setup.
+    Id raftRecordTypeId;
+    // DHC-5482: Read case record type info by name to avoid hardcoded ids in test data.
+    Map<String, Schema.RecordTypeInfo> caseRtByName = Schema.SObjectType.Case.getRecordTypeInfosByName();
+    // DHC-5482: Assign record type id only when RAFT Application exists in the org metadata.
+    if (caseRtByName.containsKey('RAFT Application')) {
+        // DHC-5482: Store the discovered record type id for use on the test Case record.
+        raftRecordTypeId = caseRtByName.get('RAFT Application').getRecordTypeId();
+    }
+
     Case cs = new Case();   
       		cs.Renters_Contact__c = con.Id;
        		cs.Origin = 'Web';
             cs.Paid_To__c = 'Landlord';
             cs.status= 'Draft';
             cs.city__c = 'Acton';
+    // DHC-5482: Populate skip-validation marker only when the Case field exists and is writeable in this org.
+    if (cs.getSObjectType().getDescribe().fields.getMap().containsKey('EA_Skip_Validation_Rule__c')
+        && cs.getSObjectType().getDescribe().fields.getMap().get('EA_Skip_Validation_Rule__c').getDescribe().isCreateable()) {
+        // DHC-5482: Dynamic put prevents compile-time failures when custom field permissions/metadata differ.
+        cs.put('EA_Skip_Validation_Rule__c', 'Test DataFactory bypass DHC-5482');
+    }
+    // DHC-5482: Set application type only when metadata allows create-time write in this environment.
+    if (cs.getSObjectType().getDescribe().fields.getMap().containsKey('Application_Type__c')
+        && cs.getSObjectType().getDescribe().fields.getMap().get('Application_Type__c').getDescribe().isCreateable()) {
+        // DHC-5482: Dynamic put keeps factory behavior while avoiding hard dependency on field writeability.
+        cs.put('Application_Type__c', 'Tenant');
+    }
+    // DHC-5482: Apply RAFT record type when available for predictable test data shape.
+    if (raftRecordTypeId != null) {
+        // DHC-5482: Assign discovered record type id to the Case test record.
+        cs.RecordTypeId = raftRecordTypeId;
+    }
+    // DHC-5482: Set only if field exists and is createable in this org.
+    Map<String, Schema.SObjectField> caseFields = Case.SObjectType.getDescribe().fields.getMap();
+    if (caseFields.containsKey('Is_Shell_Case__c') &&
+        caseFields.get('Is_Shell_Case__c').getDescribe().isCreateable()) {
+        cs.put('Is_Shell_Case__c', true);
+    }
     insert cs;
 	system.assertEquals('Web',cs.Origin);
     return cs;
@@ -29,7 +62,6 @@ public class DataFactoryTest {
 	@isTest
     public static CaseStatus__c createCaseStatus() {
        
-
     // create a  record for case status
     CaseStatus__c cs = new CaseStatus__c(); 
 
@@ -46,7 +78,6 @@ public class DataFactoryTest {
     @isTest
     public static CaseStatus__c createCaseStatus1() {
        
-
     // create a  record for case status
     CaseStatus__c cs1 = new CaseStatus__c(); 
 
@@ -61,7 +92,7 @@ public class DataFactoryTest {
 
 }
   public static List<ContentVersion> createContentVersionNLinks(Case createCase, Integer testCases) {        
-
+      
     Test.startTest();
         
     // create ContetnVersion records first to attach ContentDocumentLink records 

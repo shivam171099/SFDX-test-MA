@@ -8,10 +8,10 @@ export default class ContactBenefitCalculation extends LightningElement {
     benefitAvailable({ error, data }) {
 
         if (data !== null) {
-            if (data == true) {
+            if (data === true) {//Modified as part of review now rule : "===" and "!==" should be used instead of "==" and "!="
                 this.message = 'Review past cases/ payments on tenant Contact Card and duplicate contact cards to determine available funds';
             }
-            else if(data == false){
+            else if(data === false){//Modified as part of review now rule : "===" and "!==" should be used instead of "==" and "!="
                 this.message = 'Total Benefit Cap reached in last 12 months, no funding available';
             }
         }

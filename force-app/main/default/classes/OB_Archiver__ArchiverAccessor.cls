@@ -15,6 +15,9 @@ global class ArchiverAccessor {
     global static OB_Archiver.ArchiverAccessorResponse getGlobalSearchResults(String requestId) {
         return null;
     }
+    global static OB_Archiver.ArchiverAccessorResponse getMaskStatus(String requestId) {
+        return null;
+    }
     global static OB_Archiver.ArchiverAccessorResponse getNextPage(String scrollId) {
         return null;
     }
@@ -24,13 +27,25 @@ global class ArchiverAccessor {
     global static OB_Archiver.ArchiverAccessorResponse globalSearchById(String sfId, String nextPagingParams, String fieldsToReturn) {
         return null;
     }
+    global static OB_Archiver.ArchiverAccessorResponse maskArchivedRecords(List<OB_Archiver.Criteria> inputFilters) {
+        return null;
+    }
+    global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearchForAgentforce(String sobjectName, List<OB_Archiver.SearchFilter> filters, List<String> fields, List<OB_Archiver.DateRange> dateRanges, String currentUserId) {
+        return null;
+    }
     global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearch(String sobjectName, List<OB_Archiver.SearchFilter> filters) {
         return null;
     }
     global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearch(String sobjectName, List<OB_Archiver.SearchFilter> filters, Integer pageSize) {
         return null;
     }
+    global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearch(String sobjectName, List<OB_Archiver.SearchFilter> filters, Integer pageSize, List<OB_Archiver.DateRange> dateRanges) {
+        return null;
+    }
     global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearch(String sobjectName, List<OB_Archiver.SearchFilter> filters, Integer pageSize, List<String> fields) {
+        return null;
+    }
+    global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearch(String sobjectName, List<OB_Archiver.SearchFilter> filters, Integer pageSize, List<String> fields, List<OB_Archiver.DateRange> dateRanges) {
         return null;
     }
     global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearch(String sobjectName, List<OB_Archiver.SearchFilter> filters, Integer pageSize, List<String> fields, OB_Archiver.DateRange dateRange) {
@@ -51,7 +66,13 @@ global class ArchiverAccessor {
     global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearch(String sobjectName, List<OB_Archiver.SearchFilter> filters, Integer pageSize, OB_Archiver.SortingDirection sortingDirection) {
         return null;
     }
+    global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearch(String sobjectName, List<OB_Archiver.SearchFilter> filters, List<OB_Archiver.DateRange> dateRanges) {
+        return null;
+    }
     global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearch(String sobjectName, List<OB_Archiver.SearchFilter> filters, List<String> fields) {
+        return null;
+    }
+    global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearch(String sobjectName, List<OB_Archiver.SearchFilter> filters, List<String> fields, List<OB_Archiver.DateRange> dateRanges) {
         return null;
     }
     global static OB_Archiver.ArchiverAccessorResponse performArchiverGlobalSearch(String sobjectName, List<OB_Archiver.SearchFilter> filters, List<String> fields, OB_Archiver.DateRange dateRange) {

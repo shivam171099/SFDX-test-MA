@@ -1,4 +1,34 @@
 <apex:page showHeader="false" standardController="Opportunity" docType="html-5.0" >
-        <c:SearchResultWidget recordId="{!Opportunity.Id}" object="Opportunity">   
-        </c:SearchResultWidget>
+        <apex:includeLightning />
+        <div id="lightning" />
+        <div id="showErrornotSuported"></div>
+        <style>
+                lightning-breadcrumb.slds-breadcrumb__item {
+                text-align: center !important;
+                }
+                .toastModel {
+                height: 4rem !important;
+                position: fixed !important;
+                top: 0rem !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                z-index: 100000 !important;
+                }
+        </style>
+        <script>
+                let lwcArchiverApp = "OB_Archiver:lwcWrapperAppForVisualforce";
+                let widgetComp = "OB_Archiver:customRelatedListResults";
+                $Lightning.use(lwcArchiverApp, function () {
+                $Lightning.createComponent(widgetComp,
+                        {
+                        recordId: "{!Opportunity.Id}",
+                        objectApiName: "Opportunity",
+                        defaultObjects:["Task","ContentDocument"]
+                        },
+                        "lightning",
+                        function (cmp) {
+                        }
+                );
+                });
+        </script>
 </apex:page>

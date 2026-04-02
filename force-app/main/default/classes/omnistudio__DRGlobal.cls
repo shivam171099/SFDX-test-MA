@@ -16,6 +16,9 @@ global abstract class DRGlobal {
     global static void clearCacheForDataRaptor(String dataRaptorName) {
 
     }
+    global static void clearCacheForDataRaptors(List<String> dataRaptorNames) {
+
+    }
     global static Boolean clearOrgCache(String cacheKey) {
         return null;
     }

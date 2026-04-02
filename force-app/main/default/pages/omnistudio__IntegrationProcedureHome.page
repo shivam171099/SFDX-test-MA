@@ -67,6 +67,10 @@
     <c:VFActionFunction />
     <script>
       window.omniNewUrl = "{!newUrlIntegrationProcedure}";
+      window.i18n = {
+        IpCoreUpdatedComponent: '{!JSENCODE($Label.omnistudio__IpCoreUpdatedComponent)}',
+        MgdStdDesigner : '{!JSENCODE($Label.omnistudio__MgdStdDesigner)}',
+      };
       if (typeof sforce !== 'undefined') {
           if (sforce.console && sforce.console.isInConsole()) {
               sforce.console.setTabTitle('Integration Procedure Designer');

@@ -94,8 +94,8 @@
             inputCmpfn.reportValidity();
             
         }
-        
-        if(confirmEmailval!=component.get('v.emailValue')){
+        /*Replaced "==" and "!=" with "===" and "!==" - Added as part of review now fix:Sunitha*/
+        if(confirmEmailval!==component.get('v.emailValue')){
             
             inputCmp.setCustomValidity(EmailMatchError); 
             inputCmp.reportValidity();
@@ -168,19 +168,21 @@
             inputCmpfn.reportValidity();
             
         }
-        
-        if(changeValue=='Landlord/Owner' || changeValue=='Property Manager')
+        /*Replaced "==" and "!=" with "===" and "!==" - Added as part of review now fix:Sunitha*/
+        if(changeValue==='Landlord/Owner' || changeValue==='Property Manager')
         {  
             component.set('v.showUserTypes',true);
             component.set('v.showOrg',false);
             
         }
-        else if(changeValue=='EA Shelter Provider/EA Diversion Worker'){
+        /*Replaced "==" and "!=" with "===" and "!==" - Added as part of review now fix:Sunitha*/
+        else if(changeValue==='EA Shelter Provider/EA Diversion Worker'){
             component.set('v.showOrg',true);
             component.set('v.showUserTypes',false);
             
         }
-        else if(changeValue=='Tenant'){
+        /*Replaced "==" and "!=" with "===" and "!==" - Added as part of review now fix:Sunitha*/
+        else if(changeValue==='Tenant'){
             component.set('v.showDOBandSSN',true);
             component.set('v.dobValue', '');
             component.set('v.ssnValue', '');
@@ -196,7 +198,8 @@
     handleOrganizationChange: function (component, event) {
         
         var changeValue= component.find("organizationPicklist").get("v.value");
-        if(!$A.util.isEmpty(changeValue) && !$A.util.isUndefined(changeValue) && changeValue!='None'){
+        /*Replaced "==" and "!=" with "===" and "!==" - Added as part of review now fix:Sunitha*/
+        if(!$A.util.isEmpty(changeValue) && !$A.util.isUndefined(changeValue) && changeValue!=='None'){
             
             component.set('v.Organization',changeValue);
             var inputCmpfn= component.find("organizationPicklist");
@@ -209,8 +212,8 @@
         
         
         var changeValue= component.find("languageId").get("v.value");
-        
-        if(!$A.util.isEmpty(changeValue) && !$A.util.isUndefined(changeValue) && changeValue!='None'){
+        /*Replaced "==" and "!=" with "===" and "!==" - Added as part of review now fix:Sunitha*/
+        if(!$A.util.isEmpty(changeValue) && !$A.util.isUndefined(changeValue) && changeValue!=='None'){
             
             component.set('v.Language',changeValue);
             var inputCmpfn= component.find("languageId");
@@ -222,7 +225,8 @@
     
     handleSSNcheckboxchange: function (component, event) {
         var changedValue= component.find("noSSN").get("v.checked");
-        if(changedValue == true){
+        /*Replaced "==" and "!=" with "===" and "!==" - Added as part of review now fix:Sunitha*/
+        if(changedValue === true){
             component.set('v.SSNrequired',false);
             component.set('v.disableSSN',true);
             var inputCmpssn= component.find("SSN");
@@ -291,8 +295,8 @@
         var regName = /^[0-9]*$/;
         var inputCmpssn= component.find("SSN");
         var regSSNValidation = /(\d)\1{8}|^123456789$/;
-        
-        if(changedValue == '' || changedValue == null){
+        /*Replaced "==" and "!=" with "===" and "!==" - Added as part of review now fix:Sunitha*/
+        if(changedValue === '' || changedValue === null){
             inputCmpssn.setCustomValidity("");
             inputCmpssn.reportValidity();
             component.set("v.validssn",false);

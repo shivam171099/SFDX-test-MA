@@ -188,6 +188,14 @@ global virtual class BusinessProcessDisplayController extends omnistudio.BaseDis
         return null;
     }
     @AuraEnabled
+    global static void logActionWithContext(String componentType, String componentName, String actionName, Map<String,String> context) {
+
+    }
+    @AuraEnabled
+    global static void logInteractionEvent(String componentType, String componentName, String actionName) {
+
+    }
+    @AuraEnabled
     global static void logOmniScriptMetrics(String metrics) {
 
     }

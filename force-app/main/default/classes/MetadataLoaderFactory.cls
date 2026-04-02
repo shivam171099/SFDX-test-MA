@@ -6,7 +6,7 @@
  */
 
 public with sharing class MetadataLoaderFactory {
-
+    // public method for metadata loader.
     public static MetadataLoader getLoader(MetadataOpType mt) {
       MetadataLoader loader = null;
 

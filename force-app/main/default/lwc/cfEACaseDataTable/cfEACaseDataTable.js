@@ -28,13 +28,13 @@ import { FlexCardMixin } from "omnistudio/flexCardMixin";
                   }
               @track record;
               
-              @track Label={Flex_Case_Type:"Case Type",
-        View_Case_Details:"View Case Details",
-        Status:"Status",
-        EA_CreatedDate:"Created Date",
-        EA_CaseCreator:"Case Creator",
+              @track Label={CaseNumber:"Case Number",
+        Flex_Case_Type:"Case Type",
         EA_HeadOfHouseHold:"Head of Household",
-        CaseNumber:"Case Number"
+        EA_CaseCreator:"Case Creator",
+        EA_CreatedDate:"Created Date",
+        Status:"Status",
+        View_Case_Details:"View Case Details"
         };
               pubsubEvent = [];
               customEvent = [];

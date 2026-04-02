@@ -16,7 +16,7 @@ public class MetadataUtil {
         AVAILABLE,
         UNAVAILABLE
     }
-    
+    // Method to check connection.
     public static Boolean checkMetadataAPIConnection() {
         if (mdApiStatus == Status.NOT_CHECKED) {
             boolean success = true;
@@ -38,7 +38,7 @@ public class MetadataUtil {
         }
         return mdApiStatus == Status.AVAILABLE;
     }
-    
+    // method to check port
     public static MetadataService.MetadataPort getPort() {
         if (port == null) {
             port = new MetadataService.MetadataPort();
@@ -47,7 +47,7 @@ public class MetadataUtil {
         }
         return port;
     }
-    
+    //Method to transform to custom metadata
     public static void transformToCustomMetadataAndCreateUpdate(Set<String> standardFields, List<List<String>> fieldValues, List<String> header, String selectedType, Integer startIndex) {
         String devName;
         String label;
@@ -153,7 +153,7 @@ public class MetadataUtil {
         return customMetadata;
     }
     
-    
+    // Method to upsert and validatate metadata
     private static void upsertMetadataAndValidate(MetadataService.Metadata[] records) {
         List<MetadataService.UpsertResult> results = getPort().upsertMetadata(records);
         if(results!=null){
