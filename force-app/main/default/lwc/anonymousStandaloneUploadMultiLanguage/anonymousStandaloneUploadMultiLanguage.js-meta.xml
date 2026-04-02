@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
         <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
-            <apiVersion>58.0</apiVersion>
-            <description>Vlocity OmniScript Auto-generated - 0jN8z00000003SAEAY</description>
+            <apiVersion>62.0</apiVersion>
+            <description>Vlocity OmniScript Auto-generated - 0jNeq0000001FRdEAM</description>
             <isExposed>true</isExposed><runtimeNamespace>omnistudio</runtimeNamespace>
             <masterLabel>AnonymousStandalone/Upload/Multi-Language</masterLabel>
             

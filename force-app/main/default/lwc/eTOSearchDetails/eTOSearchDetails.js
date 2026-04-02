@@ -38,7 +38,7 @@ export default class ETOSearchDetails extends LightningElement {
             type: 'text'
         }, {
             label: 'SSN',
-            fieldName: 'EA_ssn__c',
+            fieldName: 'SSN__c',
             type: 'text'
         }, {
             label: 'ETO Search Status',
@@ -149,27 +149,25 @@ export default class ETOSearchDetails extends LightningElement {
             getLWCETOSSOToken().then(token => {
                 multipleIds.forEach(pId => {
                     console.log(pId, 'pId', token);
-                    const promise = getLWCETOParticipant({ pId: pId, securityToken: token }).then(async result => {
+                    const promise = getLWCETOParticipant({ pId: pId, securityToken: token }).then(result => {
                         const parsedData = JSON.parse(result);
+                        if (parsedData?.detail) {
+                            return {
+                                ID: pId,
+                                FirstName: row.FirstName,
+                                LastName: row.LastName,
+                                FormatedDOB: null,
+                                SocialSecurityNumber: null,
+                                SubjectID: null,
+                                GUID: null,
+                                additionalInfo: parsedData.detail
+                            };
+                        }
                         parsedData.FormatedDOB = this.formatJsonDate(parsedData.DateOfBirth);
                         const { ID, FirstName, LastName, FormatedDOB, SocialSecurityNumber, SubjectID, GUID } = parsedData;
                         return { ID, FirstName, LastName, FormatedDOB, SocialSecurityNumber, SubjectID, GUID };
-                    }).catch(error => {
-                        const errorMessage = error.body?.message || error.message || "Unknown error occured";
-                        console.log(errorMessage,"errorMessage");
-                        if(errorMessage.includes('You do not have permissions to access this participant from this site')) {
-                            return { 
-                                ID: pId, 
-                                FirstName: row.FirstName, 
-                                LastName: row.LastName, 
-                                FormatedDOB: null, 
-                                SocialSecurityNumber: null, 
-                                SubjectID: null, 
-                                GUID: null, 
-                                additionalInfo: 'You do not have permissions to access this participant from this site'
-                            };
-                        };
                     });
+                    
                     modaltableDataPromises.push(promise);
                 });
                 Promise.all(modaltableDataPromises).then((modaltableData) => {
@@ -206,57 +204,57 @@ export default class ETOSearchDetails extends LightningElement {
     saveModal() {
         this.tableName = 'ViewContacts'
         const fields = {};
-        if(this.selectedRow.SubjectID) {
-        this.contactsList = this.contactsList.map(record => {
-            if(record.Id === this.showRowDetails.Id) {
-                const disableHyperlink = true;
-                return {
-                    ...record,
-                    ETO_Search__c: 'Unique Match Found',
-                    EA_ETO_ParticipantID__c: (this.selectedRow.ID).toString(),
-                    disableHyperlink
-                };
-            } 
-            return record;
-        });
-        fields[ID_FIELD.fieldApiName] = this.showRowDetails.Id;
-        fields[ETO_ParticipantID_FIELD.fieldApiName] = (this.selectedRow.ID).toString();
-        fields[ETO_SubjectID_FIELD.fieldApiName] = (this.selectedRow.SubjectID).toString();
-        fields[ETO_GUID_FIELD.fieldApiName] = (this.selectedRow.GUID).toString();
-        fields[ETO_Search_FIELD.fieldApiName] = 'Unique Match found';
-        const recordInput = {
-            fields: fields
-        };
-        console.log(recordInput,"recordInput");
-        updateRecord(recordInput).then(() => {
-            console.log("<===save===>");
-            this.dispatchEvent(
-                new ShowToastEvent({
-                    title: 'Success',
-                    message: 'Contact update successfully!',
-                    variant: 'success'
-                }));
-        }).catch((error) => {
-            console.log("<===error===>");
-            this.dispatchEvent(
-                new ShowToastEvent({
-                    title: 'Error updating contact',
-                    message: error.body.message,
-                    variant: 'error'
-                })
-            )
-        });
-        this.modaltableData = [];
-        const triggerValue = this.contactsList.every(record => 
-            record.ETO_Search__c !== 'Multiple Matches Found'
-        );
-        this.triggerETOSync = triggerValue ? "Yes" : "No";
-        console.log(triggerValue, this.triggerETOSync, "<=====tigger");
-        if(this.triggerETOSync === 'Yes') {
-            const nextEvent = new FlowNavigationNextEvent();
-            this.dispatchEvent(nextEvent);
+        if (this.selectedRow.SubjectID) {
+            this.contactsList = this.contactsList.map(record => {
+                if (record.Id === this.showRowDetails.Id) {
+                    const disableHyperlink = true;
+                    return {
+                        ...record,
+                        ETO_Search__c: 'Unique Match Found',
+                        EA_ETO_ParticipantID__c: (this.selectedRow.ID).toString(),
+                        disableHyperlink
+                    };
+                }
+                return record;
+            });
+            fields[ID_FIELD.fieldApiName] = this.showRowDetails.Id;
+            fields[ETO_ParticipantID_FIELD.fieldApiName] = (this.selectedRow.ID).toString();
+            fields[ETO_SubjectID_FIELD.fieldApiName] = (this.selectedRow.SubjectID).toString();
+            fields[ETO_GUID_FIELD.fieldApiName] = (this.selectedRow.GUID).toString();
+            fields[ETO_Search_FIELD.fieldApiName] = 'Unique Match found';
+            const recordInput = {
+                fields: fields
+            };
+            console.log(recordInput, "recordInput");
+            updateRecord(recordInput).then(() => {
+                console.log("<===save===>");
+                this.dispatchEvent(
+                    new ShowToastEvent({
+                        title: 'Success',
+                        message: 'Contact update successfully!',
+                        variant: 'success'
+                    }));
+            }).catch((error) => {
+                console.log("<===error===>");
+                this.dispatchEvent(
+                    new ShowToastEvent({
+                        title: 'Error updating contact',
+                        message: error.body.message,
+                        variant: 'error'
+                    })
+                )
+            });
+            this.modaltableData = [];
+            const triggerValue = this.contactsList.every(record =>
+                record.ETO_Search__c !== 'Multiple Matches Found'
+            );
+            this.triggerETOSync = triggerValue ? "Yes" : "No";
+            console.log(triggerValue, this.triggerETOSync, "<=====tigger");
+            if (this.triggerETOSync === 'Yes') {
+                const nextEvent = new FlowNavigationNextEvent();
+                this.dispatchEvent(nextEvent);
+            }
         }
-      }
     }
 
     get hasConData() {

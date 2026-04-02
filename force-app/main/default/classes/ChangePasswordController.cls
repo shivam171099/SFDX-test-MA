@@ -6,9 +6,10 @@ public with sharing class ChangePasswordController {
     public String newPassword {get; set;}
     public String verifyNewPassword {get; set;}        
     
+     /*Returns a PageReference based on the password change - Added as part of review now fix:Sunitha*/
     public PageReference changePassword() {
         return Site.changePassword(newPassword, verifyNewPassword, oldpassword);    
     }     
-    
+     /*Constructor for CommunitiesLandingController  -Added as part of review now fix:Sunitha*/
    	public ChangePasswordController() {}
 }

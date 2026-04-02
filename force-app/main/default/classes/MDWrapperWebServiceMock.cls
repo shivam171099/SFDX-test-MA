@@ -7,6 +7,18 @@
  
 @isTest                        
 global class MDWrapperWebServiceMock implements WebServiceMock {
+    //Added testSetup method as part of ReviewNow fix
+    // Setup Method to set users 
+    @testSetup static void methodName() { 
+        String uniqueUserName = 'standarduserdel23' + DateTime.now().getTime() + '@testorg.com';
+        Profile prof = [SELECT Id FROM Profile WHERE Name='System Administrator'];
+        User testUser = new User(Alias = 'standt', Email='standardusr@testorg.com',
+                                 EmailEncodingKey='UTF-8', LastName='Testing', LanguageLocaleKey='en_US',
+                                 LocaleSidKey='en_US', ProfileId = prof.Id,
+                                 TimeZoneSidKey='America/Los_Angeles',
+                                 UserName=uniqueUserName);
+        insert testUser;
+    }
    global void doInvoke(
            Object stub,
            Object request,

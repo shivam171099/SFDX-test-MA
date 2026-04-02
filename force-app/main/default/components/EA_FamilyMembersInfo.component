@@ -15,15 +15,15 @@
         <tbody>
             <apex:repeat value="{!familyContacts}" var="familycontact">
                 <tr>
-                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.Name}</td>
+                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.Contact__r.Name}</td>
                     <td style="border: 1px solid black; padding: 8px;">
                         <apex:outputText value="{0, date, MM/dd/yyyy}">
-                            <apex:param value="{!familycontact.Birthdate}" />
+                            <apex:param value="{!familycontact.Contact__r.Birthdate}" />
                         </apex:outputText>
                     </td>
-                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.EA_ssn__c}</td> 
-                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.Contact_Gender__c}</td>
-                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.EA_RelationshipToHeadOfHousehold__c}</td>
+                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.Contact__r.SSN__c}</td> 
+                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.Contact__r.Contact_Gender__c}</td>
+                    <td style="border: 1px solid black; padding: 8px;">{!familycontact.Contact__r.EA_RelationshipToHeadOfHousehold__c}</td>
                 </tr>
             </apex:repeat>
         </tbody>

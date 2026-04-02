@@ -1,0 +1,13 @@
+.dataTableCell a.field-value {
+    color: transparent;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAA8gAAAPIBlLUtiQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAFNSURBVFiF7ZYxbgIxEEWfQ4pICwV7CoocgI6GvQANV9gTREqxd+A0lBxilSJXQFCClBVIk8YrOVbWY4qVXWBpGvv7z/fM2GMjIqQcL0m9PwXkIOA1FmiMeQPegYVnAN+efYnITxSxiAQNmAIfwBGQSDvaPVOVP+B4BnwCpwcc+3ayHLOHBADLCMd3oLV2jxCyjBIArIFLgOwArIDC2VPYuUNg3wVYBwUAG6AbILgCNWACaTMWcx3g6IDNvwKArRLK2nNWApW10lurldRt/wgA5sBZCbux2AnQeJHq7NzEiUQoHWdg7grYKUW0ck7XBHCNg1spnLu+ES6AmxKywgn7UI30kSidwgyl9GZ9s1eUts6pKgUrQOXgWwW7T94LIHUKkhdhFtcw+UOUxVOcRTPKoh1n8SHxhIz6JeuvljrG+pRGCxhrJO8FTwHJBfwCXX1zyvqrAJkAAAAASUVORK5CYII=");
+    background-position: center;
+    background-repeat: no-repeat !important;
+    background-size: 22px 18px;
+    width: 40px !important;
+    height: 40px !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}

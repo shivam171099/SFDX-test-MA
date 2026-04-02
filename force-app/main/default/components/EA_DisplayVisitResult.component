@@ -1,0 +1,41 @@
+<apex:component controller="EA_FamilyMembersController" access="global">
+    <apex:attribute Name="visitRecordId" type="String" description="Visit ID for assessment data" access="global" assignTo="{!visitId}"/>
+    
+    <table border="0" cellpadding="5" width="450" cellspacing="5">
+        <tr valign="top">
+            <td style="background-color:#FFFFFF; color:#000000; font-size:12pt; font-family:arial; padding-bottom: 3px;">
+                
+                <apex:repeat value="{!failedAssessmentIndicators}" var="indicator">
+                    <div style="margin-bottom: 15px; padding: 10px; border-left: 4px solid #ff0000; background-color: #fff5f5;">
+                        
+                        <!-- Assessment Task Name - Assessment Definition Name -->
+                        <p style="font-weight: bold; margin: 0 0 8px 0; color: #333; font-size: 14px;">
+                            {!indicator.assessmentTaskName} - {!indicator.assessmentIndDefinitionName}
+                        </p>
+                        
+                        <!-- Result Status -->
+                        <p style="margin: 0 0 8px 0; color: #ff0000; font-weight: bold; font-size: 13px;">
+                            Result: {!indicator.result}
+                        </p>
+                        
+                        <!-- Values Display with Bullet Points -->
+                        <apex:repeat value="{!indicator.values}" var="value">
+                            <p style="margin: 0 0 4px 0; color: #000; font-size: 12px; line-height: 1.4;">
+                                • {!value}
+                            </p>
+                        </apex:repeat>
+                        
+                    </div>
+                </apex:repeat>
+                
+                <!-- No Failed Assessments Message -->
+                <apex:outputPanel rendered="{!failedAssessmentIndicators.size == 0}">
+                    <div style="padding: 20px; text-align: center; color: #008000; font-weight: bold;">
+                        <p style="white-space: nowrap;">No failed assessment indicators found for this visit.</p>
+                    </div>
+                </apex:outputPanel>
+                
+            </td>
+        </tr>
+    </table>
+</apex:component>

@@ -1,0 +1,15 @@
+<apex:component controller="EA_Translator" access="global">
+    <apex:attribute name="ReasonForDenial" type="String" description="This is the reason for denial" assignTo="{!denialReasonEar}" access="global"/>
+    <apex:attribute name="SelectedLanguage" type="String" description="This is the language selected by the user" assignTo="{!language}" access="global"/>
+    <table class="table">     
+        <tbody>
+            <ol>
+                <apex:repeat value="{!denialReasonsEar}" var="denial">
+                    <tr>
+                        <td><li>{!denial}</li></td>
+                    </tr>
+                </apex:repeat>
+            </ol>
+        </tbody>   
+    </table> 
+</apex:component>

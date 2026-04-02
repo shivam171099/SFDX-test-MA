@@ -1,13 +1,30 @@
 @isTest
+/*Class contain methods that can be called by test methods */
 public class DataFactoryTest {
   /**
   * @description Create case record
   
   * @return Case
   **/
+     //test Setup method : Added as part of review now fix
+    @testSetup
+    static void setupTestData() {        
+        UserRole userrole = [Select Id, DeveloperName From UserRole Where DeveloperName = 'Admin' Limit 1];
+        String uniqueUserName = 'standarduserdel23' + DateTime.now().getTime() + '@testorg.com';
+        Profile prof = [SELECT Id FROM Profile WHERE Name='System Administrator'];
+        User testUser = new User(Alias = 'standt', Email='standardusr@testorg.com',
+                                 EmailEncodingKey='UTF-8', LastName='Testing', LanguageLocaleKey='en_US',
+                                 LocaleSidKey='en_US', ProfileId = prof.Id,
+                                 TimeZoneSidKey='America/Los_Angeles',UserRoleId =  userrole.Id,
+                                 UserName=uniqueUserName);
+        insert testUser;
+    }
   @isTest  
+    // Create Case record
   public static Case createCase() {
-        
+        user testUser = [select id,UserRoleId,Email from user where Email='standardusr@testorg.com' Limit 1 ];
+      	Case cs; // Added Mahesh
+      System.runAs(testUser) {
     Account acct = new Account(Name='Master');
     insert acct;    
 
@@ -15,7 +32,7 @@ public class DataFactoryTest {
     insert con;
 
     // create a  record to attach it to a ContentVersion record
-    Case cs = new Case();   
+            cs = new Case();   
       		cs.Renters_Contact__c = con.Id;
        		cs.Origin = 'Web';
             cs.Paid_To__c = 'Landlord';
@@ -23,32 +40,36 @@ public class DataFactoryTest {
             cs.city__c = 'Acton';
     insert cs;
 	system.assertEquals('Web',cs.Origin);
+      }
     return cs;
 
 }
 	@isTest
+    /*Method to create case status of Submitted*/
     public static CaseStatus__c createCaseStatus() {
-       
-
-    // create a  record for case status
-    CaseStatus__c cs = new CaseStatus__c(); 
-
+        user testUser = [select id,UserRoleId,Email from user where Email='standardusr@testorg.com' Limit 1 ];
+        CaseStatus__c cs; // Added Mahesh
+     System.runAs(testUser) {
+     // create a  record for case status
+     cs = new CaseStatus__c(); 
       		cs.Field_1043__c = '00001234';
        		cs.Field_2420__c = 'Submitted';
             cs.Field_7626__c = 'Test';
-            
     insert cs;
 	system.assertEquals('Submitted',cs.Field_2420__c);
-    return cs;
-
+   
+}
+         return cs;
 }
 
     @isTest
+    /*Method to create case status of Under Review*/
     public static CaseStatus__c createCaseStatus1() {
-       
-
+       user testUser = [select id,UserRoleId,Email from user where Email='standardusr@testorg.com' Limit 1 ];
+        CaseStatus__c cs1; // Added Mahesh
+System.runAs(testUser) {
     // create a  record for case status
-    CaseStatus__c cs1 = new CaseStatus__c(); 
+     cs1 = new CaseStatus__c(); 
 
       		cs1.Field_1043__c = '000005239';
        		cs1.Field_2420__c = 'Under Review';
@@ -57,9 +78,11 @@ public class DataFactoryTest {
             
     insert cs1;
 	system.assertEquals('Under Review',cs1.Field_2420__c);
+}
     return cs1;
 
 }
+  /*Method to create ContentVersionNLinks */
   public static List<ContentVersion> createContentVersionNLinks(Case createCase, Integer testCases) {        
 
     Test.startTest();

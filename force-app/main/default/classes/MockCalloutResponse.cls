@@ -1,4 +1,6 @@
+// Moke class to test the callout response
 public With Sharing class  MockCalloutResponse {
+    // method to test the callout response for USPS validation and Google API
     public static String calloutResp(String api){
         String resp;
         if(api.equals('USPS')) {

@@ -7,6 +7,6 @@ public with sharing class CommunitiesLandingController {
     public PageReference forwardToStartPage() {
         return Network.communitiesLanding();
     }
-    
+    /*Constructor for CommunitiesLandingController  -Added as part of review now fix:Sunitha*/
     public CommunitiesLandingController() {}
 }

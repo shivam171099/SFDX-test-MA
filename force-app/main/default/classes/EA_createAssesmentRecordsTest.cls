@@ -1,8 +1,7 @@
 /*
 ------------------------------------------------------------------------------------------------------------------------------
- 
-* @NAME         :  createAssesmentRecordsTest 
-* @DESCRIPTION  :  Test class for createAssesmentRecords
+* @NAME         :  EA_createAssesmentRecordsTest 
+* @DESCRIPTION  :  Test class for EA_createAssesmentRecords
 * @AUTHOR       :  Muskan Samal
 * @DATE         :  09/12/2024
 * MODIFICATION LOG:
@@ -12,102 +11,142 @@
 */
 @isTest
 public class EA_createAssesmentRecordsTest {
+    // Modified as part of review now update Unused Private Field - removed RECORD_TYPE_NAME constant and inlined value
+    // Create a test system administrator user
+    // Satyam modiefied this on 01/21/25 as a part of review now rule : ApexDoc comments should be present at Class and method level.
     @testSetup
     static void setup() {
-        // Create a test system administrator user
-        Profile p = [SELECT Id FROM Profile WHERE Name='System Administrator'];
-        String uniqueUsername = 'standarduser' + DateTime.now().getTime() + '@testorg.com';
-        User u = new User(
-            Alias = 'standt', 
+        Profile adminProfile = [SELECT Id FROM Profile WHERE Name = 'System Administrator' LIMIT 1];
+        User testUser = new User(
+            Alias = 'standt',
             Email = 'standarduser@testorg.com',
-            EmailEncodingKey = 'UTF-8', 
-            LastName = 'Testing', 
+            EmailEncodingKey = 'UTF-8',
+            LastName = 'Test',
             LanguageLocaleKey = 'en_US',
-            LocaleSidKey = 'en_US', 
-            ProfileId = p.Id, 
+            LocaleSidKey = 'en_US',
+            ProfileId = adminProfile.Id,
             TimeZoneSidKey = 'America/Los_Angeles',
-            UserName = uniqueUsername
+            UserName = 'standarduser' + DateTime.now().getTime() + '@testorg.com'
         );
-        insert u;
-        List<PermissionSet> psg = [select Id from PermissionSet where Name in ('EA_Staff','EA_Super_User','EA_ADAC','EA_Appeals','EA_Business_Admin','EA_Homeless_Coordinator','EA_Placement','EA_Supervisor')];          
-        List<PermissionSetAssignment> lisPerm=new List<PermissionSetAssignment>();  
-        for(PermissionSet perm:psg){
-            lisPerm.add(new PermissionSetAssignment(PermissionSetId = perm.Id, AssigneeId = u.id));
-        }
-        insert lisPerm;
-        System.runAs(u) {
-            // Create a test Case
-            Case testCase = new Case(
-                Status = 'Submitted'
+        insert testUser;
+        
+        System.runAs(testUser) {
+            // Create test data
+            Contact hohContact = new Contact(
+                FirstName = 'John',
+                LastName = 'Doe',
+                Birthdate = Date.today().addYears(-30), // Age > 18
+                Is_HOH__c = true,
+                Contact_Type__c = 'Household'
             );
-            insert testCase;
-
-            // Create a test Contact
-            Contact testContact = new Contact(
-                LastName = 'Doe'
+            insert hohContact;
+            
+            Case caseRecord = new Case(
+                Status = 'New',
+                ETO_Case_Number__c = 'ETO12345',
+                Renters_Contact__c = hohContact.Id,
+                EA_Select_MA_City_with_Strongest_Ties__c = 'Boston'
             );
-            insert testContact;
-
-            // Create a test Person Disability record
-            PersonDisability__c testPersonDisability = new PersonDisability__c(
-                HouseholdMember__c = testContact.Id
+            insert caseRecord;
+            
+            PersonDisability__c disabilityRecord = new PersonDisability__c(
+                Case__c = caseRecord.Id,
+                HouseholdMember__c = hohContact.Id,
+                EA_ReasonableAccomodationReason__c = 'I need a unit with special features',
+                EA_RASpecialFeaturesInShelter__c ='I need a chair in my shower or bathtub.'
             );
-            insert testPersonDisability;
-
-            // Create a test Assessment record
-            RecordType rt = [SELECT Id FROM RecordType WHERE DeveloperName = 'Reasonable_Accommodation_Request' AND SObjectType = 'Assessment' LIMIT 1];
-            Assessment testAssessment = new Assessment(
+            insert disabilityRecord;
+            
+            RecordType assessmentRecordType = [ SELECT Id FROM RecordType 
+                                               WHERE DeveloperName = 'EA_ReasonableAccommodationAssessment' AND SObjectType = 'Assessment' LIMIT 1];
+            
+           Assessment testAssessment = new Assessment(
                 Name = 'Test Assessment',
-                AssessmentStatus = 'In Progress',
-                EA_PersonDisability__c = testPersonDisability.Id,
+                AssessmentStatus = 'New',
                 EA_RequestedAccommodations__c = 'Accommodation1;Accommodation2',
-                EA_ETOCaseNumber__c = 'ETO12345',
-                RecordTypeId = rt.Id,
-                EA_FirstName__c = 'John',
-                EA_LastName__c = 'Doe',
-                EA_PartythatsubmittedRArequest__c = 'Applicant',
-                EA_HouseholdMember__c = 'Applicant',
-                CaseId = testCase.Id,
-                EA_CaseNumberInfo__c = 'CaseInfo123',
-                ContactId = testContact.Id,
-                EA_PersonDisabilityChild__c = testPersonDisability.Id,
-                EA_DesiredPlacementRegion__c = 'Region1'
+                	EA_ChildAssessmentCaseNumber__c= caseRecord.Id,
+                RecordTypeId = assessmentRecordType.Id,
+                CaseId = caseRecord.Id,
+                EA_PersonDisability__c = disabilityRecord.Id
             );
             insert testAssessment;
-
-            // Create a test Group (Queue)
-            Group testGroup = new Group(
-                Name = 'ADAC',
-                Type = 'Queue'
-            );
-            insert testGroup;
+            
         }
     }
-
-    @isTest
-    static void testCreateChildAssesmentRecords() {
-        User usr = [SELECT Id, UserRoleId, Email FROM User WHERE Email = 'standarduser@testorg.com' LIMIT 1];
-        System.debug('Test User Retrieved: ' + usr);
-
-        System.runAs(usr) {
-            // Query the test Case
+    /*Method to test CreateAssessments */
+    @IsTest static void testCreateAssessments() {
+        User testUser = [SELECT Id FROM User WHERE Email LIKE 'standarduser%@testorg.com' LIMIT 1];
+        System.runAs(testUser) {
             Case testCase = [SELECT Id FROM Case LIMIT 1];
-
-            // Query the test Assessment
-            Assessment testAssessment = [SELECT Id, Name, EA_PersonDisability__c, EA_RequestedAccommodations__c, AssessmentStatus, EA_ETOCaseNumber__c, RecordTypeId, EA_FirstName__c, EA_LastName__c, EA_PartythatsubmittedRArequest__c, EA_HouseholdMember__c, CaseId, EA_CaseNumberInfo__c, ContactId, EA_PersonDisabilityChild__c, EA_DesiredPlacementRegion__c FROM Assessment LIMIT 1];
-
-            EA_createAssesmentRecords.AssesmentRequest request = new EA_createAssesmentRecords.AssesmentRequest();
-            request.Assessments = new List<Assessment>{ testAssessment };
-            request.CaseId = testCase.Id;
-
-            // Invoke the method to be tested
+            PersonDisability__c testPersonDisability = [SELECT Id FROM PersonDisability__c LIMIT 1];
+            
+            Map<String, Object> inputMap = new Map<String, Object>();
+            Map<String, Object> outMap = new Map<String, Object>();
+            Map<String, Object> options = new Map<String, Object>();
+            options.put('DisabilityRecord', testPersonDisability.Id);
+            
             Test.startTest();
-            EA_createAssesmentRecords.createChildAssesmentRecords(new List<EA_createAssesmentRecords.AssesmentRequest>{ request });
+            EA_createAssesmentRecords obj = new EA_createAssesmentRecords();
+            Boolean result = obj.invokeMethod('createAssessments', inputMap, outMap, options);
             Test.stopTest();
-
-            // Verify the new Assessment records
-            List<Assessment> newAssessments = [SELECT Id, EA_RequestedAccommodation__c, AssessmentStatus, EA_ETOCaseNumber__c, RecordTypeId, EA_FirstName__c, EA_LastName__c, EA_PartythatsubmittedRArequest__c, EA_HouseholdMember__c, EA_ChildAssessmentCaseNumber__c, EA_CaseNumberInfo__c, EA_ChildAssessmentContactNumber__c, EA_PersonDisabilityChild__c, EA_DesiredPlacementRegion__c, OwnerId FROM Assessment WHERE ParentId = :testAssessment.Id];
-            System.assertEquals(2, newAssessments.size(), 'Expected two new assessment records to be created');
+            
+            // Verify Assessment creation
+            List<Assessment> assessmentList = [SELECT Id, Name FROM Assessment WHERE caseId = :testCase.Id]; // Review Now Fix : Mahesh
+            System.assertEquals(1, assessmentList.size(), 'One assessment record should be created.'); // Review Now Fix : Mahesh
         }
+    }
+     /*Method to test FilterReasonableAccommodations */
+    @isTest static void testFilterReasonableAccommodations() {
+        
+       //Used System.runAs to run test class as part of Review Now fix
+        User testUser = [SELECT Id FROM User WHERE Email LIKE 'standarduser%@testorg.com' LIMIT 1];
+        System.runAs(testUser) {
+            // Set up input data for testing
+            Map<String, Object> inputMap = new Map<String, Object>();
+            Map<String, Object> outMap = new Map<String, Object>();
+            Map<String, Object> options = new Map<String, Object>();
+            
+            // Test case 1 – Single Disability Record
+            options.put('DisabilityRecord', 'I need a unit with special features;I need to live near a certain area or location due to a disability.');
+            options.put('ReasonableAccommodationRequestListSize', 1);
+            options.put('SelectedMember', '001');
+            options.put('SelectedDisability', 'I need to live near a certain area or location due to a disability.');
+            
+            // Call the method
+            EA_createAssesmentRecords obj = new EA_createAssesmentRecords();
+            Boolean result = obj.invokeMethod('FilterReasonableAccomodations', inputMap, outMap, options);
+            
+            // Assertions for test case 1
+            System.assertEquals(false, result, 'Result should be false based on the test scenario.');
+            
+            // Test case 2 – Multiple Disability Records
+            List<Object> disabilityRecords = new List<Object>();
+            
+            Map<String, Object> record1 = new Map<String, Object>();
+            record1.put('EA_HouseholdMember', '001');
+            record1.put('EA_ReasonForNewAccomodation', 'I need to live near a certain area or location due to a disability.');
+            
+            Map<String, Object> record2 = new Map<String, Object>();
+            record2.put('EA_HouseholdMember', '001');
+            record2.put('EA_ReasonForNewAccomodation', 'I need to be in a shelter where I do not share space with families.');
+            
+            disabilityRecords.add(record1);
+            disabilityRecords.add(record2);
+            
+            options.put('DisabilityRecord', disabilityRecords);
+            options.put('ReasonableAccommodationRequestListSize', 2);
+            options.put('SelectedMember', '001');
+            options.put('SelectedDisability', 'I need to live near a certain area or location due to a disability.;I need to be in a shelter where I do not share space with families.');
+            
+            // Call the method again
+            // Updated method name as part of Review Now rule: MethodNamingConventions
+            result = obj.filterReasonableAccomodations(inputMap, outMap, options);
+            
+            // Assertions for test case 2
+            System.assertEquals(true, result, 'Result should be true for the expected scenario.');
+            if(outMap?.get('DisabilityAlreadyExixtsForMember') != NULL){ // added null check as part of Review Now Fix
+                System.assertEquals(true, outMap.get('DisabilityAlreadyExixtsForMember'), 'The key "DisabilityAlreadyExixtsForMember" in outMap should be true when a disability already exists for the member.');
+            }
+         }
     }
 }

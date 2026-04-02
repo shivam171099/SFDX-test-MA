@@ -9,18 +9,18 @@ public class CommunitiesSelfRegController {
     public String password {get; set {password = value == null ? value : value.trim(); } }
     public String confirmPassword {get; set { confirmPassword = value == null ? value : value.trim(); } }
     public String communityNickname {get; set { communityNickname = value == null ? value : value.trim(); } }
-    
+    /*Constructor for CommunitiesSelfRegController - Added as part of review now fix:Sunitha*/
     public CommunitiesSelfRegController() {
         String expid = ApexPages.currentPage().getParameters().get('expid');            
         if (expId != null) {
             Site.setExperienceId(expId); 
         }    
     }
-    
+    /*Returns true if password matches - Added as part of review now fix:Sunitha*/
     private boolean isValidPassword() {
         return password == confirmPassword;
     }
-
+   /*Returns a PageReference to navigate the user after registration- Added as part of review now fix:Sunitha*/
     public PageReference registerUser() {
     
            // it's okay if password is null - we'll send the user a random password in that case

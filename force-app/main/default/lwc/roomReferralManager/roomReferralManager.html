@@ -1,0 +1,111 @@
+<template>
+    <lightning-button
+        label="Manage CSR Room Reservations"
+        onclick={openModal}
+        variant="brand"
+        class="slds-m-bottom_medium"
+    ></lightning-button>
+    <template if:true={isModalOpen}>
+        <section class="slds-modal slds-fade-in-open" role="dialog">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title">Manage CSR Room Reservations</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <template if:true={isLoading}>
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </template>
+                    <!-- Available Rooms Section -->
+                    <div>
+                        <h3>Available Rooms</h3>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr>
+                                    <th>Select</th>
+                                    <th>Room Name</th>
+                                    <th>Room Type</th>
+                                    <th>Status</th>
+                                    <th>Max Occupancy</th>
+                                    <th>Available Occupancy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={availableRooms} for:item="room">
+                                    <tr key={room.Id}>
+                                        <td>
+                                            <lightning-input type="checkbox" data-id={room.Id} onchange={handleRoomSelect}></lightning-input>
+                                        </td>
+                                        <td>{room.Name}</td>
+                                        <td>{room.BR_Room_Type__c}</td>
+                                        <td>{room.BR_Room_Status__c}</td>
+                                        <td>{room.BR_Maximum_Occupancy__c}</td>
+                                        <td>{room.BR_Available_Occupancy__c}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                        <lightning-button
+                            label="Reserve The Selected Room(s)"
+                            onclick={handleReserveRooms}
+                            variant="brand"
+                            class="slds-m-top_medium"
+                        ></lightning-button>
+                    </div>
+                    <hr class="slds-m-vertical_medium"/>
+                    <!-- Reserved Rooms Section -->
+                    <div>
+                        <h3>Reserved Rooms</h3>
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                            <thead>
+                                <tr>
+                                    <th>Select</th>
+                                    <th>Room Name</th>
+                                    <th>Room Type</th>
+                                    <th>Status</th>
+                                    <th>Max Occupancy</th>
+                                    <th>Available Occupancy</th>
+                                    <!-- Removed Action column -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={referredRooms} for:item="room">
+                                    <tr key={room.Id}>
+                                        <td>
+                                            <lightning-input type="checkbox" data-id={room.Id} onchange={handleReservedRoomSelect}></lightning-input>
+                                        </td>
+                                        <td>{room.Name}</td>
+                                        <td>{room.BR_Room_Type__c}</td>
+                                        <td>{room.BR_Room_Status__c}</td>
+                                        <td>{room.BR_Maximum_Occupancy__c}</td>
+                                        <td>{room.BR_Available_Occupancy__c}</td>
+                                        <!-- Removed Action cell and its contents -->
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                        <lightning-button
+                            label="Cancel The Selected Room(s)"
+                            onclick={handleCancelSelectedRooms}
+                            variant="destructive"
+                            class="slds-m-top_medium"
+                        ></lightning-button>
+                    </div>
+                    <template if:true={message}>
+                        <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_success" role="alert">
+                            <span>{message}</span>
+                        </div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        label="Close"
+                        onclick={closeModal}
+                        variant="neutral"
+                        class="slds-m-right_small"
+                    ></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

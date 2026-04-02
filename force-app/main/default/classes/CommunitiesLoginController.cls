@@ -2,7 +2,7 @@
  * An apex page controller that exposes the site login functionality
  */
 global with sharing class CommunitiesLoginController {
-
+    // Constructor for CommunitiesLoginController - Added as part of review now fix:Sunitha
     global CommunitiesLoginController () {}
     
     // Code we will invoke on page load.

@@ -10,8 +10,13 @@ public class CustomMetadataLoaderController {
     public String metadataResponse {get; set;}
     public Boolean metadataConnectionWarning {get; set;}
     public String prefixOrLocal {get; set;}
-public Integer currentPage { get; set; }
-public Integer totalPages { get; set; }
+    public Integer currentPage { get; set; }
+    public Integer totalPages { get; set; }
+    
+    /** 
+      * Get RAA_Mapping__mdt metadata records
+      * @return metadata records 
+   	*/
     public List<RAA_Mapping__mdt> getRecords() {
     Integer pageSize = 10; // change this to the desired page size
     Integer start = (currentPage - 1) * pageSize;
@@ -20,6 +25,15 @@ public Integer totalPages { get; set; }
     totalPages = (totalRecords + pageSize - 1) / pageSize;
     return records;
 }
+    /**
+     * Checks the connection to the Salesforce Metadata API.
+     * 
+     * If the connection is successful, navigates the user to the Custom Metadata Record Uploader page.
+     * If the connection fails, sets a warning flag, retrieves the host and namespace prefix,
+     * and displays error messages instructing the user to create a Remote Site Setting.
+     *
+     * @return PageReference to the uploader page if successful, otherwise null.
+     */
     public PageReference checkMdApi() {
         
         if (MetadataUtil.checkMetadataAPIConnection()) {
@@ -36,10 +50,16 @@ public Integer totalPages { get; set; }
         return null;
     }
     
+    /** 
+      * Navigates the user to the Custom Metadata Record Uploader Visualforce page.
+   	*/
     public PageReference continueToUploader() {
         return Page.CustomMetadataRecordUploader;
     }
     
+    /** 
+      * Display the response from the client side Metadata API callout
+   	*/
     public PageReference displayMetadataResponse()
     {
         // Display the response from the client side Metadata API callout

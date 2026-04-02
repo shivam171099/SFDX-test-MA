@@ -1,7 +1,17 @@
+/*------------------------------------------------------------------------------------------------------------------------------
+* @NAME         :  ContactMatcher
+* @DESCRIPTION  :  
+* @AUTHOR       :  Salesforce Admin1
+* @DATE         : 5/25/2023
+* MODIFICATION LOG:
+* DEVELOPER                   DATE                         DESCRIPTION
+* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ ------------------Added as part of review now fix:Sunitha 
+*/
 global with sharing class ContactMatcher implements omnistudio.VlocityOpenInterface ,Callable {
-    public static String  classname ='ContactMatcher';
-    public static String errorType ='Error';
-    
+    public static final String  classname ='ContactMatcher';//added final keyword as part of Review Now fix
+    public static final String errorType ='Error'; //added final keyword as part of Review Now fix
+     /*Invokes the method based on parameters - Added as part of review now fix:Sunitha */
     Public Object call(String action, Map<String, Object> args) {
 
     Map<String, Object> input = (Map<String, Object>)args.get('input');
@@ -10,7 +20,7 @@ global with sharing class ContactMatcher implements omnistudio.VlocityOpenInterf
 
     return invokeMethod(action, input, output, options);
     }
-    
+     /*Calls the matchContact Method- Added as part of review now fix:Sunitha */
     public Boolean invokeMethod(String methodName, Map<String,Object> input, Map<String,Object> output, Map<String,Object> options) {
         if(methodName.equals('matchContact')) { 
             try{
@@ -21,6 +31,7 @@ global with sharing class ContactMatcher implements omnistudio.VlocityOpenInterf
         } 
         return true;
     }
+     /*Logic to match contact- Added as part of review now fix:Sunitha */
     public static void matchContact(Map<String,Object> input, Map<String,Object> output, Map<String,Object> options){
         String fNameUpper = String.valueof(input.get('FNameUpper'));
         String mNameUpper = String.valueof(input.get('MNameUpper'));
@@ -35,7 +46,6 @@ global with sharing class ContactMatcher implements omnistudio.VlocityOpenInterf
         String conName = '';
         Boolean isMatch = false;
         if(isBusiness.equals('false')){
-            System.debug('Inside if');
             if (!String.isBlank(mNameUpper) && !String.isBlank(sufUpper)) {
                 conName = fNameUpper + ' ' + MNameUpper + ' ' + lNameUpper + ' ' + sufUpper;
             } else if (String.isBlank(mNameUpper) && String.isBlank(sufUpper)) {
@@ -47,12 +57,9 @@ global with sharing class ContactMatcher implements omnistudio.VlocityOpenInterf
             }
         }
         else{
-            System.debug('inside else');
             conName=LegalNameUpper;  
         }
-        System.debug('conName'+conName);
-        List<Contact> contacts = [SELECT Id, Name FROM Contact WHERE Account.ParentId = :accountId AND IsPrimary__c = false AND Id != :currentConId WITH SECURITY_ENFORCED];
-        System.debug('Size'+contacts.size());
+        List<Contact> contacts = [SELECT Id, Name FROM Contact WHERE Account.ParentId = :accountId AND IsPrimary__c = false AND Id != :currentConId WITH SECURITY_ENFORCED LIMIT 49999];
         
         if (!contacts.isEmpty()){
             for (Contact contact : contacts) {
@@ -64,6 +71,5 @@ global with sharing class ContactMatcher implements omnistudio.VlocityOpenInterf
             
         }
         Output.put('isMatch',isMatch);
-               System.debug('isMatch'+isMatch);
     }
 }

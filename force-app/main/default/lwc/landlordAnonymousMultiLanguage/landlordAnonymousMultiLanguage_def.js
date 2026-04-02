@@ -16,6 +16,7 @@ import { chunk14 } from './omnidef_chunk14.js';
 import { chunk15 } from './omnidef_chunk15.js';
 import { chunk16 } from './omnidef_chunk16.js';
 import { chunk17 } from './omnidef_chunk17.js';
+import { chunk18 } from './omnidef_chunk18.js';
 
 
                 let def = '';
@@ -37,6 +38,7 @@ def += chunk14;
 def += chunk15;
 def += chunk16;
 def += chunk17;
+def += chunk18;
 
 
                 def = decodeURIComponent(atob(def));

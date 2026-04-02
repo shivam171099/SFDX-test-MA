@@ -1,16 +1,27 @@
+/*
+------------------------------------------------------------------------------------------------------------------------------
+* @NAME         :  MicrobatchSelfRegController
+* @DESCRIPTION  :  
+* @AUTHOR       :  System Admin
+* @DATE         :  10/12/2022
+* MODIFICATION LOG:
+* DEVELOPER                   DATE                        DESCRIPTION
+* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+-------------- Added as part of review now fix:Sunitha
+*/
 public class MicrobatchSelfRegController {
     public String firstName {get; set;}
     public String lastName {get; set;}
     public String email {get; set;}
     public String communityNickname {get; set { communityNickname = value == null ? value : value.trim(); } }
-
+   /*Constructor for MicrobatchSelfRegController - Added as part of review now fix:Sunitha*/
     public MicrobatchSelfRegController() {
         String expid = ApexPages.currentPage().getParameters().get('expid');
         if (expId != null) {
             Site.setExperienceId(expId);
         }
     }
-
+    /*Handles user registration and returns page reference. -Added as part of review now fix:Sunitha*/
     public PageReference registerUser() {
         String userName = email;
         String accountName; // to be filled by customer
@@ -45,7 +56,8 @@ public class MicrobatchSelfRegController {
 
             // This message is used for debugging. Do not display this in the UI to the end user.
             // It has the information around why the user creation failed.
-            System.debug(ex.getMessage());
+            // Added LoggingLevel enum as parameter with System.debug statement: Review Now fix
+            System.debug(LoggingLevel.ERROR, ex.getMessage());
         }
         if (UUID != null) {
            PageReference page = System.Page.CommunitiesSelfRegConfirm;

@@ -7,13 +7,18 @@ export default class Ea_AcknowledgementScreenValidation extends OmniscriptBaseMi
     totalCount
     allButtonClicked = false
     connectedCallback(){
-       
-        let countOfHouseholdmemDisplayedRA = this.omniJsonData?.CheckReasonableAccomodationAddedorNot ? this.omniJsonData?.ApplicantAndHouseHoldMemberWithRA.length : 0;
-        let countOfHouseholdmemDisplayed = this.omniJsonData?.HouseHoldMemberToDisplay.length;
-        this.totalCount = 5*countOfHouseholdmemDisplayed + countOfHouseholdmemDisplayedRA;
-        console.log('countOfHouseholdmemDisplayedRA',countOfHouseholdmemDisplayedRA);
-        console.log('countOfHouseholdmemDisplayed',countOfHouseholdmemDisplayed);
-        console.log('Total Count',this.totalCount);
+        let isRASignAndSubmit = this.omniJsonData?.IsFromDisabilityScreen;
+        // Sunitha : modified as part of Review now rule name : "===" should be used instead of "==" 
+        if(isRASignAndSubmit === true){
+            this.totalCount = this.omniJsonData?.ApplicantAndHouseHoldMemberWithRAFinal.length ;
+
+        }
+        else{
+            let countOfHouseholdmemDisplayedRA = this.omniJsonData?.CheckReasonableAccomodationAddedorNot ? this.omniJsonData?.ApplicantAndHouseHoldMemberWithRA.length : 0;
+            let countOfHouseholdmemDisplayed = this.omniJsonData?.HouseHoldMemberToDisplay.length;
+            this.totalCount = 7*countOfHouseholdmemDisplayed + countOfHouseholdmemDisplayedRA;
+        }
+
         try{
             this.registerPubSub();
         }
@@ -41,7 +46,8 @@ export default class Ea_AcknowledgementScreenValidation extends OmniscriptBaseMi
             this.arrayOfCount.push(actionObj?.ButtonPressed);
             this.count = this.arrayOfCount.length;
               console.log('Clicked Count',this.count);
-            this.allButtonClicked = this.count == this.totalCount ? true : false
+              // Sunitha : modified as part of Review now rule name : "===" should be used instead of "==" 
+            this.allButtonClicked = this.count >= this.totalCount ? true : false
             let data={
                 //OS accepts only data in object
                 NoError: this.allButtonClicked
@@ -50,7 +56,7 @@ export default class Ea_AcknowledgementScreenValidation extends OmniscriptBaseMi
                 this.omniApplyCallResp(data);
             }
             catch(e){
-
+                console.log('Exception'+e);
             }
     }
 }
